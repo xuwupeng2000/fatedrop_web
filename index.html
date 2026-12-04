@@ -31,7 +31,8 @@ figcaption { margin-top: 1rem; font-size: .875rem; }
 .steps p { margin: .4rem 0 0; }
 .history { background: var(--blue); padding-block: 2.5rem 3rem; }
 a { color: #244e67; text-underline-offset: .2em; }
-footer { padding-block: 1.25rem; }
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; padding-block: 1.25rem; }
+footer img { width: 10rem; height: auto; max-width: 100%; }
 @media (max-width: 43rem) { .hero,.steps { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -61,6 +62,9 @@ footer { padding-block: 1.25rem; }
 <p><a href="https://ctext.org/wiki.pl?chapter=714361&amp;if=en&amp;remap=gb">Read the historical catalogue entry</a></p>
 </div></section>
 </main>
-<footer class="wrap">Fate Drop · DJ Jake</footer>
+<footer class="wrap">
+<span>Fate Drop · made by DJ Jake from <span lang="zh-Hans">火森林</span></span>
+<img src="assets/fire-five-woods.png" alt="火木木木木木" lang="zh-Hans" width="600" height="200">
+</footer>
 </body>
 </html>
