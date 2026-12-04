@@ -35,11 +35,19 @@ figcaption { margin-top: 1rem; font-size: .875rem; }
 a { color: #244e67; text-underline-offset: .2em; }
 footer { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; padding-block: 1.25rem; }
 footer img { width: 10rem; height: auto; max-width: 100%; }
-.social-links { display: flex; flex-wrap: wrap; gap: 1rem; flex-basis: 100%; }
+.social-links { display: flex; justify-content: center; align-items: center; gap: .75rem; background: #080808; }
+.social-links a { display: grid; width: 52px; height: 52px; place-items: center; }
+.social-links a:focus-visible { outline: 2px solid white; outline-offset: -3px; }
+.social-links img { width: 26px; height: 26px; object-fit: contain; }
 @media (max-width: 43rem) { .hero,.steps { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
+<div class="social-links">
+<a href="https://www.instagram.com/coffee_paranoia/" aria-label="Instagram"><img src="assets/instagram.webp" width="26" height="26" alt=""></a>
+<a href="https://www.youtube.com/@JackVo" aria-label="YouTube"><img src="assets/youtube.png" width="26" height="26" alt=""></a>
+<a href="https://www.linkedin.com/in/xuwupeng2000/" aria-label="LinkedIn"><img src="assets/linkedin.png" width="26" height="26" alt=""></a>
+</div>
 <header class="wrap"><div class="brand"><img src="assets/fate-drop.jpg" width="44" height="44" alt="">Fate Drop</div>
 <select id="language" aria-label="Language" hidden>
 <option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option>
@@ -74,7 +82,6 @@ footer img { width: 10rem; height: auto; max-width: 100%; }
 <footer class="wrap">
 <span><span id="credit">Fate Drop · made by DJ Jake from</span> <span lang="zh-Hans">火森林</span></span>
 <img src="assets/fire-five-woods.png" alt="火木木木木木" lang="zh-Hans" width="600" height="200">
-<div class="social-links"><a href="https://www.youtube.com/@JackVo">YouTube · @JackVo</a></div>
 </footer>
 </body>
 </html>
