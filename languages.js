@@ -124,6 +124,7 @@ const english = {
 function setLanguage(language) {
   const translation = copy[language] || english;
   document.documentElement.lang = language;
+  showCelebrity(language);
   document.title = "Fate Drop — " + translation.guide;
   picker.value = language;
   picker.setAttribute("aria-label", translation.label);
