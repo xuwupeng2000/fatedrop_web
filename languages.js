@@ -68,6 +68,34 @@ const copy = {
     origins: "今から約千年前、中国の宋のころ。徐子平にゆかりがあるとされる占いでは、生まれた年・月・日・時刻を使いました。それぞれ漢字二文字で表すので、合わせて八文字。それが「八字」です。",
     legacy: "昔の人は、これで人生や運の流れを読み取ろうとしました。千年たっても恋愛のことが気になるのは同じ。変わったのはグルチャくらいかも。",
     source: "歴史資料の目録を読む"
+  },
+  "zh-Hans": {
+    label: "语言",
+    headline: "你的出生时间，有点故事。",
+    intro: "Fate Drop 把你的出生信息排成八字命盘。工作、感情、财运，或者群里刚聊到的那个问题，都可以拿去问你常用的 AI。",
+    disclaimer: "当个有趣的参考就好。先别因为一张命盘就辞职。",
+    caption: "iPhone 上的 Fate Drop · 示例档案",
+    image: "iPhone 上的 Fate Drop，显示四柱命盘和可选话题",
+    guide: "和 AI 聊聊玄学",
+    steps: ["填写出生信息。", "日期、时间、城市。名字用昵称也行。", "选你想聊的。", "事业？婚姻感情？两个都选也行。", "贴进你常用的 AI。", "Fate Drop 帮你写提示词，AI 给你它的解读。"],
+    history: "子平八字，到底是啥？",
+    origins: "大约一千年前，中国宋代前后，传统上与徐子平相关的命理方法会看出生的年、月、日、时。每一项用两个汉字表示，加起来八个字，所以叫「八字」。",
+    legacy: "古人拿它看人生和运势的变化。一千年后，大家还是爱问感情。只是问完还能发到群里。",
+    source: "查看历史文献目录"
+  },
+  "zh-Hant": {
+    label: "語言",
+    headline: "你的出生時間，有點故事。",
+    intro: "Fate Drop 把你的出生資訊排成八字命盤。工作、感情、財運，或是群組裡剛聊到的那個問題，都可以拿去問你常用的 AI。",
+    disclaimer: "當個有趣的參考就好。先別因為一張命盤就辭職。",
+    caption: "iPhone 上的 Fate Drop · 範例檔案",
+    image: "iPhone 上的 Fate Drop，顯示四柱命盤和可選的話題",
+    guide: "和 AI 聊聊玄學",
+    steps: ["填寫出生資訊。", "日期、時間、城市。名字用暱稱也行。", "選你想聊的。", "事業？婚姻感情？兩個都選也行。", "貼進你常用的 AI。", "Fate Drop 幫你寫提示詞，AI 給你它的解讀。"],
+    history: "子平八字，到底是什麼？",
+    origins: "大約一千年前，中國宋代前後，傳統上與徐子平相關的命理方法會看出生的年、月、日、時。每一項用兩個漢字表示，加起來八個字，所以叫「八字」。",
+    legacy: "古人拿它看人生和運勢的變化。一千年後，大家還是愛問感情。只是問完還能丟到群組裡。",
+    source: "查看歷史文獻目錄"
   }
 };
 
@@ -108,8 +136,16 @@ function setLanguage(language) {
 }
 
 const preferredLanguages = navigator.languages || [navigator.language];
+function supportedLanguageTag(language) {
+  const locale = new Intl.Locale(language);
+  if (locale.language === "zh") {
+    return locale.maximize().script === "Hant" ? "zh-Hant" : "zh-Hans";
+  }
+  return locale.language;
+}
+
 const initialLanguage = preferredLanguages
-  .map(language => language.toLowerCase().split("-")[0])
+  .map(supportedLanguageTag)
   .find(language => language === "en" || Object.hasOwn(copy, language)) || "en";
 
 picker.addEventListener("change", () => setLanguage(picker.value));
