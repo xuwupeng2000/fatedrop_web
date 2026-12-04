@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fate Drop — Get spooky with AI</title>
+<meta name="description" content="Turn your birthday into a BaZi chart, pick what you're curious about, and get spooky with your favorite AI.">
+<meta property="og:title" content="Fate Drop — Get spooky with AI">
+<meta property="og:description" content="Your birth time has lore. Let's see what your BaZi chart says.">
+<link rel="icon" href="assets/fate-drop.jpg" type="image/jpeg">
+<style>
+:root { color-scheme: light; --ink: #16293a; --muted: #465e6d; --paper: #fcfdff; --blue: #e8f1f6; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 1.0625rem/1.6 system-ui,sans-serif; color: var(--ink); background: var(--paper); }
+.wrap { width: min(67rem, calc(100% - 2.5rem)); margin-inline: auto; }
+header { padding-block: 1.5rem; }
+.brand { display: inline-flex; align-items: center; gap: .75rem; font-weight: 700; }
+.brand img { border-radius: .65rem; box-shadow: 0 5px 12px #16293a29; }
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(2rem,7vw,6rem); padding-block: clamp(2rem,6vw,5rem); }
+h1,h2 { font-family: Georgia,serif; line-height: 1.06; letter-spacing: -.035em; margin: 0; }
+h1 { font-size: clamp(3.2rem,7vw,6.5rem); }
+h2 { font-size: clamp(2rem,4vw,3.5rem); }
+p { max-width: 57ch; }
+.lede { font-size: 1.2rem; }
+.muted, figcaption, footer { color: var(--muted); }
+figure { margin: 0; padding: 1.3rem 1rem .75rem; background: var(--blue); border-radius: 1rem; text-align: center; }
+figure img { display: block; width: min(100%,16.5rem); height: auto; margin-inline: auto; border: 5px solid var(--ink); border-radius: 1.75rem; box-shadow: 0 12px 28px #16293a30; }
+figcaption { margin-top: 1rem; font-size: .875rem; }
+.steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; padding: 0; list-style: none; margin-block: 1.5rem 3rem; }
+.steps li { background: white; box-shadow: 0 5px 20px #16293a14; padding: 1.25rem; border-radius: .55rem; }
+.steps p { margin: .4rem 0 0; }
+.history { background: var(--blue); padding-block: 2.5rem 3rem; }
+a { color: #244e67; text-underline-offset: .2em; }
+footer { padding-block: 1.25rem; }
+@media (max-width: 43rem) { .hero,.steps { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="wrap"><div class="brand"><img src="assets/fate-drop.jpg" width="44" height="44" alt="">Fate Drop</div></header>
+<main>
+<section class="hero wrap">
+<div>
+<h1>Your birth time has lore.</h1>
+<p class="lede">Fate Drop turns your birthday into a Chinese BaZi birth chart. Ask your favorite AI about work, love, money, or whatever’s keeping the group chat alive.</p>
+<p class="muted">Take the reading with a grain of salt. Please don’t quit your job over a chart.</p>
+</div>
+<figure><img src="assets/birth-chart.jpg" alt="Fate Drop iPhone app showing the Four Pillars chart and reading topics" width="483" height="1050"><figcaption>Fate Drop on iPhone · Demo profile</figcaption></figure>
+</section>
+<section class="wrap">
+<h2>Get spooky with AI</h2>
+<ol class="steps">
+<li><strong>Add your birth details.</strong><p>Date, time, and city. Your nickname works just fine.</p></li>
+<li><strong>Pick what you’re curious about.</strong><p>Career? Love &amp; marriage? Go ahead and pick both.</p></li>
+<li><strong>Paste into your favorite AI.</strong><p>Fate Drop writes the prompt. The AI gives you its take.</p></li>
+</ol>
+</section>
+<section class="history" aria-labelledby="history-title"><div class="wrap">
+<h2 id="history-title">So, what’s Ziping BaZi?</h2>
+<p>About 1,000 years ago, around China’s Song dynasty, a method traditionally linked to Xu Ziping started using four pieces of your birth time: year, month, day, and hour. Each gets two Chinese characters. That’s your <em>BaZi</em>, literally “eight characters.”</p>
+<p>People used it to look for patterns in life and luck. A thousand years later, we’re still asking about love. The group chat just looks different now.</p>
+<p><a href="https://ctext.org/wiki.pl?chapter=714361&amp;if=en&amp;remap=gb">Read the historical catalogue entry</a></p>
+</div></section>
+</main>
+<footer class="wrap">Fate Drop · DJ Jake</footer>
+</body>
+</html>
