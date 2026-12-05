@@ -1,0 +1,6 @@
+body { font: 1rem/1.6 system-ui, sans-serif; color: #162838; background: #fff; margin: 0; }
+main { max-width: 43rem; margin: auto; padding: 2rem 1.25rem; }
+h1, h2 { line-height: 1.2; }
+a { color: #17517a; }
+nav ul { display: flex; gap: .3rem 1rem; flex-wrap: wrap; list-style: none; padding: 0; }
+[aria-current="page"] { font-weight: bold; }
