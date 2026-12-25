@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fate Drop: 사주·자미두수 명반과 AI 프롬프트 iPhone 앱</title>
+<meta name="description" content="Fate Drop은 iPhone에서 사주와 자미두수를 계산하고 전문적인 프롬프트까지 써 줘요. 복사해서 자주 쓰는 AI에 붙여 넣으세요.">
+<meta property="og:title" content="Fate Drop">
+<meta property="og:description" content="Fate Drop은 iPhone에서 사주와 자미두수를 계산하고 전문적인 프롬프트까지 써 줘요. 복사해서 자주 쓰는 AI에 붙여 넣으세요.">
+<meta property="og:image" content="https://xuwupeng2000.github.io/fatedrop_web/assets/fate-drop.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="Fate Drop app icon">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/logo.webp" type="image/webp">
+<script defer src="https://cloud.umami.is/script.js" data-domains="xuwupeng2000.github.io" data-website-id="592c511d-7af7-4aef-a215-2c7a1019bbd2"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const picker = document.getElementById("language");
+  picker.value = document.documentElement.lang;
+  picker.hidden = false;
+  picker.addEventListener("change", () => {
+    // Storage can be blocked in private browsing. Navigation still works without it.
+    try { localStorage.setItem("language", picker.value); } catch {}
+    location.href = "../" + picker.value + "/";
+  });
+});
+</script>
+<style>
+:root { color-scheme: light; --ink: #16293a; --muted: #465e6d; --paper: #fcfdff; --blue: #e8f1f6; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 1.0625rem/1.6 system-ui,sans-serif; color: var(--ink); background: var(--paper); }
+.wrap { width: min(67rem, calc(100% - 2.5rem)); margin-inline: auto; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding-block: 1.5rem; }
+select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid #6b7f8c; border-radius: .45rem; padding: .3rem .5rem; }
+.brand { display: inline-flex; align-items: center; gap: .9rem; font-weight: 700; font-size: 1.375rem; }
+.brand img { border-radius: .65rem; box-shadow: 0 5px 12px #16293a29; }
+.celebrity { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(.85rem, 5vw, 3rem); align-items: center; padding-block: clamp(1.5rem, 4vw, 3rem); }
+.celebrity[hidden] { display: none; }
+.celebrity h2 { font-size: clamp(1.3rem, 3.5vw, 3rem); }
+.celebrity p { margin: .55rem 0; }
+.celebrity-chart { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.16rem, 1vw, .65rem); text-align: center; }
+.celebrity-pillar { min-width: 0; display: grid; align-content: start; gap: .25rem; font-size: clamp(.64rem, 1.6vw, .85rem); }
+.celebrity-pillar img { display: block; width: 100%; aspect-ratio: .78; object-fit: contain; border-radius: .28rem; }
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(2rem,7vw,6rem); padding-block: 2rem; }
+h1,h2 { font-family: Georgia,serif; line-height: 1.06; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: anywhere; margin: 0; }
+h1 { font-size: clamp(2.25rem,4.6vw,4rem); }
+h2 { font-size: clamp(2rem,4vw,3.5rem); }
+p { max-width: 57ch; }
+.lede { font-size: 1.2rem; }
+.muted, figcaption, footer { color: var(--muted); }
+figure { margin: 0; padding: 1.3rem 1rem .75rem; background: var(--blue); border-radius: 1rem; text-align: center; }
+figure img { display: block; width: min(100%,16.5rem); height: auto; margin-inline: auto; border: 5px solid var(--ink); border-radius: 1.75rem; box-shadow: 0 12px 28px #16293a30; }
+figcaption { margin-top: 1rem; font-size: .875rem; }
+.steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; padding: 0; list-style: none; margin-block: 1.5rem 3rem; }
+.steps li { background: white; box-shadow: 0 5px 20px #16293a14; padding: 1.25rem; border-radius: .55rem; }
+.steps p { margin: .4rem 0 0; }
+.history { background: var(--blue); padding-block: 2.5rem 3rem; }
+a { color: #244e67; text-underline-offset: .2em; }
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; padding-block: 1.25rem; }
+footer img { width: 10rem; height: auto; max-width: 100%; }
+.social-links { display: flex; justify-content: center; align-items: center; margin-inline-start: auto; }
+.social-links a { display: grid; width: 44px; height: 44px; place-items: center; }
+.social-links img { width: 26px; height: 26px; object-fit: contain; }
+.hero figure { background: #f5eee4; }
+#schools { color: #8c4026; font-weight: 600; }
+.ziwei figure { background: var(--blue); }
+.checks { background: #f5eee4; padding-block: 3rem; }
+.checks p { max-width: 72ch; }
+@media (min-width: 48rem) { .ziwei figure { grid-area: 1 / 1; } }
+@media (max-width: 47.999rem) { .hero,.steps { grid-template-columns: 1fr; } }
+:lang(th):is(h1,h2), :lang(vi):is(h1,h2) { line-height: 1.3; letter-spacing: normal; overflow-wrap: anywhere; }
+@media (max-width: 32rem) {
+  .celebrity:lang(vi), .celebrity:lang(th) { grid-template-columns: 1fr; }
+}
+.zi-history { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #bcced7; }
+.history p { max-width: 76ch; }
+.lineages { padding-block: 3rem; border-bottom: 1px solid #ccd7dd; }
+.traditions { display: grid; gap: 1rem 4rem; margin-block: 2rem 1rem; }
+.traditions h3 { margin: 0; color: #8c4026; font-size: 1.45rem; }
+.traditions dt { border-top: 1px solid #ccd7dd; padding-top: 1rem; font-weight: 700; font-size: 1.15rem; }
+.traditions dd { margin: .35rem 0 1.3rem; color: var(--muted); }
+summary { cursor: pointer; color: #244e67; }
+@media (min-width: 48rem) { .traditions { grid-template-columns: 1fr 1fr; } }
+.reasons { display: grid; gap: 1rem; padding: 0; list-style: none; margin-block: 1.5rem; }
+.reasons li { border-inline-start: 3px solid #8c4026; padding-inline-start: 1rem; }
+.reasons strong { font-size: 1.2rem; }
+.reasons p { margin: .15rem 0 0; }
+.cta { display: inline-block; margin-block: .25rem 1rem; padding: .8rem 1.4rem; border-radius: .6rem; background: var(--ink); color: white; font-weight: 700; text-decoration: none; }
+.cta[hidden] { display: none; }
+.check-steps { padding-inline-start: 1.4rem; max-width: 72ch; }
+.check-steps li { margin-block: .9rem; padding-inline-start: .3rem; }
+.check-steps p { margin: .15rem 0 0; }
+blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-radius: .55rem; }
+</style>
+</head>
+<body>
+<header class="wrap"><div class="brand"><img src="../assets/logo.webp" width="70" height="70" alt="">Fate Drop</div>
+<select id="language" aria-label="언어" autocomplete="off" hidden>
+<option value="en" lang="en">English</option>
+<option value="fr" lang="fr">Français</option>
+<option value="de" lang="de">Deutsch</option>
+<option value="it" lang="it">Italiano</option>
+<option value="ko" lang="ko">한국어</option>
+<option value="ja" lang="ja">日本語</option>
+<option value="vi" lang="vi">Tiếng Việt</option>
+<option value="th" lang="th">ภาษาไทย</option>
+<option value="zh-Hans" lang="zh-Hans">简体中文</option>
+<option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+</select></header>
+<main>
+<section class="hero wrap">
+<div>
+<h1 id="headline">AI는 풀이에 능해도 명식을 잘못 짤 때가 있어요</h1>
+<ul class="reasons" id="reasons">
+<li><strong>명식을 틀릴 수 있어요.</strong><p>태어난 시간만 알려 주면 AI가 사주를 잘못 계산하기도 해요. 명식이 틀리면 아무리 멋진 풀이도 소용없어요.</p></li>
+<li><strong>프롬프트 쓰기가 어려워요.</strong><p>유파, 대운, 세운까지 알려 줘야 해요. 질문이 모호하면 답도 두루뭉술해져요.</p></li>
+</ul>
+<p id="purpose" class="lede">그래서 Fate Drop을 만들었어요. iPhone에서 사주 명식이나 자미두수 명반을 만들고, 질문과 유파에 맞춰 프롬프트를 써 줘요. 복사해서 자주 쓰는 AI에 붙여 넣으면 돼요.</p>
+<p id="schools">사주 · 자평, 맹파, 격국</p>
+<p id="disclaimer" class="muted">재미로 가볍게 봐 주세요. 사주 보고 바로 퇴사하면 곤란하잖아요.</p>
+</div>
+<figure><img id="bazi-screen" src="../assets/screens/bazi-ko.webp" fetchpriority="high" alt="사주 명식의 네 기둥과 오행 분포" width="804" height="1748"><figcaption id="caption">iPhone용 Fate Drop · 예시 프로필</figcaption></figure>
+</section>
+<section class="hero ziwei wrap" aria-labelledby="ziwei">
+<div>
+<h2 id="ziwei">자미두수</h2>
+<p id="question">“올해 이직해도 될까요?” 열두 궁 가운데 관록궁(官禄)을 눌러 보세요. 같은 질문도 유파마다 살펴보는 곳이 달라요.</p>
+<p id="methods">삼합파는 삼방사정을, 중주파는 별의 조합을 살펴봐요. 비성파는 사화가 어느 궁에서 어느 궁으로 이동하는지 따라가요.</p>
+<p id="compare">프롬프트를 복사해 자주 쓰는 AI에 붙여 넣으세요. 유파를 바꿔 다시 질문하면 각 풀이의 근거를 비교할 수 있어요.</p>
+</div>
+<figure><img id="ziwei-screen" src="../assets/screens/ziwei-ko.webp" loading="lazy" alt="열두 궁과 별을 보여 주는 자미두수 명반" width="804" height="1748"></figure>
+</section>
+<section class="wrap">
+<h2 id="guide">AI랑 살짝 신비한 얘기 해볼까요?</h2>
+<ol class="steps" id="steps">
+<li><strong>Fate Drop이 명식을 세워요.</strong><p>태어난 곳에 맞춰 진태양시로 바꾼 뒤 사주 명식이나 자미두수 명반을 만들어요.</p></li>
+<li><strong>Fate Drop이 프롬프트를 써요.</strong><p>주제와 유파를 고르면 명식 정보와 풀이 방법을 함께 담아요.</p></li>
+<li><strong>선택한 AI가 풀이해요.</strong><p>복사하고 붙여 넣어 보내세요. AI가 바뀌면 답도 달라질 수 있어요.</p></li>
+</ol>
+</section>
+<section class="checks" aria-labelledby="checks"><div class="wrap">
+<h2 id="checks">믿기 전에 AI를 시험해 보세요</h2>
+<p id="checksIntro">중국 점술에는 ‘과삼관(過三關)’이라는 오랜 관습이 있어요. 지난 일 세 가지를 맞히는지 먼저 보고, 풀이를 더 들을지 정하는 거예요. AI에게도 똑같이 해 볼 수 있어요. 질문은 직접 하시면 돼요.</p>
+<ol class="check-steps" id="checkSteps">
+<li><strong>먼저 적어 두세요.</strong><p>이사, 이직, 졸업처럼 지난 일 세 가지와 그 연도를 혼자만 적어 두세요. AI에게는 알려 주지 마세요.</p></li>
+<li><strong>AI에게 물어보세요.</strong><p>Fate Drop 프롬프트를 붙여 넣고 풀이가 끝나면 같은 대화창에서 이어서 물어보세요.</p><blockquote id="checkQuestion">이 명식이나 명반만 보고 제가 이사, 이직, 졸업을 했을 가능성이 가장 높은 해를 하나씩만 말해 주세요. 근거도 설명해 주세요.</blockquote></li>
+<li><strong>답을 맞춰 보세요.</strong><p>맞힌 것만 기억하지 말고 틀린 것도 함께 세어 보세요.</p></li>
+</ol>
+<p id="checksNote">세 가지를 다 맞혀도 우연일 수 있어요. 미래를 예측할 수 있다는 증거는 아니니 재미있는 테스트로만 즐겨 주세요.</p>
+<p id="limits" class="muted">사주와 자미두수는 태어난 때를 바탕으로 풀이하는 중국 전통 명리예요. 종교가 아니며 특별한 믿음이 없어도 괜찮아요. 정확도에는 한계가 있으니 참고용으로만 가볍게 즐겨 주세요.</p>
+</div></section>
+<section class="celebrity wrap" aria-labelledby="celebrity-name">
+<div class="celebrity-chart" id="celebrity-chart">
+<div class="celebrity-pillar"><span>년주</span><img src="../assets/charts/stem-ding.webp" alt="丁" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-chou.webp" alt="丑" lang="zh" width="173" height="221" loading="lazy"></div>
+<div class="celebrity-pillar"><span>월주</span><img src="../assets/charts/stem-gui.webp" alt="癸" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-mao.webp" alt="卯" lang="zh" width="173" height="221" loading="lazy"></div>
+<div class="celebrity-pillar"><span>일주</span><img src="../assets/charts/stem-xin.webp" alt="辛" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-wei.webp" alt="未" lang="zh" width="173" height="221" loading="lazy"></div>
+<div class="celebrity-pillar"><span>시주</span><img src="../assets/charts/stem-jia.webp" alt="甲" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-wu.webp" alt="午" lang="zh" width="173" height="221" loading="lazy"></div>
+</div>
+<div>
+<h2 id="celebrity-name">차은우</h2>
+<p id="celebrity-bio">아스트로 멤버이자 배우. 무대에서도 드라마에서도 만날 수 있어요.</p>
+</div>
+</section>
+<section class="history" aria-labelledby="history-title"><div class="wrap">
+<h2 id="history-title">자평명리, 그게 뭐예요?</h2>
+<p id="origins">약 천 년 전 중국 송나라 무렵, 서자평과 관련 있다고 전해지는 방식은 태어난 해, 달, 날, 시를 사용했어요. 각각 한자 두 글자로 나타내니, 모두 여덟 글자. 그래서 팔자예요.</p>
+<p id="legacy">옛사람들은 이걸로 인생과 운의 흐름을 살펴봤어요. 천 년이 지나도 연애가 궁금한 건 똑같네요. 달라진 건 단톡방 정도?</p>
+<p><a id="source" href="https://ctext.org/wiki.pl?chapter=714361&amp;if=en&amp;remap=gb">역사 문헌 목록 보기</a></p>
+<div class="zi-history">
+<h2 id="ziHistory" data-history>자미두수는 어디서 왔을까요?</h2>
+<p id="ziOrigins" data-history>고대 중국에서 자미원은 천제의 거처를 상징했고 ‘자궁(紫宮)’은 황궁을 뜻하는 말로도 쓰였어요. 요즘 자미두수를 ‘제왕의 학문’이라고도 부르지만, 믿을 만한 옛 출처는 찾지 못했어요. 1607년의 《속도장》에 같은 이름의 책 세 권이 실려 있지만, 사용하는 별은 오늘날의 자미두수와 뚜렷하게 달라요.</p>
+</div>
+</div></section>
+<section class="lineages wrap" aria-labelledby="lineages">
+<h2 id="lineages" data-history>여섯 가지 풀이법의 발자취</h2>
+<div class="traditions">
+<div><h3 id="bazi" data-history>사주</h3>
+<dl>
+<dt id="ziping" data-history>자평</dt><dd id="zipingHistory" data-history>서자평의 이름에서 유래했다고 전해져요. 《연해자평》은 태어난 날의 천간을 일간(日干)으로 삼아 다른 간지와의 관계를 살펴요. 지금 전해지는 《연해자평》은 서대승의 저작을 바탕으로 명나라 때 엮은 책이에요.</dd>
+<dt id="mangpai" data-history>맹파</dt><dd id="mangpaiHistory" data-history>시각장애인 역술가들이 외우기 쉬운 구결로 제자에게 기법을 전했어요. 지역마다 다른 전승을 훗날 맹파라고 통칭했고 일부는 책으로 정리됐어요.</dd>
+<dt id="geju" data-history>격국</dt><dd id="gejuHistory" data-history>자평법에서 발전했어요. 청나라 심효첨의 《자평진전》은 태어난 달의 월령을 바탕으로 격국이 성립하고 깨지고 다시 살아나는 조건을 정리했어요.</dd>
+</dl></div>
+<div><h3 id="ziGroup">자미두수</h3>
+<dl>
+<dt id="sanhe" data-history>삼합</dt><dd id="sanheHistory" data-history>여러 궁을 함께 보는 전통을 이어받아 대만에서 널리 퍼졌어요. 명궁을 볼 때 재백궁과 관록궁, 맞은편 천이궁을 함께 살펴요.</dd>
+<dt id="zhongzhou" data-history>중주</dt><dd id="zhongzhouHistory" data-history>20세기 후반 홍콩에서 왕정지가 강의와 저술로 알렸어요. 같은 궁이나 맞은편 궁에 자리한 별들을 하나의 조합으로 읽어요.</dd>
+<dt id="feixing" data-history>비성</dt><dd id="feixingHistory" data-history>1980년대 대만에서 널리 알려졌어요. 사화 개념을 발전시켜 어느 궁에서 출발해 어디로 향하는지 따라가며 궁 사이의 관계를 읽어요.</dd>
+</dl></div>
+</div>
+<details>
+<summary id="references" data-history>참고 자료</summary>
+<ul lang="zh-Hant">
+<li><a href="https://www.dpm.org.cn/lemmas/243823.html" lang="zh-Hans">故宫博物院 · 象天立宫</a></li>
+<li><a href="https://chinese.ncku.edu.tw/var/file/142/1142/img/4253/7502.pdf#page=26">成大中文學報 · 第七十五期</a></li>
+<li><a href="https://zh.wikisource.org/wiki/淵海子平大全">淵海子平</a></li>
+<li><a href="https://www.quanxue.cn/qt_mingxiang/mangpaimd/mangpaimd01.html" lang="zh-Hans">盲派秘典 · 前言</a></li>
+<li><a href="https://www.ncc.com.tw/fate/paleo/bg/bg_034.htm">子平真詮評註</a></li>
+<li><a href="https://myeong.app/zh/ziwei/schools">紫微斗數流派 · 三合派、飛星四化派與中州派</a></li>
+</ul>
+</details>
+</section>
+</main>
+<footer class="wrap">
+<span><span id="credit">💌 Fate Drop · made by <a href="mailto:jack.firewoods2026@gmail.com">DJ Jake</a> from </span> <span lang="zh-Hans">火森林</span></span>
+<img src="../assets/fire-five-woods.webp" alt="火木木木木木" lang="zh-Hans" loading="lazy" width="600" height="200">
+<a id="privacy" href="../privacy-ko.html">개인정보 처리방침</a>
+<div class="social-links">
+<a href="https://www.instagram.com/coffee_paranoia/" aria-label="Instagram"><img src="../assets/instagram.webp" width="26" height="26" alt=""></a>
+<a href="https://www.youtube.com/@JackVo" aria-label="YouTube"><img src="../assets/youtube.png" width="26" height="26" alt=""></a>
+<a href="https://www.linkedin.com/in/xuwupeng2000/" aria-label="LinkedIn"><img src="../assets/linkedin.png" width="26" height="26" alt=""></a>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fate Drop：四柱推命・紫微斗数の命盤と AI プロンプトの iPhone アプリ</title>
+<meta name="description" content="Fate Drop は iPhone で四柱推命と紫微斗数の命盤を作成し、鑑定用のプロンプトまで用意します。コピーして、いつもの AI に貼り付けるだけです。">
+<meta property="og:title" content="Fate Drop">
+<meta property="og:description" content="Fate Drop は iPhone で四柱推命と紫微斗数の命盤を作成し、鑑定用のプロンプトまで用意します。コピーして、いつもの AI に貼り付けるだけです。">
+<meta property="og:image" content="https://xuwupeng2000.github.io/fatedrop_web/assets/fate-drop.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="Fate Drop app icon">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/logo.webp" type="image/webp">
+<script defer src="https://cloud.umami.is/script.js" data-domains="xuwupeng2000.github.io" data-website-id="592c511d-7af7-4aef-a215-2c7a1019bbd2"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const picker = document.getElementById("language");
+  picker.value = document.documentElement.lang;
+  picker.hidden = false;
+  picker.addEventListener("change", () => {
+    // Storage can be blocked in private browsing. Navigation still works without it.
+    try { localStorage.setItem("language", picker.value); } catch {}
+    location.href = "../" + picker.value + "/";
+  });
+});
+</script>
+<style>
+:root { color-scheme: light; --ink: #16293a; --muted: #465e6d; --paper: #fcfdff; --blue: #e8f1f6; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 1.0625rem/1.6 system-ui,sans-serif; color: var(--ink); background: var(--paper); }
+.wrap { width: min(67rem, calc(100% - 2.5rem)); margin-inline: auto; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding-block: 1.5rem; }
+select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid #6b7f8c; border-radius: .45rem; padding: .3rem .5rem; }
+.brand { display: inline-flex; align-items: center; gap: .9rem; font-weight: 700; font-size: 1.375rem; }
+.brand img { border-radius: .65rem; box-shadow: 0 5px 12px #16293a29; }
+.celebrity { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(.85rem, 5vw, 3rem); align-items: center; padding-block: clamp(1.5rem, 4vw, 3rem); }
+.celebrity[hidden] { display: none; }
+.celebrity h2 { font-size: clamp(1.3rem, 3.5vw, 3rem); }
+.celebrity p { margin: .55rem 0; }
+.celebrity-chart { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.16rem, 1vw, .65rem); text-align: center; }
+.celebrity-pillar { min-width: 0; display: grid; align-content: start; gap: .25rem; font-size: clamp(.64rem, 1.6vw, .85rem); }
+.celebrity-pillar img { display: block; width: 100%; aspect-ratio: .78; object-fit: contain; border-radius: .28rem; }
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(2rem,7vw,6rem); padding-block: 2rem; }
+h1,h2 { font-family: Georgia,serif; line-height: 1.06; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: anywhere; margin: 0; }
+h1 { font-size: clamp(2.25rem,4.6vw,4rem); }
+h2 { font-size: clamp(2rem,4vw,3.5rem); }
+p { max-width: 57ch; }
+.lede { font-size: 1.2rem; }
+.muted, figcaption, footer { color: var(--muted); }
+figure { margin: 0; padding: 1.3rem 1rem .75rem; background: var(--blue); border-radius: 1rem; text-align: center; }
+figure img { display: block; width: min(100%,16.5rem); height: auto; margin-inline: auto; border: 5px solid var(--ink); border-radius: 1.75rem; box-shadow: 0 12px 28px #16293a30; }
+figcaption { margin-top: 1rem; font-size: .875rem; }
+.steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; padding: 0; list-style: none; margin-block: 1.5rem 3rem; }
+.steps li { background: white; box-shadow: 0 5px 20px #16293a14; padding: 1.25rem; border-radius: .55rem; }
+.steps p { margin: .4rem 0 0; }
+.history { background: var(--blue); padding-block: 2.5rem 3rem; }
+a { color: #244e67; text-underline-offset: .2em; }
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; padding-block: 1.25rem; }
+footer img { width: 10rem; height: auto; max-width: 100%; }
+.social-links { display: flex; justify-content: center; align-items: center; margin-inline-start: auto; }
+.social-links a { display: grid; width: 44px; height: 44px; place-items: center; }
+.social-links img { width: 26px; height: 26px; object-fit: contain; }
+.hero figure { background: #f5eee4; }
+#schools { color: #8c4026; font-weight: 600; }
+.ziwei figure { background: var(--blue); }
+.checks { background: #f5eee4; padding-block: 3rem; }
+.checks p { max-width: 72ch; }
+@media (min-width: 48rem) { .ziwei figure { grid-area: 1 / 1; } }
+@media (max-width: 47.999rem) { .hero,.steps { grid-template-columns: 1fr; } }
+:lang(th):is(h1,h2), :lang(vi):is(h1,h2) { line-height: 1.3; letter-spacing: normal; overflow-wrap: anywhere; }
+@media (max-width: 32rem) {
+  .celebrity:lang(vi), .celebrity:lang(th) { grid-template-columns: 1fr; }
+}
+.zi-history { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #bcced7; }
+.history p { max-width: 76ch; }
+.lineages { padding-block: 3rem; border-bottom: 1px solid #ccd7dd; }
+.traditions { display: grid; gap: 1rem 4rem; margin-block: 2rem 1rem; }
+.traditions h3 { margin: 0; color: #8c4026; font-size: 1.45rem; }
+.traditions dt { border-top: 1px solid #ccd7dd; padding-top: 1rem; font-weight: 700; font-size: 1.15rem; }
+.traditions dd { margin: .35rem 0 1.3rem; color: var(--muted); }
+summary { cursor: pointer; color: #244e67; }
+@media (min-width: 48rem) { .traditions { grid-template-columns: 1fr 1fr; } }
+.reasons { display: grid; gap: 1rem; padding: 0; list-style: none; margin-block: 1.5rem; }
+.reasons li { border-inline-start: 3px solid #8c4026; padding-inline-start: 1rem; }
+.reasons strong { font-size: 1.2rem; }
+.reasons p { margin: .15rem 0 0; }
+.cta { display: inline-block; margin-block: .25rem 1rem; padding: .8rem 1.4rem; border-radius: .6rem; background: var(--ink); color: white; font-weight: 700; text-decoration: none; }
+.cta[hidden] { display: none; }
+.check-steps { padding-inline-start: 1.4rem; max-width: 72ch; }
+.check-steps li { margin-block: .9rem; padding-inline-start: .3rem; }
+.check-steps p { margin: .15rem 0 0; }
+blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-radius: .55rem; }
+</style>
+</head>
+<body>
+<header class="wrap"><div class="brand"><img src="../assets/logo.webp" width="70" height="70" alt="">Fate Drop</div>
+<select id="language" aria-label="言語" autocomplete="off" hidden>
+<option value="en" lang="en">English</option>
+<option value="fr" lang="fr">Français</option>
+<option value="de" lang="de">Deutsch</option>
+<option value="it" lang="it">Italiano</option>
+<option value="ko" lang="ko">한국어</option>
+<option value="ja" lang="ja">日本語</option>
+<option value="vi" lang="vi">Tiếng Việt</option>
+<option value="th" lang="th">ภาษาไทย</option>
+<option value="zh-Hans" lang="zh-Hans">简体中文</option>
+<option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+</select></header>
+<main>
+<section class="hero wrap">
+<div>
+<h1 id="headline">AI は命式を読むのが得意。でも、作るときは？</h1>
+<ul class="reasons" id="reasons">
+<li><strong>命式を間違えることがあります。</strong><p>出生時刻だけを伝えると、AI は四柱の計算を誤ることがあります。命式が違えば、どんなに見事な鑑定も役に立ちません。</p></li>
+<li><strong>プロンプトを書くのが難しい。</strong><p>流派、大運、流年まで伝える必要があります。質問があいまいだと、答えもぼんやりします。</p></li>
+</ul>
+<p id="purpose" class="lede">そこで Fate Drop を作りました。iPhone で四柱推命の命式や紫微斗数の命盤を作成し、相談内容と流派に合わせたプロンプトを用意します。あとはコピーして、いつもの AI に貼り付けるだけです。</p>
+<p id="schools">四柱推命 · 子平、盲派、格局</p>
+<p id="disclaimer" class="muted">占いは気楽にお楽しみください。命式だけを見て、勢いで退職するのはお待ちください。</p>
+</div>
+<figure><img id="bazi-screen" src="../assets/screens/bazi-ja.webp" fetchpriority="high" alt="四柱推命の命式と五行の分布" width="804" height="1748"><figcaption id="caption">iPhone 版 Fate Drop · サンプルプロフィール</figcaption></figure>
+</section>
+<section class="hero ziwei wrap" aria-labelledby="ziwei">
+<div>
+<h2 id="ziwei">紫微斗数</h2>
+<p id="question">「今年は転職に向いている？」十二宮の中から官禄をタップしてみましょう。仕事を表す宮です。同じ問いでも、流派によって着眼点が変わります。</p>
+<p id="methods">三合派は三方四正、中州派は星の組み合わせ、飛星派は四化がどの宮からどの宮へ飛ぶかに注目します。</p>
+<p id="compare">プロンプトをコピーして、いつもの AI に貼り付けます。流派を変えてもう一度聞くと、解釈の根拠を比べられます。</p>
+</div>
+<figure><img id="ziwei-screen" src="../assets/screens/ziwei-ja.webp" loading="lazy" alt="十二宮と星を示す紫微斗数の命盤" width="804" height="1748"></figure>
+</section>
+<section class="wrap">
+<h2 id="guide">AI とちょっと不思議な話をしよう</h2>
+<ol class="steps" id="steps">
+<li><strong>Fate Drop が命盤を作成。</strong><p>出生地に合わせて真太陽時に換算し、四柱推命の命式や紫微斗数の命盤を作ります。</p></li>
+<li><strong>Fate Drop がプロンプトを作成。</strong><p>テーマと流派を選ぶと、命盤のデータと読み方をまとめて書き込みます。</p></li>
+<li><strong>お使いの AI が鑑定。</strong><p>コピーして貼り付け、送信します。AI が変われば答えも変わります。</p></li>
+</ol>
+</section>
+<section class="checks" aria-labelledby="checks"><div class="wrap">
+<h2 id="checks">信じる前に、AI を試してみよう</h2>
+<p id="checksIntro">中国の占いには「過三関」という昔ながらの習慣があります。過去の出来事を三つ言い当ててもらい、続きを聞くかどうかを決めるというものです。AI にも同じことを試せます。質問するのはあなた自身です。</p>
+<ol class="check-steps" id="checkSteps">
+<li><strong>まず書き留める。</strong><p>引っ越し、転職、卒業など、過去の出来事を三つ、年と一緒にメモします。AI には教えないでください。</p></li>
+<li><strong>AI に聞く。</strong><p>Fate Drop のプロンプトを貼り付け、鑑定が終わったら、同じチャットで続けてこう聞きます。</p><blockquote id="checkQuestion">この命式・命盤だけをもとに、私が引っ越し、転職、卒業をした可能性が最も高い年を、それぞれ一つずつ挙げ、根拠も説明してください。</blockquote></li>
+<li><strong>答え合わせをする。</strong><p>当たったものだけでなく、外れたものも数えましょう。</p></li>
+</ol>
+<p id="checksNote">三つとも当たっても、偶然かもしれません。未来を予測できる証明にはならないので、遊び感覚でお楽しみください。</p>
+<p id="limits" class="muted">四柱推命と紫微斗数は、生まれた日時をもとに読み解く中国の伝統的な占術です。宗教ではなく、信仰も必要ありません。精度には限界があります。参考や娯楽の範囲でお楽しみください。</p>
+</div></section>
+<section class="celebrity wrap" aria-labelledby="celebrity-name">
+<div class="celebrity-chart" id="celebrity-chart">
+<div class="celebrity-pillar"><span>年柱</span><img src="../assets/charts/stem-gui.webp" alt="癸" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-you.webp" alt="酉" lang="zh" width="173" height="221" loading="lazy"></div>
+<div class="celebrity-pillar"><span>月柱</span><img src="../assets/charts/stem-jia.webp" alt="甲" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-yin.webp" alt="寅" lang="zh" width="173" height="221" loading="lazy"></div>
+<div class="celebrity-pillar"><span>日柱</span><img src="../assets/charts/stem-yi.webp" alt="乙" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-mao.webp" alt="卯" lang="zh" width="173" height="221" loading="lazy"></div>
+<div class="celebrity-pillar"><span>時柱</span><img src="../assets/charts/stem-bing.webp" alt="丙" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-xu.webp" alt="戌" lang="zh" width="173" height="221" loading="lazy"></div>
+</div>
+<div>
+<h2 id="celebrity-name">オノ・ヨーコ</h2>
+<p id="celebrity-bio">音楽も現代アートも、遊び心いっぱいのアーティスト。</p>
+</div>
+</section>
+<section class="history" aria-labelledby="history-title"><div class="wrap">
+<h2 id="history-title">子平八字とは？</h2>
+<p id="origins">今から約千年前、中国の宋のころ。徐子平にゆかりがあるとされる占いでは、生まれた年・月・日・時刻を使いました。それぞれ漢字二文字で表すので、合わせて八文字。それが「八字」です。</p>
+<p id="legacy">昔の人は、これで人生や運の流れを読み取ろうとしました。千年たっても恋愛のことが気になるのは同じ。変わったのは、グループチャットで話すようになったことくらいかもしれません。</p>
+<p><a id="source" href="https://ctext.org/wiki.pl?chapter=714361&amp;if=en&amp;remap=gb">歴史資料の目録を読む</a></p>
+<div class="zi-history">
+<h2 id="ziHistory" data-history>紫微斗数はどこから来たの？</h2>
+<p id="ziOrigins" data-history>古代中国で紫微垣は天帝の住まいとされ、「紫宮」は皇宮の別名にもなりました。紫微斗数は「帝王の学」とも呼ばれますが、信頼できる古い出典は見つかっていません。1607年の『続道蔵』には同じ名前の書物が三巻収められていますが、使われている星は現在の紫微斗数とは大きく異なります。</p>
+</div>
+</div></section>
+<section class="lineages wrap" aria-labelledby="lineages">
+<h2 id="lineages" data-history>六つの読み方の歩み</h2>
+<div class="traditions">
+<div><h3 id="bazi" data-history>四柱推命</h3>
+<dl>
+<dt id="ziping" data-history>子平</dt><dd id="zipingHistory" data-history>徐子平にちなむとされる名称です。『淵海子平』では生まれた日の天干を日主とし、ほかの干支との関係を読みます。現在伝わる『淵海子平』は、徐大升の著作をもとに明代にまとめられたものです。</dd>
+<dt id="mangpai" data-history>盲派</dt><dd id="mangpaiHistory" data-history>目の不自由な鑑定師が覚えやすい口訣で弟子に伝えた技法です。地域ごとに異なる伝承が後に盲派と総称され、一部は書物にまとめられました。</dd>
+<dt id="geju" data-history>格局</dt><dd id="gejuHistory" data-history>子平法から発展しました。清代の沈孝瞻は『子平真詮』で、生まれ月の月令を手がかりに、格局が成立する条件や崩れる要因、救済の仕組みを整理しました。</dd>
+</dl></div>
+<div><h3 id="ziGroup">紫微斗数</h3>
+<dl>
+<dt id="sanhe" data-history>三合</dt><dd id="sanheHistory" data-history>複数の宮を合わせて読む伝統を受け継ぎ、台湾で広まりました。命宮を見るときは財帛宮、官禄宮、向かいの遷移宮も参照します。</dd>
+<dt id="zhongzhou" data-history>中州</dt><dd id="zhongzhouHistory" data-history>20世紀後半、香港で王亭之が講義や著作を通じて広めました。同じ宮や向かいの宮にある星を一つのまとまりとして捉えます。</dd>
+<dt id="feixing" data-history>飛星</dt><dd id="feixingHistory" data-history>1980年代の台湾で広まった手法です。四化の考え方を発展させ、飛び出す宮から行き先の宮までをたどって関係を読みます。</dd>
+</dl></div>
+</div>
+<details>
+<summary id="references" data-history>参考資料</summary>
+<ul lang="zh-Hant">
+<li><a href="https://www.dpm.org.cn/lemmas/243823.html" lang="zh-Hans">故宫博物院 · 象天立宫</a></li>
+<li><a href="https://chinese.ncku.edu.tw/var/file/142/1142/img/4253/7502.pdf#page=26">成大中文學報 · 第七十五期</a></li>
+<li><a href="https://zh.wikisource.org/wiki/淵海子平大全">淵海子平</a></li>
+<li><a href="https://www.quanxue.cn/qt_mingxiang/mangpaimd/mangpaimd01.html" lang="zh-Hans">盲派秘典 · 前言</a></li>
+<li><a href="https://www.ncc.com.tw/fate/paleo/bg/bg_034.htm">子平真詮評註</a></li>
+<li><a href="https://myeong.app/zh/ziwei/schools">紫微斗數流派 · 三合派、飛星四化派與中州派</a></li>
+</ul>
+</details>
+</section>
+</main>
+<footer class="wrap">
+<span><span id="credit">💌 Fate Drop · made by <a href="mailto:jack.firewoods2026@gmail.com">DJ Jake</a> from </span> <span lang="zh-Hans">火森林</span></span>
+<img src="../assets/fire-five-woods.webp" alt="火木木木木木" lang="zh-Hans" loading="lazy" width="600" height="200">
+<a id="privacy" href="../privacy-ja.html">プライバシーポリシー</a>
+<div class="social-links">
+<a href="https://www.instagram.com/coffee_paranoia/" aria-label="Instagram"><img src="../assets/instagram.webp" width="26" height="26" alt=""></a>
+<a href="https://www.youtube.com/@JackVo" aria-label="YouTube"><img src="../assets/youtube.png" width="26" height="26" alt=""></a>
+<a href="https://www.linkedin.com/in/xuwupeng2000/" aria-label="LinkedIn"><img src="../assets/linkedin.png" width="26" height="26" alt=""></a>
+</div>
+</footer>
+</body>
+</html>

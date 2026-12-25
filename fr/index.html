@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fate Drop : thèmes BaZi et Zi Wei avec prompts IA sur iPhone</title>
+<meta name="description" content="Fate Drop calcule ton thème BaZi ou Zi Wei Dou Shu sur iPhone et rédige un prompt expert à coller dans ton IA préférée.">
+<meta property="og:title" content="Fate Drop">
+<meta property="og:description" content="Fate Drop calcule ton thème BaZi ou Zi Wei Dou Shu sur iPhone et rédige un prompt expert à coller dans ton IA préférée.">
+<meta property="og:image" content="https://xuwupeng2000.github.io/fatedrop_web/assets/fate-drop.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="Fate Drop app icon">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/logo.webp" type="image/webp">
+<script defer src="https://cloud.umami.is/script.js" data-domains="xuwupeng2000.github.io" data-website-id="592c511d-7af7-4aef-a215-2c7a1019bbd2"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const picker = document.getElementById("language");
+  picker.value = document.documentElement.lang;
+  picker.hidden = false;
+  picker.addEventListener("change", () => {
+    // Storage can be blocked in private browsing. Navigation still works without it.
+    try { localStorage.setItem("language", picker.value); } catch {}
+    location.href = "../" + picker.value + "/";
+  });
+});
+</script>
+<style>
+:root { color-scheme: light; --ink: #16293a; --muted: #465e6d; --paper: #fcfdff; --blue: #e8f1f6; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 1.0625rem/1.6 system-ui,sans-serif; color: var(--ink); background: var(--paper); }
+.wrap { width: min(67rem, calc(100% - 2.5rem)); margin-inline: auto; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding-block: 1.5rem; }
+select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid #6b7f8c; border-radius: .45rem; padding: .3rem .5rem; }
+.brand { display: inline-flex; align-items: center; gap: .9rem; font-weight: 700; font-size: 1.375rem; }
+.brand img { border-radius: .65rem; box-shadow: 0 5px 12px #16293a29; }
+.celebrity { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(.85rem, 5vw, 3rem); align-items: center; padding-block: clamp(1.5rem, 4vw, 3rem); }
+.celebrity[hidden] { display: none; }
+.celebrity h2 { font-size: clamp(1.3rem, 3.5vw, 3rem); }
+.celebrity p { margin: .55rem 0; }
+.celebrity-chart { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.16rem, 1vw, .65rem); text-align: center; }
+.celebrity-pillar { min-width: 0; display: grid; align-content: start; gap: .25rem; font-size: clamp(.64rem, 1.6vw, .85rem); }
+.celebrity-pillar img { display: block; width: 100%; aspect-ratio: .78; object-fit: contain; border-radius: .28rem; }
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(2rem,7vw,6rem); padding-block: 2rem; }
+h1,h2 { font-family: Georgia,serif; line-height: 1.06; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: anywhere; margin: 0; }
+h1 { font-size: clamp(2.25rem,4.6vw,4rem); }
+h2 { font-size: clamp(2rem,4vw,3.5rem); }
+p { max-width: 57ch; }
+.lede { font-size: 1.2rem; }
+.muted, figcaption, footer { color: var(--muted); }
+figure { margin: 0; padding: 1.3rem 1rem .75rem; background: var(--blue); border-radius: 1rem; text-align: center; }
+figure img { display: block; width: min(100%,16.5rem); height: auto; margin-inline: auto; border: 5px solid var(--ink); border-radius: 1.75rem; box-shadow: 0 12px 28px #16293a30; }
+figcaption { margin-top: 1rem; font-size: .875rem; }
+.steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; padding: 0; list-style: none; margin-block: 1.5rem 3rem; }
+.steps li { background: white; box-shadow: 0 5px 20px #16293a14; padding: 1.25rem; border-radius: .55rem; }
+.steps p { margin: .4rem 0 0; }
+.history { background: var(--blue); padding-block: 2.5rem 3rem; }
+a { color: #244e67; text-underline-offset: .2em; }
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; padding-block: 1.25rem; }
+footer img { width: 10rem; height: auto; max-width: 100%; }
+.social-links { display: flex; justify-content: center; align-items: center; margin-inline-start: auto; }
+.social-links a { display: grid; width: 44px; height: 44px; place-items: center; }
+.social-links img { width: 26px; height: 26px; object-fit: contain; }
+.hero figure { background: #f5eee4; }
+#schools { color: #8c4026; font-weight: 600; }
+.ziwei figure { background: var(--blue); }
+.checks { background: #f5eee4; padding-block: 3rem; }
+.checks p { max-width: 72ch; }
+@media (min-width: 48rem) { .ziwei figure { grid-area: 1 / 1; } }
+@media (max-width: 47.999rem) { .hero,.steps { grid-template-columns: 1fr; } }
+:lang(th):is(h1,h2), :lang(vi):is(h1,h2) { line-height: 1.3; letter-spacing: normal; overflow-wrap: anywhere; }
+@media (max-width: 32rem) {
+  .celebrity:lang(vi), .celebrity:lang(th) { grid-template-columns: 1fr; }
+}
+.zi-history { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #bcced7; }
+.history p { max-width: 76ch; }
+.lineages { padding-block: 3rem; border-bottom: 1px solid #ccd7dd; }
+.traditions { display: grid; gap: 1rem 4rem; margin-block: 2rem 1rem; }
+.traditions h3 { margin: 0; color: #8c4026; font-size: 1.45rem; }
+.traditions dt { border-top: 1px solid #ccd7dd; padding-top: 1rem; font-weight: 700; font-size: 1.15rem; }
+.traditions dd { margin: .35rem 0 1.3rem; color: var(--muted); }
+summary { cursor: pointer; color: #244e67; }
+@media (min-width: 48rem) { .traditions { grid-template-columns: 1fr 1fr; } }
+.reasons { display: grid; gap: 1rem; padding: 0; list-style: none; margin-block: 1.5rem; }
+.reasons li { border-inline-start: 3px solid #8c4026; padding-inline-start: 1rem; }
+.reasons strong { font-size: 1.2rem; }
+.reasons p { margin: .15rem 0 0; }
+.cta { display: inline-block; margin-block: .25rem 1rem; padding: .8rem 1.4rem; border-radius: .6rem; background: var(--ink); color: white; font-weight: 700; text-decoration: none; }
+.cta[hidden] { display: none; }
+.check-steps { padding-inline-start: 1.4rem; max-width: 72ch; }
+.check-steps li { margin-block: .9rem; padding-inline-start: .3rem; }
+.check-steps p { margin: .15rem 0 0; }
+blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-radius: .55rem; }
+</style>
+</head>
+<body>
+<header class="wrap"><div class="brand"><img src="../assets/logo.webp" width="70" height="70" alt="">Fate Drop</div>
+<select id="language" aria-label="Langue" autocomplete="off" hidden>
+<option value="en" lang="en">English</option>
+<option value="fr" lang="fr">Français</option>
+<option value="de" lang="de">Deutsch</option>
+<option value="it" lang="it">Italiano</option>
+<option value="ko" lang="ko">한국어</option>
+<option value="ja" lang="ja">日本語</option>
+<option value="vi" lang="vi">Tiếng Việt</option>
+<option value="th" lang="th">ภาษาไทย</option>
+<option value="zh-Hans" lang="zh-Hans">简体中文</option>
+<option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+</select></header>
+<main>
+<section class="hero wrap">
+<div>
+<h1 id="headline">L’IA sait lire un thème. Et le calculer ?</h1>
+<ul class="reasons" id="reasons">
+<li><strong>Elle peut se tromper de thème.</strong><p>Avec ta seule heure de naissance, l’IA calcule parfois mal les quatre piliers. Même la plus belle lecture ne sert à rien si le thème est faux.</p></li>
+<li><strong>Un bon prompt est difficile à écrire.</strong><p>Il faut préciser l’école, les cycles de chance et l’année en cours. À question vague, réponse vague.</p></li>
+</ul>
+<p id="purpose" class="lede">C’est pour ça que j’ai créé Fate Drop. L’app calcule ton thème BaZi ou Zi Wei Dou Shu sur ton iPhone, puis rédige un prompt adapté à ta question et à ton école. Copie-le dans ton IA préférée.</p>
+<p id="schools">BaZi · Zi Ping, Mang Pai, Ge Ju</p>
+<p id="disclaimer" class="muted">Prends ça avec du recul. Évite de démissionner sur un coup de BaZi.</p>
+</div>
+<figure><img id="bazi-screen" src="../assets/screens/bazi-fr.webp" fetchpriority="high" alt="Thème BaZi avec les quatre piliers et les cinq éléments" width="804" height="1748"><figcaption id="caption">Fate Drop sur iPhone · Profil de démo</figcaption></figure>
+</section>
+<section class="hero ziwei wrap" aria-labelledby="ziwei">
+<div>
+<h2 id="ziwei">Zi Wei Dou Shu</h2>
+<p id="question">« Est-ce le bon moment pour changer de travail cette année ? » Parmi les douze palais du thème, touche 官禄, le palais de la carrière. Chaque école y cherche des indices différents.</p>
+<p id="methods">San He compare les palais liés entre eux. Zhong Zhou étudie les combinaisons d’étoiles. Fei Xing suit les quatre transformations d’un palais à l’autre.</p>
+<p id="compare">Copie le prompt et colle-le dans ton IA préférée. Change d’école et repose la question pour comparer les raisonnements.</p>
+</div>
+<figure><img id="ziwei-screen" src="../assets/screens/ziwei-fr.webp" loading="lazy" alt="Les douze palais et les étoiles du thème Zi Wei" width="804" height="1748"></figure>
+</section>
+<section class="wrap">
+<h2 id="guide">Ta lecture en trois étapes</h2>
+<ol class="steps" id="steps">
+<li><strong>Fate Drop calcule le thème.</strong><p>L’app convertit ton heure de naissance en heure solaire vraie, puis établit ton thème BaZi ou Zi Wei.</p></li>
+<li><strong>Fate Drop rédige le prompt.</strong><p>Choisis un sujet et une école. Les données du thème et la méthode de lecture y sont réunies.</p></li>
+<li><strong>Ton IA fait la lecture.</strong><p>Copie, colle, envoie. Une autre IA peut donner une autre réponse.</p></li>
+</ol>
+</section>
+<section class="checks" aria-labelledby="checks"><div class="wrap">
+<h2 id="checks">Mets l’IA à l’épreuve</h2>
+<p id="checksIntro">Il existe une vieille habitude dans la divination chinoise : avant d’écouter la suite, on vérifie que le devin tombe juste sur trois faits du passé. Tu peux faire pareil avec l’IA. C’est toi qui poses les questions.</p>
+<ol class="check-steps" id="checkSteps">
+<li><strong>Note-les d’abord.</strong><p>Écris de ton côté trois événements passés et leur année, par exemple un déménagement, un changement de travail et un diplôme. N’en dis rien à l’IA.</p></li>
+<li><strong>Interroge l’IA.</strong><p>Colle le prompt de Fate Drop. Une fois la lecture terminée, demande dans la même conversation :</p><blockquote id="checkQuestion">En te basant uniquement sur ce thème, indique les années où j’ai le plus probablement déménagé, changé de travail et obtenu mon diplôme. Donne une seule année par événement et explique pourquoi.</blockquote></li>
+<li><strong>Compare les réponses.</strong><p>Compte aussi les erreurs, pas seulement les bonnes réponses.</p></li>
+</ol>
+<p id="checksNote">Même trois bonnes réponses peuvent relever du hasard. Elles ne prouvent pas que l’IA sait prédire l’avenir. Prends-le comme un petit test amusant.</p>
+<p id="limits" class="muted">Le BaZi et le Zi Wei Dou Shu sont des méthodes chinoises traditionnelles de lecture du thème de naissance. Ce ne sont pas des religions et ils ne demandent aucune croyance. La précision reste limitée. À lire pour le plaisir et pour nourrir ta réflexion.</p>
+</div></section>
+<section class="celebrity wrap" aria-labelledby="celebrity-name">
+<div class="celebrity-chart" id="celebrity-chart">
+<div class="celebrity-pillar"><span>Année</span><img src="../assets/charts/stem-ren.webp" alt="壬" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-xu.webp" alt="戌" lang="zh" width="173" height="221" loading="lazy"></div>
+<div class="celebrity-pillar"><span>Mois</span><img src="../assets/charts/stem-wu.webp" alt="戊" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-shen.webp" alt="申" lang="zh" width="173" height="221" loading="lazy"></div>
+<div class="celebrity-pillar"><span>Jour</span><img src="../assets/charts/stem-wu.webp" alt="戊" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-shen.webp" alt="申" lang="zh" width="173" height="221" loading="lazy"></div>
+<div class="celebrity-pillar"><span>Heure</span><img src="../assets/charts/stem-jia.webp" alt="甲" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-yin.webp" alt="寅" lang="zh" width="173" height="221" loading="lazy"></div>
+</div>
+<div>
+<h2 id="celebrity-name">Claude Debussy</h2>
+<p id="celebrity-bio">Le compositeur de Clair de lune. Trois notes et la pièce change d’ambiance.</p>
+</div>
+</section>
+<section class="history" aria-labelledby="history-title"><div class="wrap">
+<h2 id="history-title">Au fait, c’est quoi le BaZi de Ziping ?</h2>
+<p id="origins">Il y a environ 1 000 ans, à l’époque de la dynastie Song en Chine, une méthode associée à Xu Ziping utilisait quatre infos sur ta naissance : l’année, le mois, le jour et l’heure. Deux caractères chinois par info : voilà les « huit caractères » du BaZi.</p>
+<p id="legacy">On s’en servait pour chercher des tendances dans la vie et la chance. Mille ans plus tard, on pose toujours des questions sur l’amour. C’est le chat de groupe qui a changé.</p>
+<p><a id="source" href="https://ctext.org/wiki.pl?chapter=714361&amp;if=en&amp;remap=gb">Consulter la notice historique</a></p>
+<div class="zi-history">
+<h2 id="ziHistory" data-history>D’où vient le Zi Wei Dou Shu ?</h2>
+<p id="ziOrigins" data-history>En Chine ancienne, l’enceinte céleste de Zi Wei représentait la demeure de l’empereur céleste, et « palais pourpre » désignait aussi le palais impérial. On appelle souvent aujourd’hui le Zi Wei Dou Shu « l’art des empereurs », mais nous n’avons pas trouvé de source ancienne fiable pour cette expression. Le supplément au Canon taoïste de 1607 contient un ouvrage du même nom en trois volumes, mais ses étoiles diffèrent nettement de celles utilisées aujourd’hui.</p>
+</div>
+</div></section>
+<section class="lineages wrap" aria-labelledby="lineages">
+<h2 id="lineages" data-history>Aux origines de six façons de lire un thème</h2>
+<div class="traditions">
+<div><h3 id="bazi" data-history>BaZi</h3>
+<dl>
+<dt id="ziping" data-history>Zi Ping</dt><dd id="zipingHistory" data-history>Son nom est traditionnellement associé à Xu Ziping. Le classique Yuan Hai Zi Ping prend le tronc céleste du jour de naissance comme point de départ pour lire les autres caractères. Le Yuan Hai Zi Ping que nous connaissons a été compilé sous les Ming à partir des ouvrages de Xu Dasheng.</dd>
+<dt id="mangpai" data-history>Mang Pai</dt><dd id="mangpaiHistory" data-history>Des praticiens aveugles transmettaient leur savoir en vers faciles à retenir. Le nom Mang Pai a fini par réunir plusieurs traditions locales, dont certaines ont ensuite été publiées.</dd>
+<dt id="geju" data-history>Ge Ju</dt><dd id="gejuHistory" data-history>Cette approche est issue du Zi Ping. Sous les Qing, Shen Xiaozhan explique dans le Zi Ping Zhen Quan comment le mois de naissance aide à comprendre ce qui forme, fragilise ou rétablit une structure.</dd>
+</dl></div>
+<div><h3 id="ziGroup">Zi Wei Dou Shu</h3>
+<dl>
+<dt id="sanhe" data-history>San He</dt><dd id="sanheHistory" data-history>Cette lecture traditionnelle de plusieurs palais à la fois s’est répandue à Taïwan. Pour étudier le palais de la vie, on consulte aussi ceux de la richesse, de la carrière et des déplacements.</dd>
+<dt id="zhongzhou" data-history>Zhong Zhou</dt><dd id="zhongzhouHistory" data-history>À Hong Kong, dans la seconde moitié du XXᵉ siècle, Wang Tingzhi a popularisé cette approche par ses cours et ses livres. Il étudie ensemble les étoiles qui partagent un palais ou se font face.</dd>
+<dt id="feixing" data-history>Fei Xing</dt><dd id="feixingHistory" data-history>Devenue populaire à Taïwan dans les années 1980, cette méthode développe la notion des quatre transformations en reliant chaque palais de départ à son palais d’arrivée.</dd>
+</dl></div>
+</div>
+<details>
+<summary id="references" data-history>Références</summary>
+<ul lang="zh-Hant">
+<li><a href="https://www.dpm.org.cn/lemmas/243823.html" lang="zh-Hans">故宫博物院 · 象天立宫</a></li>
+<li><a href="https://chinese.ncku.edu.tw/var/file/142/1142/img/4253/7502.pdf#page=26">成大中文學報 · 第七十五期</a></li>
+<li><a href="https://zh.wikisource.org/wiki/淵海子平大全">淵海子平</a></li>
+<li><a href="https://www.quanxue.cn/qt_mingxiang/mangpaimd/mangpaimd01.html" lang="zh-Hans">盲派秘典 · 前言</a></li>
+<li><a href="https://www.ncc.com.tw/fate/paleo/bg/bg_034.htm">子平真詮評註</a></li>
+<li><a href="https://myeong.app/zh/ziwei/schools">紫微斗數流派 · 三合派、飛星四化派與中州派</a></li>
+</ul>
+</details>
+</section>
+</main>
+<footer class="wrap">
+<span><span id="credit">💌 Fate Drop · made by <a href="mailto:jack.firewoods2026@gmail.com">DJ Jake</a> from </span> <span lang="zh-Hans">火森林</span></span>
+<img src="../assets/fire-five-woods.webp" alt="火木木木木木" lang="zh-Hans" loading="lazy" width="600" height="200">
+<a id="privacy" href="../privacy-fr.html">Politique de confidentialité</a>
+<div class="social-links">
+<a href="https://www.instagram.com/coffee_paranoia/" aria-label="Instagram"><img src="../assets/instagram.webp" width="26" height="26" alt=""></a>
+<a href="https://www.youtube.com/@JackVo" aria-label="YouTube"><img src="../assets/youtube.png" width="26" height="26" alt=""></a>
+<a href="https://www.linkedin.com/in/xuwupeng2000/" aria-label="LinkedIn"><img src="../assets/linkedin.png" width="26" height="26" alt=""></a>
+</div>
+</footer>
+</body>
+</html>

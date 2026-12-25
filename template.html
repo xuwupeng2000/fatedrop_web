@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{pageTitle}}</title>
+<meta name="description" content="{{description}}">
+<meta property="og:title" content="Fate Drop">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="https://xuwupeng2000.github.io/fatedrop_web/assets/fate-drop.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="Fate Drop app icon">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="{{base}}assets/logo.webp" type="image/webp">
+<script defer src="https://cloud.umami.is/script.js" data-domains="xuwupeng2000.github.io" data-website-id="592c511d-7af7-4aef-a215-2c7a1019bbd2"></script>
+<script>
+{{redirect}}document.addEventListener("DOMContentLoaded", () => {
+  const picker = document.getElementById("language");
+  picker.value = document.documentElement.lang;
+  picker.hidden = false;
+  picker.addEventListener("change", () => {
+    // Storage can be blocked in private browsing. Navigation still works without it.
+    try { localStorage.setItem("language", picker.value); } catch {}
+    location.href = "{{base}}" + picker.value + "/";
+  });
+});
+</script>
+<style>
+:root { color-scheme: light; --ink: #16293a; --muted: #465e6d; --paper: #fcfdff; --blue: #e8f1f6; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 1.0625rem/1.6 system-ui,sans-serif; color: var(--ink); background: var(--paper); }
+.wrap { width: min(67rem, calc(100% - 2.5rem)); margin-inline: auto; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding-block: 1.5rem; }
+select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid #6b7f8c; border-radius: .45rem; padding: .3rem .5rem; }
+.brand { display: inline-flex; align-items: center; gap: .9rem; font-weight: 700; font-size: 1.375rem; }
+.brand img { border-radius: .65rem; box-shadow: 0 5px 12px #16293a29; }
+.celebrity { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(.85rem, 5vw, 3rem); align-items: center; padding-block: clamp(1.5rem, 4vw, 3rem); }
+.celebrity[hidden] { display: none; }
+.celebrity h2 { font-size: clamp(1.3rem, 3.5vw, 3rem); }
+.celebrity p { margin: .55rem 0; }
+.celebrity-chart { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.16rem, 1vw, .65rem); text-align: center; }
+.celebrity-pillar { min-width: 0; display: grid; align-content: start; gap: .25rem; font-size: clamp(.64rem, 1.6vw, .85rem); }
+.celebrity-pillar img { display: block; width: 100%; aspect-ratio: .78; object-fit: contain; border-radius: .28rem; }
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(2rem,7vw,6rem); padding-block: 2rem; }
+h1,h2 { font-family: Georgia,serif; line-height: 1.06; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: anywhere; margin: 0; }
+h1 { font-size: clamp(2.25rem,4.6vw,4rem); }
+h2 { font-size: clamp(2rem,4vw,3.5rem); }
+p { max-width: 57ch; }
+.lede { font-size: 1.2rem; }
+.muted, figcaption, footer { color: var(--muted); }
+figure { margin: 0; padding: 1.3rem 1rem .75rem; background: var(--blue); border-radius: 1rem; text-align: center; }
+figure img { display: block; width: min(100%,16.5rem); height: auto; margin-inline: auto; border: 5px solid var(--ink); border-radius: 1.75rem; box-shadow: 0 12px 28px #16293a30; }
+figcaption { margin-top: 1rem; font-size: .875rem; }
+.steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; padding: 0; list-style: none; margin-block: 1.5rem 3rem; }
+.steps li { background: white; box-shadow: 0 5px 20px #16293a14; padding: 1.25rem; border-radius: .55rem; }
+.steps p { margin: .4rem 0 0; }
+.history { background: var(--blue); padding-block: 2.5rem 3rem; }
+a { color: #244e67; text-underline-offset: .2em; }
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; padding-block: 1.25rem; }
+footer img { width: 10rem; height: auto; max-width: 100%; }
+.social-links { display: flex; justify-content: center; align-items: center; margin-inline-start: auto; }
+.social-links a { display: grid; width: 44px; height: 44px; place-items: center; }
+.social-links img { width: 26px; height: 26px; object-fit: contain; }
+.hero figure { background: #f5eee4; }
+#schools { color: #8c4026; font-weight: 600; }
+.ziwei figure { background: var(--blue); }
+.checks { background: #f5eee4; padding-block: 3rem; }
+.checks p { max-width: 72ch; }
+@media (min-width: 48rem) { .ziwei figure { grid-area: 1 / 1; } }
+@media (max-width: 47.999rem) { .hero,.steps { grid-template-columns: 1fr; } }
+:lang(th):is(h1,h2), :lang(vi):is(h1,h2) { line-height: 1.3; letter-spacing: normal; overflow-wrap: anywhere; }
+@media (max-width: 32rem) {
+  .celebrity:lang(vi), .celebrity:lang(th) { grid-template-columns: 1fr; }
+}
+.zi-history { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #bcced7; }
+.history p { max-width: 76ch; }
+.lineages { padding-block: 3rem; border-bottom: 1px solid #ccd7dd; }
+.traditions { display: grid; gap: 1rem 4rem; margin-block: 2rem 1rem; }
+.traditions h3 { margin: 0; color: #8c4026; font-size: 1.45rem; }
+.traditions dt { border-top: 1px solid #ccd7dd; padding-top: 1rem; font-weight: 700; font-size: 1.15rem; }
+.traditions dd { margin: .35rem 0 1.3rem; color: var(--muted); }
+summary { cursor: pointer; color: #244e67; }
+@media (min-width: 48rem) { .traditions { grid-template-columns: 1fr 1fr; } }
+.reasons { display: grid; gap: 1rem; padding: 0; list-style: none; margin-block: 1.5rem; }
+.reasons li { border-inline-start: 3px solid #8c4026; padding-inline-start: 1rem; }
+.reasons strong { font-size: 1.2rem; }
+.reasons p { margin: .15rem 0 0; }
+.cta { display: inline-block; margin-block: .25rem 1rem; padding: .8rem 1.4rem; border-radius: .6rem; background: var(--ink); color: white; font-weight: 700; text-decoration: none; }
+.cta[hidden] { display: none; }
+.check-steps { padding-inline-start: 1.4rem; max-width: 72ch; }
+.check-steps li { margin-block: .9rem; padding-inline-start: .3rem; }
+.check-steps p { margin: .15rem 0 0; }
+blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-radius: .55rem; }
+</style>
+</head>
+<body>
+<header class="wrap"><div class="brand"><img src="{{base}}assets/logo.webp" width="70" height="70" alt="">Fate Drop</div>
+<select id="language" aria-label="{{label}}" autocomplete="off" hidden>
+{{options}}
+</select></header>
+<main>
+<section class="hero wrap">
+<div>
+<h1 id="headline">{{headline}}</h1>
+<ul class="reasons" id="reasons">
+{{reasons}}
+</ul>
+<p id="purpose" class="lede">{{purpose}}</p>
+{{cta}}<p id="schools">{{schools}}</p>
+<p id="disclaimer" class="muted">{{disclaimer}}</p>
+</div>
+<figure><img id="bazi-screen" src="{{base}}assets/screens/bazi-{{lang}}.webp" fetchpriority="high" alt="{{image}}" width="804" height="1748"><figcaption id="caption">{{caption}}</figcaption></figure>
+</section>
+<section class="hero ziwei wrap" aria-labelledby="ziwei">
+<div>
+<h2 id="ziwei">{{ziwei}}</h2>
+<p id="question">{{question}}</p>
+<p id="methods">{{methods}}</p>
+<p id="compare">{{compare}}</p>
+</div>
+<figure><img id="ziwei-screen" src="{{base}}assets/screens/ziwei-{{lang}}.webp" loading="lazy" alt="{{ziImage}}" width="804" height="1748"></figure>
+</section>
+<section class="wrap">
+<h2 id="guide">{{guide}}</h2>
+<ol class="steps" id="steps">
+{{steps}}
+</ol>
+</section>
+<section class="checks" aria-labelledby="checks"><div class="wrap">
+<h2 id="checks">{{checks}}</h2>
+<p id="checksIntro">{{checksIntro}}</p>
+<ol class="check-steps" id="checkSteps">
+{{checkSteps}}
+</ol>
+<p id="checksNote">{{checksNote}}</p>
+<p id="limits" class="muted">{{limits}}</p>
+</div></section>
+<section class="celebrity wrap" aria-labelledby="celebrity-name">
+<div class="celebrity-chart" id="celebrity-chart">
+{{chart}}
+</div>
+<div>
+<h2 id="celebrity-name">{{personName}}</h2>
+<p id="celebrity-bio">{{personBio}}</p>
+</div>
+</section>
+<section class="history" aria-labelledby="history-title"><div class="wrap">
+<h2 id="history-title">{{history}}</h2>
+<p id="origins">{{origins}}</p>
+<p id="legacy">{{legacy}}</p>
+<p><a id="source" href="https://ctext.org/wiki.pl?chapter=714361&amp;if=en&amp;remap=gb">{{source}}</a></p>
+<div class="zi-history">
+<h2 id="ziHistory" data-history>{{ziHistory}}</h2>
+<p id="ziOrigins" data-history>{{ziOrigins}}</p>
+</div>
+</div></section>
+<section class="lineages wrap" aria-labelledby="lineages">
+<h2 id="lineages" data-history>{{lineages}}</h2>
+<div class="traditions">
+<div><h3 id="bazi" data-history>{{bazi}}</h3>
+<dl>
+<dt id="ziping" data-history>{{ziping}}</dt><dd id="zipingHistory" data-history>{{zipingHistory}}</dd>
+<dt id="mangpai" data-history>{{mangpai}}</dt><dd id="mangpaiHistory" data-history>{{mangpaiHistory}}</dd>
+<dt id="geju" data-history>{{geju}}</dt><dd id="gejuHistory" data-history>{{gejuHistory}}</dd>
+</dl></div>
+<div><h3 id="ziGroup">{{ziwei}}</h3>
+<dl>
+<dt id="sanhe" data-history>{{sanhe}}</dt><dd id="sanheHistory" data-history>{{sanheHistory}}</dd>
+<dt id="zhongzhou" data-history>{{zhongzhou}}</dt><dd id="zhongzhouHistory" data-history>{{zhongzhouHistory}}</dd>
+<dt id="feixing" data-history>{{feixing}}</dt><dd id="feixingHistory" data-history>{{feixingHistory}}</dd>
+</dl></div>
+</div>
+<details>
+<summary id="references" data-history>{{references}}</summary>
+<ul lang="zh-Hant">
+<li><a href="https://www.dpm.org.cn/lemmas/243823.html" lang="zh-Hans">故宫博物院 · 象天立宫</a></li>
+<li><a href="https://chinese.ncku.edu.tw/var/file/142/1142/img/4253/7502.pdf#page=26">成大中文學報 · 第七十五期</a></li>
+<li><a href="https://zh.wikisource.org/wiki/淵海子平大全">淵海子平</a></li>
+<li><a href="https://www.quanxue.cn/qt_mingxiang/mangpaimd/mangpaimd01.html" lang="zh-Hans">盲派秘典 · 前言</a></li>
+<li><a href="https://www.ncc.com.tw/fate/paleo/bg/bg_034.htm">子平真詮評註</a></li>
+<li><a href="https://myeong.app/zh/ziwei/schools">紫微斗數流派 · 三合派、飛星四化派與中州派</a></li>
+</ul>
+</details>
+</section>
+</main>
+<footer class="wrap">
+<span><span id="credit">{{creditStart}}<a href="mailto:jack.firewoods2026@gmail.com">DJ Jake</a>{{creditEnd}}</span> <span lang="zh-Hans">火森林</span></span>
+<img src="{{base}}assets/fire-five-woods.webp" alt="火木木木木木" lang="zh-Hans" loading="lazy" width="600" height="200">
+<a id="privacy" href="{{base}}{{privacyFile}}">{{privacy}}</a>
+<div class="social-links">
+<a href="https://www.instagram.com/coffee_paranoia/" aria-label="Instagram"><img src="{{base}}assets/instagram.webp" width="26" height="26" alt=""></a>
+<a href="https://www.youtube.com/@JackVo" aria-label="YouTube"><img src="{{base}}assets/youtube.png" width="26" height="26" alt=""></a>
+<a href="https://www.linkedin.com/in/xuwupeng2000/" aria-label="LinkedIn"><img src="{{base}}assets/linkedin.png" width="26" height="26" alt=""></a>
+</div>
+</footer>
+</body>
+</html>
