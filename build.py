@@ -4,8 +4,13 @@ import json
 import re
 from pathlib import Path
 
-# Paste the App Store link here at launch. No download button appears while it is empty.
-APP_STORE_URL = ""
+SITE = "https://xuwupeng2000.github.io/fatedrop_web/"
+APP_ID = "6843185216"
+APP_STORE_URL = f"https://apps.apple.com/app/id{APP_ID}"
+LOCALES = dict(en="en_US", de="de_DE", it="it_IT", fr="fr_FR", ko="ko_KR",
+               ja="ja_JP", th="th_TH", vi="vi_VN")
+LOCALES.update({"zh-Hans": "zh_CN", "zh-Hant": "zh_TW"})
+SCHOOLS = ("ziping", "mangpai", "geju", "sanhe", "zhongzhou", "feixing")
 
 ROOT = Path(__file__).resolve().parent
 # The demo profile's charts as Fate Drop calculates them: 15 June 1990, 14:30, London.
@@ -30,7 +35,7 @@ REDIRECT = """(() => {
     return locale.maximize().script === "Hant" ? "zh-Hant" : "zh-Hans";
   };
   const language = [saved, ...(navigator.languages || []).map(match)].find(item => supported.includes(item));
-  if (language && language !== "en") location.replace(language + "/");
+  if (language && language !== "en") location.replace(language + "/" + location.search + location.hash);
 })();
 """
 
@@ -56,23 +61,48 @@ def palaces(lang):
         badge = f"<i>{number}</i>" if number else ""
         cells.append(f'<div class="palace{kind}" style="grid-area: {row} / {column}">{badge}<span>{name}</span><b>{stars.replace(" ", "<br>")}</b></div>')
     cells.append('<div class="palace-center"><span>命宫</span><b>巨门</b><span>土五局</span></div>')
-    chart = "\n".join(cells)
+    script = "zh-Hant" if lang == "zh-Hant" else "zh-Hans"
+    chart = "\n".join(cells).replace("<span>", f'<span lang="{script}">').replace("<b>", f'<b lang="{script}">')
     return chart.translate(TRADITIONAL) if lang == "zh-Hant" else chart
+
+
+def school_examples(text):
+    groups = []
+    for group, start in (("bazi", 0), ("ziwei", 3)):
+        buttons = []
+        for key in SCHOOLS[start:start + 3]:
+            prompt = html.escape(text["examples"][key])
+            label = html.escape(text[key])
+            pressed = "true" if key == "ziping" else "false"
+            buttons.append(f'<button type="button" aria-pressed="{pressed}" data-prompt="{prompt}" data-chart="{group}">{label}</button>')
+        groups.append(f'<fieldset><legend>{html.escape(text[group])}</legend>{"".join(buttons)}</fieldset>')
+    return "\n".join(groups)
 
 
 def page(template, copy, lang, base, redirect=""):
     text = copy[lang]
     values = {key: html.escape(value) for key, value in text.items() if isinstance(value, str)}
+    url = SITE + lang + "/"
+    alternates = {key: SITE + key + "/" for key in copy}
+    alternates["x-default"] = SITE
+    app = {"@context": "https://schema.org", "@type": "SoftwareApplication",
+           "name": "Fate Drop", "operatingSystem": "iOS", "applicationCategory": "LifestyleApplication",
+           "url": url, "installUrl": APP_STORE_URL, "description": text["description"],
+           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
     values.update(
+        url=url, locale=LOCALES[lang], appID=APP_ID, store=APP_STORE_URL,
+        schema=json.dumps(app, ensure_ascii=False).replace("<", "\\u003c"),
+        alternates="\n".join(f'<link rel="alternate" hreflang="{key}" href="{href}">' for key, href in alternates.items()),
+        choices=school_examples(text), initial=html.escape(text["examples"]["ziping"]),
+        pillarAlt=", ".join(f"{html.escape(label)} {pair}" for label, pair in zip(text["pillarLabels"], PILLARS)),
+        palaceAlt=", ".join(html.escape(title) for title in text["readPoints"][::2]),
         lang=lang, base=base, redirect=redirect,
-        reasons=items(text["reasons"]), steps=items(text["steps"]),
+        steps=items(text["steps"]),
         checkSteps=items(text["checkSteps"], text["checkQuestion"]),
         options="\n".join(f'<option value="{key}" lang="{key}">{item["language"]}</option>' for key, item in copy.items()),
-        cta=f'<a id="cta" class="cta" href="{html.escape(APP_STORE_URL)}">{html.escape(text["cta"])}</a>\n' if APP_STORE_URL else "",
         baziPoints=items(text["baziPoints"]), ziPoints=items(text["ziPoints"]), pillars=pillars(text["pillarLabels"]),
         palaces=palaces(lang), readPoints=items(text["readPoints"]),
         chartLang="zh-Hant" if lang == "zh-Hant" else "zh-Hans",
-        creditStart=html.escape(text["credit"][0]), creditEnd=html.escape(text["credit"][1]),
         privacyFile="privacy.html" if lang == "en" else f"privacy-{lang}.html")
     return re.sub(r"\{\{(\w+)\}\}", lambda match: values[match[1]], template)
 
@@ -80,10 +110,18 @@ def page(template, copy, lang, base, redirect=""):
 def main():
     template = (ROOT / "template.html").read_text(encoding="utf-8")
     copy = json.loads((ROOT / "copy.json").read_text(encoding="utf-8"))
+    paths = ["", "privacy.html"]
     for lang in copy:
+        paths.append(lang + "/")
+        if lang != "en":
+            paths.append(f"privacy-{lang}.html")
         folder = ROOT / lang
         folder.mkdir(exist_ok=True)
         (folder / "index.html").write_text(page(template, copy, lang, "../"), encoding="utf-8")
+    entries = "\n".join(f"  <url><loc>{SITE}{path}</loc></url>" for path in paths)
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + entries + "\n</urlset>\n", encoding="utf-8")
     (ROOT / "index.html").write_text(page(template, copy, "en", "", REDIRECT % json.dumps(list(copy))), encoding="utf-8")
 
 

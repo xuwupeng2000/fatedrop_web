@@ -4,14 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fate Drop: Lá số Bát Tự, Tử Vi và câu lệnh AI trên iPhone</title>
-<meta name="description" content="Fate Drop lập lá số Bát Tự và Tử Vi trên iPhone, rồi soạn sẵn câu lệnh chuyên sâu. Bạn chỉ cần sao chép và dán vào AI mình thích.">
-<meta property="og:title" content="Fate Drop">
-<meta property="og:description" content="Fate Drop lập lá số Bát Tự và Tử Vi trên iPhone, rồi soạn sẵn câu lệnh chuyên sâu. Bạn chỉ cần sao chép và dán vào AI mình thích.">
+<meta name="description" content="Fate Drop lập lá số Bát Tự trên iPhone và soạn câu lệnh theo câu hỏi của bạn. Chỉ cần sao chép rồi dán vào ứng dụng AI bạn thích. Tử Vi · Xem trước tính năng">
+<link rel="canonical" href="https://xuwupeng2000.github.io/fatedrop_web/vi/">
+<link rel="alternate" hreflang="en" href="https://xuwupeng2000.github.io/fatedrop_web/en/">
+<link rel="alternate" hreflang="fr" href="https://xuwupeng2000.github.io/fatedrop_web/fr/">
+<link rel="alternate" hreflang="de" href="https://xuwupeng2000.github.io/fatedrop_web/de/">
+<link rel="alternate" hreflang="it" href="https://xuwupeng2000.github.io/fatedrop_web/it/">
+<link rel="alternate" hreflang="ko" href="https://xuwupeng2000.github.io/fatedrop_web/ko/">
+<link rel="alternate" hreflang="ja" href="https://xuwupeng2000.github.io/fatedrop_web/ja/">
+<link rel="alternate" hreflang="vi" href="https://xuwupeng2000.github.io/fatedrop_web/vi/">
+<link rel="alternate" hreflang="th" href="https://xuwupeng2000.github.io/fatedrop_web/th/">
+<link rel="alternate" hreflang="zh-Hans" href="https://xuwupeng2000.github.io/fatedrop_web/zh-Hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://xuwupeng2000.github.io/fatedrop_web/zh-Hant/">
+<link rel="alternate" hreflang="x-default" href="https://xuwupeng2000.github.io/fatedrop_web/">
+<meta name="apple-itunes-app" content="app-id=6843185216">
+<meta property="og:title" content="Fate Drop: Lá số Bát Tự, Tử Vi và câu lệnh AI trên iPhone">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://xuwupeng2000.github.io/fatedrop_web/vi/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Fate Drop", "operatingSystem": "iOS", "applicationCategory": "LifestyleApplication", "url": "https://xuwupeng2000.github.io/fatedrop_web/vi/", "installUrl": "https://apps.apple.com/app/id6843185216", "description": "Fate Drop lập lá số Bát Tự trên iPhone và soạn câu lệnh theo câu hỏi của bạn. Chỉ cần sao chép rồi dán vào ứng dụng AI bạn thích. Tử Vi · Xem trước tính năng", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<meta property="og:description" content="Fate Drop lập lá số Bát Tự trên iPhone và soạn câu lệnh theo câu hỏi của bạn. Chỉ cần sao chép rồi dán vào ứng dụng AI bạn thích. Tử Vi · Xem trước tính năng">
 <meta property="og:image" content="https://xuwupeng2000.github.io/fatedrop_web/assets/fate-drop.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="1024">
-<meta property="og:image:alt" content="Fate Drop app icon">
+<meta property="og:image:alt" content="Fate Drop">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../assets/logo.webp" type="image/webp">
 <script defer src="https://cloud.umami.is/script.js" data-domains="xuwupeng2000.github.io" data-website-id="592c511d-7af7-4aef-a215-2c7a1019bbd2"></script>
@@ -23,7 +40,33 @@ document.addEventListener("DOMContentLoaded", () => {
   picker.addEventListener("change", () => {
     // Storage can be blocked in private browsing. Navigation still works without it.
     try { localStorage.setItem("language", picker.value); } catch {}
-    location.href = "../" + picker.value + "/";
+    location.href = "../" + picker.value + "/" + location.hash;
+  });
+  const choices = document.querySelectorAll("[data-prompt]");
+  for (const choice of choices) {
+    choice.addEventListener("click", () => {
+      for (const button of choices) button.setAttribute("aria-pressed", String(button === choice));
+      document.getElementById("exampleSchool").textContent = choice.textContent;
+      document.getElementById("exampleMethod").textContent = choice.dataset.prompt;
+      for (const chart of document.querySelectorAll("[data-example]")) {
+        chart.hidden = chart.dataset.example !== choice.dataset.chart;
+      }
+    });
+  }
+  const viewer = document.getElementById("viewer");
+  for (const link of document.querySelectorAll(".zoom")) {
+    link.addEventListener("click", event => {
+      if (!viewer.showModal || event.metaKey || event.ctrlKey) return;
+      event.preventDefault();
+      const image = viewer.querySelector("img");
+      image.src = link.href;
+      image.alt = link.querySelector("img").alt;
+      viewer.showModal();
+      viewer.scrollTop = 0;
+    });
+  }
+  viewer.addEventListener("click", event => {
+    if (event.target === viewer) viewer.close();
   });
 });
 </script>
@@ -64,8 +107,7 @@ footer img { width: 10rem; height: auto; max-width: 100%; }
 @media (min-width: 48rem) { .ziwei figure { grid-area: 1 / 1; } }
 @media (max-width: 47.999rem) { .hero,.steps { grid-template-columns: 1fr; } }
 :lang(th):is(h1,h2), :lang(vi):is(h1,h2) { line-height: 1.3; letter-spacing: normal; overflow-wrap: anywhere; }
-@media (max-width: 32rem) {
-}
+
 .zi-history { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #bcced7; }
 .history p { max-width: 76ch; }
 .lineages { padding-block: 3rem; border-bottom: 1px solid #ccd7dd; }
@@ -75,12 +117,8 @@ footer img { width: 10rem; height: auto; max-width: 100%; }
 .traditions dd { margin: .35rem 0 1.3rem; color: var(--muted); }
 summary { cursor: pointer; color: #244e67; }
 @media (min-width: 48rem) { .traditions { grid-template-columns: 1fr 1fr; } }
-.reasons { display: grid; gap: 1rem; padding: 0; list-style: none; margin-block: 1.5rem; }
-.reasons li { border-inline-start: 3px solid #8c4026; padding-inline-start: 1rem; }
-.reasons strong { font-size: 1.2rem; }
-.reasons p { margin: .15rem 0 0; }
 .cta { display: inline-block; margin-block: .25rem 1rem; padding: .8rem 1.4rem; border-radius: .6rem; background: var(--ink); color: white; font-weight: 700; text-decoration: none; }
-.cta[hidden] { display: none; }
+
 .check-steps { padding-inline-start: 1.4rem; max-width: 72ch; }
 .check-steps li { margin-block: .9rem; padding-inline-start: .3rem; }
 .check-steps p { margin: .15rem 0 0; }
@@ -113,6 +151,63 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 .pillar { display: grid; gap: .5rem; padding: 1rem .2rem 1.2rem; background: #fcf5ed; border-block: 4px solid #a57c52; font-size: .85rem; }
 .pillar b { font: 700 clamp(2.1rem, 9vw, 3.4rem)/1.2 "Songti SC", "Songti TC", "Noto Serif CJK SC", serif; }
 .pillar.self b:first-of-type { color: #a93e2a; }
+body:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+h1:lang(ko), h2:lang(ko), h1:lang(ja), h2:lang(ja) { line-height: 1.23; }
+:focus-visible { outline: 3px solid #b74925; outline-offset: 4px; }
+.actions { display: flex; gap: .75rem 1.25rem; align-items: center; flex-wrap: wrap; }
+.actions .cta { margin: 0; }
+.cta { display: inline-flex; gap: .6rem; align-items: center; justify-content: center; line-height: 1.4; }
+.cta:hover { background: #28506b; }
+.cta svg { flex: none; }
+.region, .note { color: var(--muted); font-size: .9rem; margin: .7rem 0; }
+#guide, #demo { scroll-margin-top: 1rem; }
+#guide { margin-top: 2rem; }
+.steps { margin-bottom: 1rem; }
+#demo { margin-block: 2.5rem; background: #f6efe5; padding: clamp(1.1rem,4vw,3rem); border-radius: 1rem; }
+.demo-body { display: grid; grid-template-columns: 2fr 3fr; gap: 2rem; }
+fieldset { border: 0; margin: 0 0 1rem; padding: 0; min-width: 0; }
+legend { font-weight: 700; margin-bottom: .4rem; }
+button { font: inherit; color: inherit; cursor: pointer; }
+fieldset button { font-size: .96rem; border: 1px solid #91755d; background: transparent; padding: .5rem .8rem; min-height: 44px; border-radius: 2rem; margin: .2rem .25rem .2rem 0; }
+fieldset button[aria-pressed=true] { background: #883d24; color: white; border-color: #883d24; }
+.sample { padding: 1.3rem; border-radius: .65rem; border-top: 3px solid #a57c52; background: white; }
+.sample strong { color: #883d24; }
+.sample p:last-child { margin-bottom: 0; }
+#demo details { margin-top: 1.2rem; }
+#demo blockquote { max-width: 74ch; }
+.zoom { display: block; cursor: zoom-in; }
+.zoom span { display: inline-block; margin-top: .9rem; font-size: .9rem; text-decoration: underline; }
+dialog { padding: 0; border: none; background: transparent; max-height: 94dvh; max-width: 96vw; }
+dialog::backdrop { background: #0c1c2ee0; }
+dialog img { display: block; width: min(96vw, 32rem); }
+dialog form { position: sticky; top: 0; text-align: right; background: var(--ink); }
+dialog button { color: white; background: none; border: none; padding: .65rem 1rem; }
+html:has(dialog[open]) { overflow: hidden; }
+@media (max-width: 47.999rem) {
+  header { padding-block: 1rem; }
+  .brand img { width: 44px; height: 44px; }
+  .brand { gap: .5rem; font-size: 1.15rem; }
+  .hero { padding-block: 1rem; gap: 1rem; }
+  .lede { font-size: 1.05rem; line-height: 1.5; }
+  .actions { justify-content: center; gap: .6rem; }
+  .cta { width: 100%; }
+  .demo-body { grid-template-columns: 1fr; gap: .4rem; }
+  #demo { margin-top: 1.5rem; }
+  fieldset button { font-size: .9rem; padding-inline: .6rem; }
+}
+@media (min-width: 48rem) {
+  main > .hero:first-child { align-items: start; padding-top: 1rem; }
+  main > .hero:first-child > div { padding-top: clamp(1rem, 4vw, 4rem); }
+  h1 { font-size: clamp(2.1rem, 4vw, 3.6rem); }
+}
+h1:lang(de), h2:lang(de) { hyphens: auto; }
+main > .actions { padding-block: 2rem 1rem; }
+.region { text-wrap: pretty; }
+.scan { display: none; }
+@media (min-width: 62rem) {
+  .scan { display: flex; gap: .9rem; align-items: center; margin-top: 1rem; color: var(--muted); font-size: .95rem; max-width: 24rem; }
+  .scan img { border: 1px solid #cfdbe1; border-radius: .5rem; image-rendering: pixelated; }
+}
 </style>
 </head>
 <body>
@@ -133,14 +228,44 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <section class="hero wrap">
 <div>
 <h1 id="headline">AI luận giải giỏi, nhưng vẫn có thể lập sai lá số.</h1>
-<ul class="reasons" id="reasons">
-<li><strong>AI có thể lập sai lá số.</strong><p>Nếu chỉ biết giờ sinh, đôi khi AI tính sai cả Tứ Trụ. Lá số đã sai thì lời luận giải hay đến mấy cũng vô ích.</p></li>
-<li><strong>Viết câu lệnh hay không dễ.</strong><p>Phải nêu rõ trường phái, đại vận và lưu niên. Hỏi chung chung thì câu trả lời cũng chung chung.</p></li>
-</ul>
-<p id="purpose" class="lede">Vì vậy, mình tạo ra Fate Drop. Ứng dụng lập lá số Bát Tự hoặc Tử Vi trên iPhone, rồi soạn câu lệnh theo câu hỏi và trường phái bạn chọn. Bạn chỉ cần sao chép và dán vào AI mình thích.</p>
-<p id="disclaimer" class="muted">Xem để tham khảo thôi nhé. Đừng vội nghỉ việc chỉ vì một lá số!</p>
+<p id="purpose" class="lede">Fate Drop lập lá số Bát Tự trên iPhone và soạn câu lệnh theo câu hỏi của bạn. Chỉ cần sao chép rồi dán vào ứng dụng AI bạn thích.</p>
+<div class="actions"><a class="cta" href="https://apps.apple.com/app/id6843185216"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>Tải về từ App Store</a>
+<a href="#demo">Xem câu lệnh mẫu</a></div>
+<p class="region">Miễn phí · Chỉ trên iPhone · Xem trước bản tiếng Việt</p>
+<a class="note" href="#ziTitle">Tử Vi · Xem trước tính năng ↓</a>
+<div class="scan"><img src="../assets/app-store-6843185216.png" alt="" width="124" height="124">Quét bằng iPhone để tải ứng dụng</div>
 </div>
-<figure><img id="bazi-screen" src="../assets/screens/bazi-vi.webp" fetchpriority="high" alt="Lá số Bát Tự với Tứ Trụ và phân bố Ngũ hành" width="804" height="1748"><figcaption id="caption">Fate Drop trên iPhone · Hồ sơ mẫu</figcaption></figure>
+<figure><a class="zoom" href="../assets/screens/bazi-vi.webp"><img id="bazi-screen" src="../assets/screens/bazi-vi.webp" fetchpriority="high" alt="Lá số Bát Tự với Tứ Trụ và phân bố Ngũ hành" width="804" height="1748"><span>Phóng to ảnh</span></a><figcaption id="caption">Fate Drop trên iPhone · Hồ sơ mẫu</figcaption></figure>
+</section>
+<section class="wrap">
+<h2 id="guide">Ba bước để AI luận giải lá số</h2>
+<ol class="steps" id="steps">
+<li><strong>Fate Drop lập lá số.</strong><p>Ứng dụng đổi giờ sinh sang giờ mặt trời thực theo nơi sinh, rồi lập lá số Bát Tự.</p></li>
+<li><strong>Fate Drop soạn câu lệnh.</strong><p>Chọn chủ đề và trường phái. Ứng dụng đưa dữ liệu lá số và phương pháp luận giải vào câu lệnh.</p></li>
+<li><strong>AI bạn chọn sẽ luận giải.</strong><p>Mở ứng dụng AI bạn thích, dán câu lệnh và kiểm tra trước khi gửi.</p></li>
+</ol>
+<p class="note">Xem để tham khảo thôi nhé. Đừng vội nghỉ việc chỉ vì một lá số!</p>
+<a class="cta" href="https://apps.apple.com/app/id6843185216"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>Tải về từ App Store</a>
+</section>
+<section id="demo" class="wrap" aria-labelledby="demoTitle">
+<h2 id="demoTitle">Một câu hỏi, sáu cách luận</h2>
+<p class="lede">Năm nay tôi có nên đổi việc không?</p>
+<p>Viết câu lệnh phù hợp không hề đơn giản. Chọn một trường phái để xem cách đặt câu hỏi cụ thể hơn. Các ví dụ rút gọn dùng lá số mẫu.</p>
+<div class="demo-body">
+<div><fieldset><legend>Bát Tự</legend><button type="button" aria-pressed="true" data-prompt="Lấy Nhật chủ Tân Kim làm trọng tâm. Dựa vào nguyệt lệnh và Thập thần để so sánh ảnh hưởng của đại vận và lưu niên đến công việc." data-chart="bazi">Tử Bình</button><button type="button" aria-pressed="false" data-prompt="Bắt đầu từ trụ ngày, xác định các can chi hợp hoặc xung. Năm nay những tương tác đó có thể dẫn đến thay đổi gì ở nơi làm việc?" data-chart="bazi">Manh phái</button><button type="button" aria-pressed="false" data-prompt="Dựa vào nguyệt lệnh để đề xuất cách cục. Xét xem điều kiện thành cách, phá cách và cứu giải thay đổi thế nào trong năm nay." data-chart="bazi">Cách cục</button></fieldset>
+<fieldset><legend>Tử Vi</legend><button type="button" aria-pressed="false" data-prompt="Đối chiếu cung Quan Lộc với Mệnh, Tài Bạch và Phu Thê. So sánh ảnh hưởng của đại hạn và lưu niên." data-chart="ziwei">Tam hợp</button><button type="button" aria-pressed="false" data-prompt="Xét Thiên Đồng ở cung Quan Lộc cùng Thái Âm ở cung đối diện. Phụ tinh và Tứ Hóa ảnh hưởng thế nào đến bộ sao này?" data-chart="ziwei">Trung Châu</button><button type="button" aria-pressed="false" data-prompt="Từ thiên can của cung Quan Lộc, lần theo Tứ Hóa đến từng cung nhận. Chỉ dùng những đường phi hóa có trong lá số." data-chart="ziwei">Phi tinh</button></fieldset></div>
+<div class="sample" aria-live="polite" aria-atomic="true">
+<strong id="exampleSchool">Tử Bình</strong>
+<p data-example="bazi" lang="zh-Hans">庚午　壬午　辛亥　乙未</p>
+<p data-example="ziwei" lang="zh-Hans" hidden>官禄 天同 · 命宫 巨门 · 财帛 天机 · 夫妻 太阴</p>
+<p id="exampleMethod">Lấy Nhật chủ Tân Kim làm trọng tâm. Dựa vào nguyệt lệnh và Thập thần để so sánh ảnh hưởng của đại vận và lưu niên đến công việc.</p>
+<p>Nêu cả lý do nên và không nên đổi việc. Phân biệt dữ liệu lá số với suy luận.</p>
+</div>
+</div>
+<details><summary>Xem trích đoạn gốc bằng tiếng Trung giản thể</summary>
+<blockquote lang="zh-Hans">【解读流派 · 子平】<br>以日主为中心，从月令、通根、透干和生克制化判断日主得令、得地、得势的程度。解释十神如何影响所问话题，再看大运和流年如何改变原局的平衡。不要只按五行数量定强弱。</blockquote>
+<blockquote lang="zh-Hans">【解读流派 · 三合】<br>以所问话题对应的本宫为起点，逐一对照两个三合宫和对宫。结合主星、辅煞与庙旺落陷，指出哪些组合相互支持、哪些形成牵制。空宫借对宫时说明依据，再比较大限和流年的叠宫变化。</blockquote>
+</details>
 </section>
 <section class="reading wrap" aria-labelledby="baziTitle">
 <div>
@@ -149,11 +274,11 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <ul class="traits" id="baziPoints">
 <li><strong>Tứ Trụ</strong><p>Năm, tháng, ngày, giờ, mỗi mốc một trụ. Bên trên là thiên can, bên dưới là địa chi.</p></li>
 <li><strong>Nhật chủ</strong><p>Chữ bên trên của trụ ngày đại diện cho bạn. Bảy chữ còn lại đều được xem xoay quanh chữ này.</p></li>
-<li><strong>Ngũ hành</strong><p>Mỗi chữ mang một hành: Mộc, Hỏa, Thổ, Kim hoặc Thủy. Cần xem hành nào nhiều, hành nào ít và chúng sinh khắc ra sao.</p></li>
+<li><strong>Ngũ hành</strong><p>Mỗi thiên can và địa chi đều thuộc một hành. Ngoài sự phân bố, cần xét mùa sinh và quan hệ tương sinh, tương khắc.</p></li>
 </ul>
 <p id="schools">Bát Tự · Tử Bình, Manh phái, Cách cục</p>
 </div>
-<figure class="pillars-figure"><div class="pillars" role="img" aria-label="Lá số Bát Tự với Tứ Trụ và phân bố Ngũ hành">
+<figure class="pillars-figure"><div class="pillars" role="img" aria-label="Năm 庚午, Tháng 壬午, Ngày 辛亥, Giờ 乙未. Trong hồ sơ mẫu, nhật chủ là “Tân” (辛), thuộc hành Kim.">
 <div class="pillar"><span>Năm</span><b lang="zh">庚</b><b lang="zh">午</b></div>
 <div class="pillar"><span>Tháng</span><b lang="zh">壬</b><b lang="zh">午</b></div>
 <div class="pillar self"><span>Ngày</span><b lang="zh">辛</b><b lang="zh">亥</b></div>
@@ -162,7 +287,7 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 </section>
 <section class="hero ziwei wrap" aria-labelledby="ziTitle">
 <div>
-<h2 id="ziTitle">Tử Vi Đẩu Số là gì?</h2>
+<h2 id="ziTitle">Tử Vi là gì?</h2>
 <p id="ziIntro">Tử Vi cũng dùng ngày giờ sinh nhưng lập ra lá số gồm mười hai ô. Cuộc sống được chia thành mười hai mặt, nên hợp với những câu hỏi cụ thể như công việc, tình cảm hay tiền bạc.</p>
 <ul class="traits" id="ziPoints">
 <li><strong>Mười hai cung</strong><p>Mệnh, Phu Thê, Tài Bạch, Quan Lộc… Mỗi cung ứng với một mặt của cuộc sống.</p></li>
@@ -171,27 +296,27 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 </ul>
 <p id="methods">Tam hợp xét các cung tam phương tứ chính. Trung Châu xem cách các sao kết hợp. Phi tinh theo dõi Tứ Hóa từ cung này sang cung khác.</p>
 </div>
-<figure><img id="ziwei-screen" src="../assets/screens/ziwei-vi.webp" loading="lazy" alt="Lá số Tử Vi với 12 cung và các sao" width="804" height="1748"></figure>
+<figure><a class="zoom" href="../assets/screens/ziwei-vi.webp"><img id="ziwei-screen" src="../assets/screens/ziwei-vi.webp" loading="lazy" alt="Lá số Tử Vi với 12 cung và các sao" width="804" height="1748"><span>Phóng to ảnh</span></a><figcaption>Tử Vi · Xem trước tính năng</figcaption></figure>
 </section>
 <section class="reading walkthrough wrap" aria-labelledby="readTitle">
 <div>
 <h2 id="readTitle">Đọc lá số Tử Vi như thế nào?</h2>
 <p id="readIntro">Đây là lá số của hồ sơ mẫu, với câu hỏi về công việc. Mỗi ô là một cung, ứng với một mặt của cuộc sống, bên dưới tên cung là chính tinh. Hãy bắt đầu từ cung Quan Lộc rồi đối chiếu ba cung liên quan. Cách xem này gọi là “tam phương tứ chính”.</p>
 </div>
-<div class="palaces" role="img" aria-label="Lá số Tử Vi với 12 cung và các sao" lang="zh-Hans">
-<div class="palace" style="grid-area: 1 / 1"><span>迁移</span><b>太阳</b></div>
-<div class="palace" style="grid-area: 1 / 2"><span>疾厄</span><b>破军</b></div>
-<div class="palace linked" style="grid-area: 1 / 3"><i>3</i><span>财帛</span><b>天机</b></div>
-<div class="palace" style="grid-area: 1 / 4"><span>子女</span><b>紫微<br>天府</b></div>
-<div class="palace" style="grid-area: 2 / 1"><span>仆役</span><b>武曲</b></div>
-<div class="palace linked" style="grid-area: 2 / 4"><i>4</i><span>夫妻</span><b>太阴</b></div>
-<div class="palace focus" style="grid-area: 3 / 1"><i>1</i><span>官禄</span><b>天同</b></div>
-<div class="palace" style="grid-area: 3 / 4"><span>兄弟</span><b>贪狼</b></div>
-<div class="palace" style="grid-area: 4 / 1"><span>田宅</span><b>七杀</b></div>
-<div class="palace" style="grid-area: 4 / 2"><span>福德</span><b>天梁</b></div>
-<div class="palace" style="grid-area: 4 / 3"><span>父母</span><b>廉贞<br>天相</b></div>
-<div class="palace linked" style="grid-area: 4 / 4"><i>2</i><span>命宫</span><b>巨门</b></div>
-<div class="palace-center"><span>命宫</span><b>巨门</b><span>土五局</span></div>
+<div class="palaces" role="img" aria-label="Cung Quan Lộc (官禄) · Thiên Đồng (天同), Cung Mệnh (命宫) · Cự Môn (巨门), Cung Tài Bạch (财帛) · Thiên Cơ (天机), Cung Phu Thê (夫妻) · Thái Âm (太阴)">
+<div class="palace" style="grid-area: 1 / 1"><span lang="zh-Hans">迁移</span><b lang="zh-Hans">太阳</b></div>
+<div class="palace" style="grid-area: 1 / 2"><span lang="zh-Hans">疾厄</span><b lang="zh-Hans">破军</b></div>
+<div class="palace linked" style="grid-area: 1 / 3"><i>3</i><span lang="zh-Hans">财帛</span><b lang="zh-Hans">天机</b></div>
+<div class="palace" style="grid-area: 1 / 4"><span lang="zh-Hans">子女</span><b lang="zh-Hans">紫微<br>天府</b></div>
+<div class="palace" style="grid-area: 2 / 1"><span lang="zh-Hans">仆役</span><b lang="zh-Hans">武曲</b></div>
+<div class="palace linked" style="grid-area: 2 / 4"><i>4</i><span lang="zh-Hans">夫妻</span><b lang="zh-Hans">太阴</b></div>
+<div class="palace focus" style="grid-area: 3 / 1"><i>1</i><span lang="zh-Hans">官禄</span><b lang="zh-Hans">天同</b></div>
+<div class="palace" style="grid-area: 3 / 4"><span lang="zh-Hans">兄弟</span><b lang="zh-Hans">贪狼</b></div>
+<div class="palace" style="grid-area: 4 / 1"><span lang="zh-Hans">田宅</span><b lang="zh-Hans">七杀</b></div>
+<div class="palace" style="grid-area: 4 / 2"><span lang="zh-Hans">福德</span><b lang="zh-Hans">天梁</b></div>
+<div class="palace" style="grid-area: 4 / 3"><span lang="zh-Hans">父母</span><b lang="zh-Hans">廉贞<br>天相</b></div>
+<div class="palace linked" style="grid-area: 4 / 4"><i>2</i><span lang="zh-Hans">命宫</span><b lang="zh-Hans">巨门</b></div>
+<div class="palace-center"><span lang="zh-Hans">命宫</span><b lang="zh-Hans">巨门</b><span lang="zh-Hans">土五局</span></div>
 </div>
 <div>
 <ol class="read-points" id="readPoints">
@@ -204,20 +329,12 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <p id="compare">Sao chép câu lệnh rồi dán vào ứng dụng AI bạn thích. Thử đổi trường phái và so sánh căn cứ của từng lời luận giải.</p>
 </div>
 </section>
-<section class="wrap">
-<h2 id="guide">Khám phá lá số cùng AI</h2>
-<ol class="steps" id="steps">
-<li><strong>Fate Drop lập lá số.</strong><p>Ứng dụng đổi giờ sinh sang giờ mặt trời thực theo nơi sinh, rồi lập lá số Bát Tự hoặc Tử Vi.</p></li>
-<li><strong>Fate Drop soạn câu lệnh.</strong><p>Chọn chủ đề và trường phái. Dữ liệu lá số và cách luận giải được đưa vào cùng lúc.</p></li>
-<li><strong>AI bạn chọn sẽ luận giải.</strong><p>Sao chép, dán rồi gửi. Mỗi AI có thể trả lời khác nhau.</p></li>
-</ol>
-</section>
 <section class="checks" aria-labelledby="checks"><div class="wrap">
 <h2 id="checks">Thử tài AI trước khi tin</h2>
-<p id="checksIntro">Xem bói kiểu Trung Hoa có một lệ cũ gọi là “qua ba ải”: thầy phải nói đúng ba việc trong quá khứ của bạn, rồi bạn mới quyết định có nghe tiếp hay không. Bạn cũng có thể thử AI như vậy, và chính bạn là người đặt câu hỏi.</p>
+<p id="checksIntro">Đây là trò chơi lấy cảm hứng từ một tập tục xem mệnh của Trung Hoa. AI có đoán đúng năm xảy ra ba việc trong quá khứ của bạn không?</p>
 <ol class="check-steps" id="checkSteps">
 <li><strong>Ghi lại trước.</strong><p>Tự ghi ra ba việc đã qua kèm năm, chẳng hạn chuyển nhà, đổi việc và tốt nghiệp. Đừng cho AI biết.</p></li>
-<li><strong>Hỏi AI.</strong><p>Dán câu lệnh của Fate Drop. Khi AI luận giải xong, hỏi tiếp trong cùng cuộc trò chuyện:</p><blockquote id="checkQuestion">Chỉ dựa vào lá số này, hãy cho biết tôi có khả năng chuyển nhà, đổi việc và tốt nghiệp vào năm nào nhất. Mỗi việc chỉ nêu một năm và giải thích căn cứ.</blockquote></li>
+<li><strong>Hỏi AI.</strong><p>Mở cuộc trò chuyện mới và đừng kể chuyện riêng. Dán câu lệnh rồi thêm yêu cầu sau.</p><blockquote id="checkQuestion">Chỉ dựa vào lá số này, hãy cho biết tôi có khả năng chuyển nhà, đổi việc và tốt nghiệp vào năm nào nhất. Mỗi việc chỉ nêu một năm và giải thích căn cứ.</blockquote></li>
 <li><strong>Đối chiếu kết quả.</strong><p>Tính cả những việc AI nói sai, đừng chỉ nhớ những việc nói đúng.</p></li>
 </ol>
 <p id="checksNote">Đúng cả ba việc vẫn có thể là trùng hợp, không chứng minh được AI đoán được tương lai. Cứ xem như một phép thử cho vui nhé.</p>
@@ -230,7 +347,7 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <p><a id="source" href="https://ctext.org/wiki.pl?chapter=714361&amp;if=en&amp;remap=gb">Xem mục thư tịch cổ</a></p>
 <div class="zi-history">
 <h2 id="ziHistory" data-history>Tử Vi Đẩu Số bắt nguồn từ đâu?</h2>
-<p id="ziOrigins" data-history>Người Trung Hoa xưa xem vùng sao Tử Vi là nơi ở của Thiên Đế, và “Tử Cung” (紫宮) cũng dùng để chỉ hoàng cung. Ngày nay Tử Vi Đẩu Số thường được gọi là “thuật đế vương”, nhưng chúng tôi chưa tìm thấy nguồn cổ đáng tin cậy cho cách gọi này. Tục Đạo Tạng năm 1607 có một bộ sách cùng tên gồm ba quyển, nhưng các sao trong đó khác rõ rệt so với Tử Vi phổ biến hiện nay.</p>
+<p id="ziOrigins" data-history>Người Trung Hoa xưa xem vùng sao Tử Vi là nơi ở của Thiên Đế, và tên gọi cung điện của Thiên Đế (紫宮) cũng được dùng để chỉ hoàng cung. Ngày nay Tử Vi Đẩu Số thường được gọi là “thuật đế vương”, nhưng chưa có nguồn cổ đáng tin cậy cho cách gọi này. Tục Đạo Tạng năm 1607 có một bộ sách cùng tên gồm ba quyển, nhưng các sao trong đó khác rõ rệt so với Tử Vi phổ biến hiện nay.</p>
 </div>
 </div></section>
 <section class="lineages wrap" aria-labelledby="lineages">
@@ -257,13 +374,16 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <li><a href="https://zh.wikisource.org/wiki/淵海子平大全">淵海子平</a></li>
 <li><a href="https://www.quanxue.cn/qt_mingxiang/mangpaimd/mangpaimd01.html" lang="zh-Hans">盲派秘典 · 前言</a></li>
 <li><a href="https://www.ncc.com.tw/fate/paleo/bg/bg_034.htm">子平真詮評註</a></li>
+<li><a href="https://www.ncc.com.tw/books/goods.php?from=rss&amp;id=9828">陳錦芳 · 飛星紫微斗數、紫微斗數考證合集（1988）</a></li>
 <li><a href="https://myeong.app/zh/ziwei/schools">紫微斗數流派 · 三合派、飛星四化派與中州派</a></li>
 </ul>
 </details>
 </section>
+<div class="actions wrap"><a class="cta" href="https://apps.apple.com/app/id6843185216"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>Tải về từ App Store</a> <a href="#demo">Xem câu lệnh mẫu</a></div>
 </main>
+<dialog id="viewer" aria-label="Phóng to ảnh"><form method="dialog"><button>Đóng ×</button></form><img alt=""></dialog>
 <footer class="wrap">
-<span><span id="credit">💌 Fate Drop · Tác giả <a href="mailto:jack.firewoods2026@gmail.com">DJ Jake</a> từ </span> <span lang="zh-Hans">火森林</span></span>
+<span><span id="credit" lang="en">💌 Fate Drop · made by <a href="mailto:jack.firewoods2026@gmail.com">DJ Jake</a> from </span> <span lang="zh-Hans">火森林</span></span>
 <img src="../assets/fire-five-woods.webp" alt="火木木木木木" lang="zh-Hans" loading="lazy" width="600" height="200">
 <a id="privacy" href="../privacy-vi.html">Chính sách quyền riêng tư</a>
 <div class="social-links">

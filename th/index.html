@@ -4,14 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fate Drop: ผูกดวงปาจื้อ จื่อเวยโต่วซู่ และพรอมต์ AI บน iPhone</title>
-<meta name="description" content="Fate Drop ผูกดวงปาจื้อและจื่อเวยโต่วซู่บน iPhone พร้อมเขียนพรอมต์แบบมืออาชีพให้ แค่คัดลอกไปวางใน AI ที่คุณชอบ">
-<meta property="og:title" content="Fate Drop">
-<meta property="og:description" content="Fate Drop ผูกดวงปาจื้อและจื่อเวยโต่วซู่บน iPhone พร้อมเขียนพรอมต์แบบมืออาชีพให้ แค่คัดลอกไปวางใน AI ที่คุณชอบ">
+<meta name="description" content="Fate Drop ผูกดวงปาจื้อบน iPhone แล้วเขียนพรอมต์ให้ตรงกับคำถามของคุณ คัดลอกไปวางในแอป AI ที่คุณชอบได้เลย ตัวอย่างฟีเจอร์จื่อเวยโต่วซู่">
+<link rel="canonical" href="https://xuwupeng2000.github.io/fatedrop_web/th/">
+<link rel="alternate" hreflang="en" href="https://xuwupeng2000.github.io/fatedrop_web/en/">
+<link rel="alternate" hreflang="fr" href="https://xuwupeng2000.github.io/fatedrop_web/fr/">
+<link rel="alternate" hreflang="de" href="https://xuwupeng2000.github.io/fatedrop_web/de/">
+<link rel="alternate" hreflang="it" href="https://xuwupeng2000.github.io/fatedrop_web/it/">
+<link rel="alternate" hreflang="ko" href="https://xuwupeng2000.github.io/fatedrop_web/ko/">
+<link rel="alternate" hreflang="ja" href="https://xuwupeng2000.github.io/fatedrop_web/ja/">
+<link rel="alternate" hreflang="vi" href="https://xuwupeng2000.github.io/fatedrop_web/vi/">
+<link rel="alternate" hreflang="th" href="https://xuwupeng2000.github.io/fatedrop_web/th/">
+<link rel="alternate" hreflang="zh-Hans" href="https://xuwupeng2000.github.io/fatedrop_web/zh-Hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://xuwupeng2000.github.io/fatedrop_web/zh-Hant/">
+<link rel="alternate" hreflang="x-default" href="https://xuwupeng2000.github.io/fatedrop_web/">
+<meta name="apple-itunes-app" content="app-id=6843185216">
+<meta property="og:title" content="Fate Drop: ผูกดวงปาจื้อ จื่อเวยโต่วซู่ และพรอมต์ AI บน iPhone">
+<meta property="og:locale" content="th_TH">
+<meta property="og:url" content="https://xuwupeng2000.github.io/fatedrop_web/th/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Fate Drop", "operatingSystem": "iOS", "applicationCategory": "LifestyleApplication", "url": "https://xuwupeng2000.github.io/fatedrop_web/th/", "installUrl": "https://apps.apple.com/app/id6843185216", "description": "Fate Drop ผูกดวงปาจื้อบน iPhone แล้วเขียนพรอมต์ให้ตรงกับคำถามของคุณ คัดลอกไปวางในแอป AI ที่คุณชอบได้เลย ตัวอย่างฟีเจอร์จื่อเวยโต่วซู่", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<meta property="og:description" content="Fate Drop ผูกดวงปาจื้อบน iPhone แล้วเขียนพรอมต์ให้ตรงกับคำถามของคุณ คัดลอกไปวางในแอป AI ที่คุณชอบได้เลย ตัวอย่างฟีเจอร์จื่อเวยโต่วซู่">
 <meta property="og:image" content="https://xuwupeng2000.github.io/fatedrop_web/assets/fate-drop.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="1024">
-<meta property="og:image:alt" content="Fate Drop app icon">
+<meta property="og:image:alt" content="Fate Drop">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../assets/logo.webp" type="image/webp">
 <script defer src="https://cloud.umami.is/script.js" data-domains="xuwupeng2000.github.io" data-website-id="592c511d-7af7-4aef-a215-2c7a1019bbd2"></script>
@@ -23,7 +40,33 @@ document.addEventListener("DOMContentLoaded", () => {
   picker.addEventListener("change", () => {
     // Storage can be blocked in private browsing. Navigation still works without it.
     try { localStorage.setItem("language", picker.value); } catch {}
-    location.href = "../" + picker.value + "/";
+    location.href = "../" + picker.value + "/" + location.hash;
+  });
+  const choices = document.querySelectorAll("[data-prompt]");
+  for (const choice of choices) {
+    choice.addEventListener("click", () => {
+      for (const button of choices) button.setAttribute("aria-pressed", String(button === choice));
+      document.getElementById("exampleSchool").textContent = choice.textContent;
+      document.getElementById("exampleMethod").textContent = choice.dataset.prompt;
+      for (const chart of document.querySelectorAll("[data-example]")) {
+        chart.hidden = chart.dataset.example !== choice.dataset.chart;
+      }
+    });
+  }
+  const viewer = document.getElementById("viewer");
+  for (const link of document.querySelectorAll(".zoom")) {
+    link.addEventListener("click", event => {
+      if (!viewer.showModal || event.metaKey || event.ctrlKey) return;
+      event.preventDefault();
+      const image = viewer.querySelector("img");
+      image.src = link.href;
+      image.alt = link.querySelector("img").alt;
+      viewer.showModal();
+      viewer.scrollTop = 0;
+    });
+  }
+  viewer.addEventListener("click", event => {
+    if (event.target === viewer) viewer.close();
   });
 });
 </script>
@@ -64,8 +107,7 @@ footer img { width: 10rem; height: auto; max-width: 100%; }
 @media (min-width: 48rem) { .ziwei figure { grid-area: 1 / 1; } }
 @media (max-width: 47.999rem) { .hero,.steps { grid-template-columns: 1fr; } }
 :lang(th):is(h1,h2), :lang(vi):is(h1,h2) { line-height: 1.3; letter-spacing: normal; overflow-wrap: anywhere; }
-@media (max-width: 32rem) {
-}
+
 .zi-history { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #bcced7; }
 .history p { max-width: 76ch; }
 .lineages { padding-block: 3rem; border-bottom: 1px solid #ccd7dd; }
@@ -75,12 +117,8 @@ footer img { width: 10rem; height: auto; max-width: 100%; }
 .traditions dd { margin: .35rem 0 1.3rem; color: var(--muted); }
 summary { cursor: pointer; color: #244e67; }
 @media (min-width: 48rem) { .traditions { grid-template-columns: 1fr 1fr; } }
-.reasons { display: grid; gap: 1rem; padding: 0; list-style: none; margin-block: 1.5rem; }
-.reasons li { border-inline-start: 3px solid #8c4026; padding-inline-start: 1rem; }
-.reasons strong { font-size: 1.2rem; }
-.reasons p { margin: .15rem 0 0; }
 .cta { display: inline-block; margin-block: .25rem 1rem; padding: .8rem 1.4rem; border-radius: .6rem; background: var(--ink); color: white; font-weight: 700; text-decoration: none; }
-.cta[hidden] { display: none; }
+
 .check-steps { padding-inline-start: 1.4rem; max-width: 72ch; }
 .check-steps li { margin-block: .9rem; padding-inline-start: .3rem; }
 .check-steps p { margin: .15rem 0 0; }
@@ -113,6 +151,63 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 .pillar { display: grid; gap: .5rem; padding: 1rem .2rem 1.2rem; background: #fcf5ed; border-block: 4px solid #a57c52; font-size: .85rem; }
 .pillar b { font: 700 clamp(2.1rem, 9vw, 3.4rem)/1.2 "Songti SC", "Songti TC", "Noto Serif CJK SC", serif; }
 .pillar.self b:first-of-type { color: #a93e2a; }
+body:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+h1:lang(ko), h2:lang(ko), h1:lang(ja), h2:lang(ja) { line-height: 1.23; }
+:focus-visible { outline: 3px solid #b74925; outline-offset: 4px; }
+.actions { display: flex; gap: .75rem 1.25rem; align-items: center; flex-wrap: wrap; }
+.actions .cta { margin: 0; }
+.cta { display: inline-flex; gap: .6rem; align-items: center; justify-content: center; line-height: 1.4; }
+.cta:hover { background: #28506b; }
+.cta svg { flex: none; }
+.region, .note { color: var(--muted); font-size: .9rem; margin: .7rem 0; }
+#guide, #demo { scroll-margin-top: 1rem; }
+#guide { margin-top: 2rem; }
+.steps { margin-bottom: 1rem; }
+#demo { margin-block: 2.5rem; background: #f6efe5; padding: clamp(1.1rem,4vw,3rem); border-radius: 1rem; }
+.demo-body { display: grid; grid-template-columns: 2fr 3fr; gap: 2rem; }
+fieldset { border: 0; margin: 0 0 1rem; padding: 0; min-width: 0; }
+legend { font-weight: 700; margin-bottom: .4rem; }
+button { font: inherit; color: inherit; cursor: pointer; }
+fieldset button { font-size: .96rem; border: 1px solid #91755d; background: transparent; padding: .5rem .8rem; min-height: 44px; border-radius: 2rem; margin: .2rem .25rem .2rem 0; }
+fieldset button[aria-pressed=true] { background: #883d24; color: white; border-color: #883d24; }
+.sample { padding: 1.3rem; border-radius: .65rem; border-top: 3px solid #a57c52; background: white; }
+.sample strong { color: #883d24; }
+.sample p:last-child { margin-bottom: 0; }
+#demo details { margin-top: 1.2rem; }
+#demo blockquote { max-width: 74ch; }
+.zoom { display: block; cursor: zoom-in; }
+.zoom span { display: inline-block; margin-top: .9rem; font-size: .9rem; text-decoration: underline; }
+dialog { padding: 0; border: none; background: transparent; max-height: 94dvh; max-width: 96vw; }
+dialog::backdrop { background: #0c1c2ee0; }
+dialog img { display: block; width: min(96vw, 32rem); }
+dialog form { position: sticky; top: 0; text-align: right; background: var(--ink); }
+dialog button { color: white; background: none; border: none; padding: .65rem 1rem; }
+html:has(dialog[open]) { overflow: hidden; }
+@media (max-width: 47.999rem) {
+  header { padding-block: 1rem; }
+  .brand img { width: 44px; height: 44px; }
+  .brand { gap: .5rem; font-size: 1.15rem; }
+  .hero { padding-block: 1rem; gap: 1rem; }
+  .lede { font-size: 1.05rem; line-height: 1.5; }
+  .actions { justify-content: center; gap: .6rem; }
+  .cta { width: 100%; }
+  .demo-body { grid-template-columns: 1fr; gap: .4rem; }
+  #demo { margin-top: 1.5rem; }
+  fieldset button { font-size: .9rem; padding-inline: .6rem; }
+}
+@media (min-width: 48rem) {
+  main > .hero:first-child { align-items: start; padding-top: 1rem; }
+  main > .hero:first-child > div { padding-top: clamp(1rem, 4vw, 4rem); }
+  h1 { font-size: clamp(2.1rem, 4vw, 3.6rem); }
+}
+h1:lang(de), h2:lang(de) { hyphens: auto; }
+main > .actions { padding-block: 2rem 1rem; }
+.region { text-wrap: pretty; }
+.scan { display: none; }
+@media (min-width: 62rem) {
+  .scan { display: flex; gap: .9rem; align-items: center; margin-top: 1rem; color: var(--muted); font-size: .95rem; max-width: 24rem; }
+  .scan img { border: 1px solid #cfdbe1; border-radius: .5rem; image-rendering: pixelated; }
+}
 </style>
 </head>
 <body>
@@ -133,14 +228,44 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <section class="hero wrap">
 <div>
 <h1 id="headline">AI อ่านดวงเก่ง แต่ผูกดวงพลาดได้</h1>
-<ul class="reasons" id="reasons">
-<li><strong>AI อาจผูกดวงผิด</strong><p>ถ้าให้แค่เวลาเกิด บางครั้ง AI ก็คำนวณสี่เสาผิด เมื่อดวงผิด คำทำนายจะดีแค่ไหนก็ไม่มีประโยชน์</p></li>
-<li><strong>พรอมต์ที่ดีเขียนยาก</strong><p>ต้องบอกทั้งสำนัก รอบดวงใหญ่ และดวงรายปี ถามกว้าง ๆ ก็ได้คำตอบกว้าง ๆ</p></li>
-</ul>
-<p id="purpose" class="lede">นี่คือเหตุผลที่ผมสร้าง Fate Drop แอปจะผูกดวงปาจื้อหรือจื่อเวยโต่วซู่บน iPhone แล้วเขียนพรอมต์ตามคำถามและสำนักที่คุณเลือก แค่คัดลอกไปวางใน AI ที่คุณชอบ</p>
-<p id="disclaimer" class="muted">อ่านไว้เป็นแนวทางนะ อย่าเพิ่งลาออกเพราะคำทำนายล่ะ!</p>
+<p id="purpose" class="lede">Fate Drop ผูกดวงปาจื้อบน iPhone แล้วเขียนพรอมต์ให้ตรงกับคำถามของคุณ คัดลอกไปวางในแอป AI ที่คุณชอบได้เลย</p>
+<div class="actions"><a class="cta" href="https://apps.apple.com/app/id6843185216"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>ดาวน์โหลดจาก App Store</a>
+<a href="#demo">ดูตัวอย่างพรอมต์</a></div>
+<p class="region">ฟรี · iPhone เท่านั้น · ตัวอย่างหน้าจอภาษาไทย</p>
+<a class="note" href="#ziTitle">ตัวอย่างฟีเจอร์จื่อเวยโต่วซู่ ↓</a>
+<div class="scan"><img src="../assets/app-store-6843185216.png" alt="" width="124" height="124">สแกนด้วย iPhone เพื่อดาวน์โหลด</div>
 </div>
-<figure><img id="bazi-screen" src="../assets/screens/bazi-th.webp" fetchpriority="high" alt="ผังดวงปาจื้อแสดงสี่เสาและสัดส่วนธาตุทั้งห้า" width="804" height="1748"><figcaption id="caption">Fate Drop บน iPhone · โปรไฟล์ตัวอย่าง</figcaption></figure>
+<figure><a class="zoom" href="../assets/screens/bazi-th.webp"><img id="bazi-screen" src="../assets/screens/bazi-th.webp" fetchpriority="high" alt="ผังดวงปาจื้อแสดงสี่เสาและสัดส่วนธาตุทั้งห้า" width="804" height="1748"><span>ขยายภาพ</span></a><figcaption id="caption">Fate Drop บน iPhone · โปรไฟล์ตัวอย่าง · ค.ศ. 1990</figcaption></figure>
+</section>
+<section class="wrap">
+<h2 id="guide">อ่านดวงกับ AI ในสามขั้นตอน</h2>
+<ol class="steps" id="steps">
+<li><strong>Fate Drop ผูกดวง</strong><p>แอปแปลงเวลาเกิดเป็นเวลาสุริยะจริงตามเมืองที่เกิด แล้วสร้างผังดวงปาจื้อ</p></li>
+<li><strong>Fate Drop เขียนพรอมต์</strong><p>เลือกหัวข้อและสำนัก แอปจะใส่ข้อมูลดวงและวิธีอ่านไว้ให้ครบ</p></li>
+<li><strong>AI ที่คุณเลือกเป็นผู้ทำนาย</strong><p>เปิดแอป AI ที่ชอบ วางพรอมต์แล้วตรวจสอบก่อนส่ง</p></li>
+</ol>
+<p class="note">อ่านไว้เป็นแนวทางนะ อย่าเพิ่งลาออกเพราะคำทำนายล่ะ!</p>
+<a class="cta" href="https://apps.apple.com/app/id6843185216"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>ดาวน์โหลดจาก App Store</a>
+</section>
+<section id="demo" class="wrap" aria-labelledby="demoTitle">
+<h2 id="demoTitle">หนึ่งคำถาม หกแนวทาง</h2>
+<p class="lede">ปีนี้ควรเปลี่ยนงานไหม</p>
+<p>เลือกสำนักเพื่อเปรียบเทียบจุดที่แต่ละสำนักให้ความสำคัญ พรอมต์ฉบับย่อเหล่านี้ใช้ข้อมูลจากผังดวงตัวอย่าง</p>
+<div class="demo-body">
+<div><fieldset><legend>ปาจื้อ</legend><button type="button" aria-pressed="true" data-prompt="เริ่มจากดิถีซินธาตุทอง ใช้ฤดูกาลเกิดและสิบเทพเปรียบเทียบผลของรอบดวงใหญ่กับดวงรายปีที่มีต่อการงาน" data-chart="bazi">จื่อผิง</button><button type="button" aria-pressed="false" data-prompt="เริ่มจากเสาวัน ดูว่าก้านฟ้าและกิ่งดินคู่ใดรวมกันหรือปะทะกัน ปีนี้จะส่งผลต่อการเปลี่ยนแปลงในที่ทำงานอย่างไร" data-chart="bazi">หมางไพ่</button><button type="button" aria-pressed="false" data-prompt="พิจารณาโครงสร้างดวงจากเดือนเกิด ปีนี้มีปัจจัยใดเสริม ทำลาย หรือช่วยฟื้นโครงสร้างนั้น" data-chart="bazi">เก๋อจวี๋</button></fieldset>
+<fieldset><legend>จื่อเวยโต่วซู่</legend><button type="button" aria-pressed="false" data-prompt="เปรียบเทียบวังการงานกับวังชะตา วังทรัพย์ และวังคู่ครอง แยกผลของรอบสิบปีออกจากผลของปีนี้" data-chart="ziwei">ซานเหอ</button><button type="button" aria-pressed="false" data-prompt="พิจารณาดาวเทียนถงในวังการงานร่วมกับดาวไท่อินในวังตรงข้าม ดาวรองและการแปรสภาพทั้งสี่ส่งผลต่อดาวคู่นี้อย่างไร" data-chart="ziwei">จงโจว</button><button type="button" aria-pressed="false" data-prompt="เริ่มจากก้านฟ้าของวังการงาน ติดตามการแปรสภาพทั้งสี่ไปยังวังปลายทางโดยใช้เฉพาะเส้นทางที่มีในผังดวง" data-chart="ziwei">เฟยซิง</button></fieldset></div>
+<div class="sample" aria-live="polite" aria-atomic="true">
+<strong id="exampleSchool">จื่อผิง</strong>
+<p data-example="bazi" lang="zh-Hans">庚午　壬午　辛亥　乙未</p>
+<p data-example="ziwei" lang="zh-Hans" hidden>官禄 天同 · 命宫 巨门 · 财帛 天机 · 夫妻 太阴</p>
+<p id="exampleMethod">เริ่มจากดิถีซินธาตุทอง ใช้ฤดูกาลเกิดและสิบเทพเปรียบเทียบผลของรอบดวงใหญ่กับดวงรายปีที่มีต่อการงาน</p>
+<p>อธิบายทั้งเหตุผลที่ควรและไม่ควรเปลี่ยนงาน แยกข้อมูลในผังดวงออกจากการตีความ</p>
+</div>
+</div>
+<details><summary>อ่านบางส่วนของพรอมต์ต้นฉบับภาษาจีนตัวย่อ</summary>
+<blockquote lang="zh-Hans">【解读流派 · 子平】<br>以日主为中心，从月令、通根、透干和生克制化判断日主得令、得地、得势的程度。解释十神如何影响所问话题，再看大运和流年如何改变原局的平衡。不要只按五行数量定强弱。</blockquote>
+<blockquote lang="zh-Hans">【解读流派 · 三合】<br>以所问话题对应的本宫为起点，逐一对照两个三合宫和对宫。结合主星、辅煞与庙旺落陷，指出哪些组合相互支持、哪些形成牵制。空宫借对宫时说明依据，再比较大限和流年的叠宫变化。</blockquote>
+</details>
 </section>
 <section class="reading wrap" aria-labelledby="baziTitle">
 <div>
@@ -149,11 +274,11 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <ul class="traits" id="baziPoints">
 <li><strong>สี่เสา</strong><p>ปี เดือน วัน และยาม อย่างละหนึ่งเสา ตัวบนคือก้านฟ้า ตัวล่างคือกิ่งดิน</p></li>
 <li><strong>ดิถี</strong><p>อักษรตัวบนของเสาวันแทนตัวคุณเอง อีกเจ็ดตัวจะอ่านโดยยึดตัวนี้เป็นหลัก</p></li>
-<li><strong>ห้าธาตุ</strong><p>อักษรทุกตัวมีธาตุไม้ ไฟ ดิน ทอง หรือน้ำ ดูว่าธาตุใดมากน้อย และส่งเสริมหรือข่มกันอย่างไร</p></li>
+<li><strong>ห้าธาตุ</strong><p>ก้านฟ้าและกิ่งดินแต่ละตัวสังกัดธาตุหนึ่งในห้าธาตุ ควรดูฤดูกาลเกิดและความสัมพันธ์ที่ส่งเสริมหรือข่มกันด้วย</p></li>
 </ul>
 <p id="schools">ปาจื้อ · จื่อผิง หมางไพ่ เก๋อจวี๋</p>
 </div>
-<figure class="pillars-figure"><div class="pillars" role="img" aria-label="ผังดวงปาจื้อแสดงสี่เสาและสัดส่วนธาตุทั้งห้า">
+<figure class="pillars-figure"><div class="pillars" role="img" aria-label="ปี 庚午, เดือน 壬午, วัน 辛亥, ยาม 乙未. ในโปรไฟล์ตัวอย่าง ดิถีคือ 辛 ซึ่งเป็นธาตุทอง">
 <div class="pillar"><span>ปี</span><b lang="zh">庚</b><b lang="zh">午</b></div>
 <div class="pillar"><span>เดือน</span><b lang="zh">壬</b><b lang="zh">午</b></div>
 <div class="pillar self"><span>วัน</span><b lang="zh">辛</b><b lang="zh">亥</b></div>
@@ -167,31 +292,31 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <ul class="traits" id="ziPoints">
 <li><strong>สิบสองวัง</strong><p>วังชะตา คู่ครอง ทรัพย์ การงาน และอื่น ๆ แต่ละวังแทนชีวิตหนึ่งด้าน</p></li>
 <li><strong>ดวงดาว</strong><p>ดาวหลักสิบสี่ดวง เช่น จื่อเวย เทียนจี และไท่หยาง กระจายอยู่ตามวังต่าง ๆ แต่ละดวงมีนิสัยเฉพาะตัว</p></li>
-<li><strong>การแปรสภาพทั้งสี่</strong><p>ลู่ เฉวียน เคอ และจี้ บอกว่าเรื่องใดราบรื่น เรื่องใดต้องออกแรง เรื่องใดได้รับการยอมรับ และเรื่องใดอาจติดขัด</p></li>
+<li><strong>การแปรสภาพทั้งสี่</strong><p>ลู่ (禄) เฉวียน (权) เคอ (科) และจี้ (忌) บอกว่าเรื่องใดราบรื่น เรื่องใดต้องออกแรง เรื่องใดได้รับการยอมรับ และเรื่องใดอาจติดขัด</p></li>
 </ul>
 <p id="methods">ซานเหอพิจารณาวังที่สัมพันธ์กัน จงโจวดูการรวมกลุ่มของดาว ส่วนเฟยซิงติดตามการแปรสภาพทั้งสี่จากวังหนึ่งไปอีกวังหนึ่ง</p>
 </div>
-<figure><img id="ziwei-screen" src="../assets/screens/ziwei-th.webp" loading="lazy" alt="ผังดวงจื่อเวยโต่วซู่แสดง 12 วังและดวงดาว" width="804" height="1748"></figure>
+<figure><a class="zoom" href="../assets/screens/ziwei-th.webp"><img id="ziwei-screen" src="../assets/screens/ziwei-th.webp" loading="lazy" alt="ผังดวงจื่อเวยโต่วซู่แสดง 12 วังและดวงดาว" width="804" height="1748"><span>ขยายภาพ</span></a><figcaption>ตัวอย่างฟีเจอร์จื่อเวยโต่วซู่</figcaption></figure>
 </section>
 <section class="reading walkthrough wrap" aria-labelledby="readTitle">
 <div>
 <h2 id="readTitle">ผังดวงจื่อเวยอ่านอย่างไร</h2>
 <p id="readIntro">นี่คือผังดวงของโปรไฟล์ตัวอย่าง โดยถามเรื่องงาน แต่ละช่องคือหนึ่งวัง แทนชีวิตหนึ่งด้าน ใต้ชื่อวังคือดาวหลัก เริ่มจากวังการงาน แล้วเทียบกับอีกสามวังที่เชื่อมโยงกัน</p>
 </div>
-<div class="palaces" role="img" aria-label="ผังดวงจื่อเวยโต่วซู่แสดง 12 วังและดวงดาว" lang="zh-Hans">
-<div class="palace" style="grid-area: 1 / 1"><span>迁移</span><b>太阳</b></div>
-<div class="palace" style="grid-area: 1 / 2"><span>疾厄</span><b>破军</b></div>
-<div class="palace linked" style="grid-area: 1 / 3"><i>3</i><span>财帛</span><b>天机</b></div>
-<div class="palace" style="grid-area: 1 / 4"><span>子女</span><b>紫微<br>天府</b></div>
-<div class="palace" style="grid-area: 2 / 1"><span>仆役</span><b>武曲</b></div>
-<div class="palace linked" style="grid-area: 2 / 4"><i>4</i><span>夫妻</span><b>太阴</b></div>
-<div class="palace focus" style="grid-area: 3 / 1"><i>1</i><span>官禄</span><b>天同</b></div>
-<div class="palace" style="grid-area: 3 / 4"><span>兄弟</span><b>贪狼</b></div>
-<div class="palace" style="grid-area: 4 / 1"><span>田宅</span><b>七杀</b></div>
-<div class="palace" style="grid-area: 4 / 2"><span>福德</span><b>天梁</b></div>
-<div class="palace" style="grid-area: 4 / 3"><span>父母</span><b>廉贞<br>天相</b></div>
-<div class="palace linked" style="grid-area: 4 / 4"><i>2</i><span>命宫</span><b>巨门</b></div>
-<div class="palace-center"><span>命宫</span><b>巨门</b><span>土五局</span></div>
+<div class="palaces" role="img" aria-label="วังการงาน (官禄) · เทียนถง (天同), วังชะตา (命宫) · จวี้เหมิน (巨门), วังทรัพย์ (财帛) · เทียนจี (天机), วังคู่ครอง (夫妻) · ไท่อิน (太阴)">
+<div class="palace" style="grid-area: 1 / 1"><span lang="zh-Hans">迁移</span><b lang="zh-Hans">太阳</b></div>
+<div class="palace" style="grid-area: 1 / 2"><span lang="zh-Hans">疾厄</span><b lang="zh-Hans">破军</b></div>
+<div class="palace linked" style="grid-area: 1 / 3"><i>3</i><span lang="zh-Hans">财帛</span><b lang="zh-Hans">天机</b></div>
+<div class="palace" style="grid-area: 1 / 4"><span lang="zh-Hans">子女</span><b lang="zh-Hans">紫微<br>天府</b></div>
+<div class="palace" style="grid-area: 2 / 1"><span lang="zh-Hans">仆役</span><b lang="zh-Hans">武曲</b></div>
+<div class="palace linked" style="grid-area: 2 / 4"><i>4</i><span lang="zh-Hans">夫妻</span><b lang="zh-Hans">太阴</b></div>
+<div class="palace focus" style="grid-area: 3 / 1"><i>1</i><span lang="zh-Hans">官禄</span><b lang="zh-Hans">天同</b></div>
+<div class="palace" style="grid-area: 3 / 4"><span lang="zh-Hans">兄弟</span><b lang="zh-Hans">贪狼</b></div>
+<div class="palace" style="grid-area: 4 / 1"><span lang="zh-Hans">田宅</span><b lang="zh-Hans">七杀</b></div>
+<div class="palace" style="grid-area: 4 / 2"><span lang="zh-Hans">福德</span><b lang="zh-Hans">天梁</b></div>
+<div class="palace" style="grid-area: 4 / 3"><span lang="zh-Hans">父母</span><b lang="zh-Hans">廉贞<br>天相</b></div>
+<div class="palace linked" style="grid-area: 4 / 4"><i>2</i><span lang="zh-Hans">命宫</span><b lang="zh-Hans">巨门</b></div>
+<div class="palace-center"><span lang="zh-Hans">命宫</span><b lang="zh-Hans">巨门</b><span lang="zh-Hans">土五局</span></div>
 </div>
 <div>
 <ol class="read-points" id="readPoints">
@@ -204,20 +329,12 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <p id="compare">คัดลอกพรอมต์ไปวางในแอป AI ที่คุณชอบ ลองเปลี่ยนสำนักแล้วถามอีกครั้งเพื่อเปรียบเทียบเหตุผลของแต่ละคำทำนาย</p>
 </div>
 </section>
-<section class="wrap">
-<h2 id="guide">อ่านดวงกับ AI ได้ในสามขั้นตอน</h2>
-<ol class="steps" id="steps">
-<li><strong>Fate Drop ผูกดวง</strong><p>แอปแปลงเวลาเกิดเป็นเวลาสุริยะจริงตามเมืองที่เกิด แล้วสร้างผังดวงปาจื้อหรือจื่อเวยโต่วซู่</p></li>
-<li><strong>Fate Drop เขียนพรอมต์</strong><p>เลือกหัวข้อและสำนัก แอปจะใส่ข้อมูลดวงและวิธีอ่านไว้ให้ครบ</p></li>
-<li><strong>AI ที่คุณเลือกเป็นผู้ทำนาย</strong><p>คัดลอก วาง แล้วส่ง AI แต่ละตัวอาจตอบไม่เหมือนกัน</p></li>
-</ol>
-</section>
 <section class="checks" aria-labelledby="checks"><div class="wrap">
 <h2 id="checks">ลองทดสอบ AI ก่อนเชื่อ</h2>
-<p id="checksIntro">การดูดวงแบบจีนมีธรรมเนียมเก่าแก่อย่างหนึ่ง คือให้หมอดูทายเรื่องในอดีตของคุณให้ถูกสามเรื่องก่อน แล้วค่อยตัดสินใจว่าจะฟังต่อหรือไม่ คุณลองแบบเดียวกันกับ AI ได้ โดยคุณเป็นคนถามเอง</p>
+<p id="checksIntro">ลองเล่นเกมที่ได้แรงบันดาลใจจากธรรมเนียมการดูดวงของจีน ให้ AI ทายปี ค.ศ. ที่เกิดเหตุการณ์ในอดีตสามเรื่อง</p>
 <ol class="check-steps" id="checkSteps">
-<li><strong>จดไว้ก่อน</strong><p>จดเหตุการณ์ในอดีตสามเรื่องพร้อมปีไว้ดูเอง เช่น ย้ายบ้าน เปลี่ยนงาน และเรียนจบ อย่าบอก AI</p></li>
-<li><strong>ถาม AI</strong><p>วางพรอมต์จาก Fate Drop เมื่อ AI ทำนายเสร็จแล้ว ให้ถามต่อในแชตเดิมว่า</p><blockquote id="checkQuestion">จากผังดวงนี้เท่านั้น ช่วยบอกปีที่ฉันน่าจะย้ายบ้าน เปลี่ยนงาน และเรียนจบมากที่สุด เรื่องละหนึ่งปี พร้อมอธิบายเหตุผล</blockquote></li>
+<li><strong>จดไว้ก่อน</strong><p>จดเหตุการณ์ในอดีตสามเรื่องพร้อมปี ค.ศ. ไว้ดูเอง เช่น ย้ายบ้าน เปลี่ยนงาน และเรียนจบ อย่าบอก AI</p></li>
+<li><strong>ถาม AI</strong><p>เปิดแชตใหม่โดยไม่เล่าประวัติส่วนตัว วางพรอมต์แล้วเพิ่มคำถามนี้</p><blockquote id="checkQuestion">โปรดใช้เฉพาะผังดวงนี้ แล้วระบุปี ค.ศ. ที่ฉันน่าจะย้ายบ้าน เปลี่ยนงาน และเรียนจบมากที่สุด เลือกเพียงหนึ่งปีต่อเหตุการณ์พร้อมอธิบายเหตุผล</blockquote></li>
 <li><strong>เทียบคำตอบ</strong><p>นับเรื่องที่ทายผิดด้วย อย่าจำแค่เรื่องที่ทายถูก</p></li>
 </ol>
 <p id="checksNote">ถึงจะถูกทั้งสามเรื่องก็อาจเป็นเรื่องบังเอิญ ไม่ได้พิสูจน์ว่า AI ทำนายอนาคตได้ ลองเล่นเป็นการทดสอบสนุก ๆ ก็พอ</p>
@@ -246,7 +363,7 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <dl>
 <dt id="sanhe" data-history>ซานเหอ</dt><dd id="sanheHistory" data-history>สืบทอดวิธีอ่านหลายวังร่วมกันและแพร่หลายในไต้หวัน เมื่อดูวังชะตาจะดูวังทรัพย์ การงาน และการเดินทางที่อยู่ตรงข้ามด้วย</dd>
 <dt id="zhongzhou" data-history>จงโจว</dt><dd id="zhongzhouHistory" data-history>ปลายศตวรรษที่ 20 หวังถิงจือเผยแพร่วิชานี้ในฮ่องกงผ่านบทเรียนและหนังสือ โดยอ่านดาวที่อยู่วังเดียวกันหรืออยู่ตรงข้ามกันเป็นกลุ่ม</dd>
-<dt id="feixing" data-history>เฟยซิง</dt><dd id="feixingHistory" data-history>ได้รับความนิยมในไต้หวันช่วงทศวรรษ 1980 โดยนำหลักการแปรสภาพทั้งสี่มาติดตามความสัมพันธ์ระหว่างวังต้นทางและปลายทาง</dd>
+<dt id="feixing" data-history>เฟยซิง</dt><dd id="feixingHistory" data-history>ได้รับความนิยมในไต้หวันช่วงทศวรรษ ค.ศ. 1980 โดยนำหลักการแปรสภาพทั้งสี่มาติดตามความสัมพันธ์ระหว่างวังต้นทางและปลายทาง</dd>
 </dl></div>
 </div>
 <details>
@@ -257,13 +374,16 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <li><a href="https://zh.wikisource.org/wiki/淵海子平大全">淵海子平</a></li>
 <li><a href="https://www.quanxue.cn/qt_mingxiang/mangpaimd/mangpaimd01.html" lang="zh-Hans">盲派秘典 · 前言</a></li>
 <li><a href="https://www.ncc.com.tw/fate/paleo/bg/bg_034.htm">子平真詮評註</a></li>
+<li><a href="https://www.ncc.com.tw/books/goods.php?from=rss&amp;id=9828">陳錦芳 · 飛星紫微斗數、紫微斗數考證合集（1988）</a></li>
 <li><a href="https://myeong.app/zh/ziwei/schools">紫微斗數流派 · 三合派、飛星四化派與中州派</a></li>
 </ul>
 </details>
 </section>
+<div class="actions wrap"><a class="cta" href="https://apps.apple.com/app/id6843185216"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>ดาวน์โหลดจาก App Store</a> <a href="#demo">ดูตัวอย่างพรอมต์</a></div>
 </main>
+<dialog id="viewer" aria-label="ขยายภาพ"><form method="dialog"><button>ปิด ×</button></form><img alt=""></dialog>
 <footer class="wrap">
-<span><span id="credit">💌 Fate Drop · สร้างโดย <a href="mailto:jack.firewoods2026@gmail.com">DJ Jake</a> จาก </span> <span lang="zh-Hans">火森林</span></span>
+<span><span id="credit" lang="en">💌 Fate Drop · made by <a href="mailto:jack.firewoods2026@gmail.com">DJ Jake</a> from </span> <span lang="zh-Hans">火森林</span></span>
 <img src="../assets/fire-five-woods.webp" alt="火木木木木木" lang="zh-Hans" loading="lazy" width="600" height="200">
 <a id="privacy" href="../privacy-th.html">นโยบายความเป็นส่วนตัว</a>
 <div class="social-links">

@@ -5,13 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{pageTitle}}</title>
 <meta name="description" content="{{description}}">
-<meta property="og:title" content="Fate Drop">
+<link rel="canonical" href="{{url}}">
+{{alternates}}
+<meta name="apple-itunes-app" content="app-id={{appID}}">
+<meta property="og:title" content="{{pageTitle}}">
+<meta property="og:locale" content="{{locale}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{{schema}}</script>
 <meta property="og:description" content="{{description}}">
 <meta property="og:image" content="https://xuwupeng2000.github.io/fatedrop_web/assets/fate-drop.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="1024">
-<meta property="og:image:alt" content="Fate Drop app icon">
+<meta property="og:image:alt" content="Fate Drop">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="{{base}}assets/logo.webp" type="image/webp">
 <script defer src="https://cloud.umami.is/script.js" data-domains="xuwupeng2000.github.io" data-website-id="592c511d-7af7-4aef-a215-2c7a1019bbd2"></script>
@@ -23,7 +30,33 @@
   picker.addEventListener("change", () => {
     // Storage can be blocked in private browsing. Navigation still works without it.
     try { localStorage.setItem("language", picker.value); } catch {}
-    location.href = "{{base}}" + picker.value + "/";
+    location.href = "{{base}}" + picker.value + "/" + location.hash;
+  });
+  const choices = document.querySelectorAll("[data-prompt]");
+  for (const choice of choices) {
+    choice.addEventListener("click", () => {
+      for (const button of choices) button.setAttribute("aria-pressed", String(button === choice));
+      document.getElementById("exampleSchool").textContent = choice.textContent;
+      document.getElementById("exampleMethod").textContent = choice.dataset.prompt;
+      for (const chart of document.querySelectorAll("[data-example]")) {
+        chart.hidden = chart.dataset.example !== choice.dataset.chart;
+      }
+    });
+  }
+  const viewer = document.getElementById("viewer");
+  for (const link of document.querySelectorAll(".zoom")) {
+    link.addEventListener("click", event => {
+      if (!viewer.showModal || event.metaKey || event.ctrlKey) return;
+      event.preventDefault();
+      const image = viewer.querySelector("img");
+      image.src = link.href;
+      image.alt = link.querySelector("img").alt;
+      viewer.showModal();
+      viewer.scrollTop = 0;
+    });
+  }
+  viewer.addEventListener("click", event => {
+    if (event.target === viewer) viewer.close();
   });
 });
 </script>
@@ -64,8 +97,7 @@ footer img { width: 10rem; height: auto; max-width: 100%; }
 @media (min-width: 48rem) { .ziwei figure { grid-area: 1 / 1; } }
 @media (max-width: 47.999rem) { .hero,.steps { grid-template-columns: 1fr; } }
 :lang(th):is(h1,h2), :lang(vi):is(h1,h2) { line-height: 1.3; letter-spacing: normal; overflow-wrap: anywhere; }
-@media (max-width: 32rem) {
-}
+
 .zi-history { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #bcced7; }
 .history p { max-width: 76ch; }
 .lineages { padding-block: 3rem; border-bottom: 1px solid #ccd7dd; }
@@ -75,12 +107,8 @@ footer img { width: 10rem; height: auto; max-width: 100%; }
 .traditions dd { margin: .35rem 0 1.3rem; color: var(--muted); }
 summary { cursor: pointer; color: #244e67; }
 @media (min-width: 48rem) { .traditions { grid-template-columns: 1fr 1fr; } }
-.reasons { display: grid; gap: 1rem; padding: 0; list-style: none; margin-block: 1.5rem; }
-.reasons li { border-inline-start: 3px solid #8c4026; padding-inline-start: 1rem; }
-.reasons strong { font-size: 1.2rem; }
-.reasons p { margin: .15rem 0 0; }
 .cta { display: inline-block; margin-block: .25rem 1rem; padding: .8rem 1.4rem; border-radius: .6rem; background: var(--ink); color: white; font-weight: 700; text-decoration: none; }
-.cta[hidden] { display: none; }
+
 .check-steps { padding-inline-start: 1.4rem; max-width: 72ch; }
 .check-steps li { margin-block: .9rem; padding-inline-start: .3rem; }
 .check-steps p { margin: .15rem 0 0; }
@@ -113,6 +141,63 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 .pillar { display: grid; gap: .5rem; padding: 1rem .2rem 1.2rem; background: #fcf5ed; border-block: 4px solid #a57c52; font-size: .85rem; }
 .pillar b { font: 700 clamp(2.1rem, 9vw, 3.4rem)/1.2 "Songti SC", "Songti TC", "Noto Serif CJK SC", serif; }
 .pillar.self b:first-of-type { color: #a93e2a; }
+body:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+h1:lang(ko), h2:lang(ko), h1:lang(ja), h2:lang(ja) { line-height: 1.23; }
+:focus-visible { outline: 3px solid #b74925; outline-offset: 4px; }
+.actions { display: flex; gap: .75rem 1.25rem; align-items: center; flex-wrap: wrap; }
+.actions .cta { margin: 0; }
+.cta { display: inline-flex; gap: .6rem; align-items: center; justify-content: center; line-height: 1.4; }
+.cta:hover { background: #28506b; }
+.cta svg { flex: none; }
+.region, .note { color: var(--muted); font-size: .9rem; margin: .7rem 0; }
+#guide, #demo { scroll-margin-top: 1rem; }
+#guide { margin-top: 2rem; }
+.steps { margin-bottom: 1rem; }
+#demo { margin-block: 2.5rem; background: #f6efe5; padding: clamp(1.1rem,4vw,3rem); border-radius: 1rem; }
+.demo-body { display: grid; grid-template-columns: 2fr 3fr; gap: 2rem; }
+fieldset { border: 0; margin: 0 0 1rem; padding: 0; min-width: 0; }
+legend { font-weight: 700; margin-bottom: .4rem; }
+button { font: inherit; color: inherit; cursor: pointer; }
+fieldset button { font-size: .96rem; border: 1px solid #91755d; background: transparent; padding: .5rem .8rem; min-height: 44px; border-radius: 2rem; margin: .2rem .25rem .2rem 0; }
+fieldset button[aria-pressed=true] { background: #883d24; color: white; border-color: #883d24; }
+.sample { padding: 1.3rem; border-radius: .65rem; border-top: 3px solid #a57c52; background: white; }
+.sample strong { color: #883d24; }
+.sample p:last-child { margin-bottom: 0; }
+#demo details { margin-top: 1.2rem; }
+#demo blockquote { max-width: 74ch; }
+.zoom { display: block; cursor: zoom-in; }
+.zoom span { display: inline-block; margin-top: .9rem; font-size: .9rem; text-decoration: underline; }
+dialog { padding: 0; border: none; background: transparent; max-height: 94dvh; max-width: 96vw; }
+dialog::backdrop { background: #0c1c2ee0; }
+dialog img { display: block; width: min(96vw, 32rem); }
+dialog form { position: sticky; top: 0; text-align: right; background: var(--ink); }
+dialog button { color: white; background: none; border: none; padding: .65rem 1rem; }
+html:has(dialog[open]) { overflow: hidden; }
+@media (max-width: 47.999rem) {
+  header { padding-block: 1rem; }
+  .brand img { width: 44px; height: 44px; }
+  .brand { gap: .5rem; font-size: 1.15rem; }
+  .hero { padding-block: 1rem; gap: 1rem; }
+  .lede { font-size: 1.05rem; line-height: 1.5; }
+  .actions { justify-content: center; gap: .6rem; }
+  .cta { width: 100%; }
+  .demo-body { grid-template-columns: 1fr; gap: .4rem; }
+  #demo { margin-top: 1.5rem; }
+  fieldset button { font-size: .9rem; padding-inline: .6rem; }
+}
+@media (min-width: 48rem) {
+  main > .hero:first-child { align-items: start; padding-top: 1rem; }
+  main > .hero:first-child > div { padding-top: clamp(1rem, 4vw, 4rem); }
+  h1 { font-size: clamp(2.1rem, 4vw, 3.6rem); }
+}
+h1:lang(de), h2:lang(de) { hyphens: auto; }
+main > .actions { padding-block: 2rem 1rem; }
+.region { text-wrap: pretty; }
+.scan { display: none; }
+@media (min-width: 62rem) {
+  .scan { display: flex; gap: .9rem; align-items: center; margin-top: 1rem; color: var(--muted); font-size: .95rem; max-width: 24rem; }
+  .scan img { border: 1px solid #cfdbe1; border-radius: .5rem; image-rendering: pixelated; }
+}
 </style>
 </head>
 <body>
@@ -124,13 +209,41 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <section class="hero wrap">
 <div>
 <h1 id="headline">{{headline}}</h1>
-<ul class="reasons" id="reasons">
-{{reasons}}
-</ul>
 <p id="purpose" class="lede">{{purpose}}</p>
-{{cta}}<p id="disclaimer" class="muted">{{disclaimer}}</p>
+<div class="actions"><a class="cta" href="{{store}}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>{{cta}}</a>
+<a href="#demo">{{seeExample}}</a></div>
+<p class="region">{{availability}}</p>
+<a class="note" href="#ziTitle">{{preview}} ↓</a>
+<div class="scan"><img src="{{base}}assets/app-store-{{appID}}.png" alt="" width="124" height="124">{{scan}}</div>
 </div>
-<figure><img id="bazi-screen" src="{{base}}assets/screens/bazi-{{lang}}.webp" fetchpriority="high" alt="{{image}}" width="804" height="1748"><figcaption id="caption">{{caption}}</figcaption></figure>
+<figure><a class="zoom" href="{{base}}assets/screens/bazi-{{lang}}.webp"><img id="bazi-screen" src="{{base}}assets/screens/bazi-{{lang}}.webp" fetchpriority="high" alt="{{image}}" width="804" height="1748"><span>{{zoom}}</span></a><figcaption id="caption">{{caption}}</figcaption></figure>
+</section>
+<section class="wrap">
+<h2 id="guide">{{guide}}</h2>
+<ol class="steps" id="steps">
+{{steps}}
+</ol>
+<p class="note">{{disclaimer}}</p>
+<a class="cta" href="{{store}}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>{{cta}}</a>
+</section>
+<section id="demo" class="wrap" aria-labelledby="demoTitle">
+<h2 id="demoTitle">{{demoTitle}}</h2>
+<p class="lede">{{question}}</p>
+<p>{{instruction}}</p>
+<div class="demo-body">
+<div>{{choices}}</div>
+<div class="sample" aria-live="polite" aria-atomic="true">
+<strong id="exampleSchool">{{ziping}}</strong>
+<p data-example="bazi" lang="{{chartLang}}">{{examplePillars}}</p>
+<p data-example="ziwei" lang="{{chartLang}}" hidden>{{examplePalaces}}</p>
+<p id="exampleMethod">{{initial}}</p>
+<p>{{evidence}}</p>
+</div>
+</div>
+<details><summary>{{excerpt}}</summary>
+<blockquote lang="zh-Hans">【解读流派 · 子平】<br>以日主为中心，从月令、通根、透干和生克制化判断日主得令、得地、得势的程度。解释十神如何影响所问话题，再看大运和流年如何改变原局的平衡。不要只按五行数量定强弱。</blockquote>
+<blockquote lang="zh-Hans">【解读流派 · 三合】<br>以所问话题对应的本宫为起点，逐一对照两个三合宫和对宫。结合主星、辅煞与庙旺落陷，指出哪些组合相互支持、哪些形成牵制。空宫借对宫时说明依据，再比较大限和流年的叠宫变化。</blockquote>
+</details>
 </section>
 <section class="reading wrap" aria-labelledby="baziTitle">
 <div>
@@ -141,7 +254,7 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 </ul>
 <p id="schools">{{schools}}</p>
 </div>
-<figure class="pillars-figure"><div class="pillars" role="img" aria-label="{{image}}">
+<figure class="pillars-figure"><div class="pillars" role="img" aria-label="{{pillarAlt}}. {{baziExample}}">
 {{pillars}}
 </div><figcaption id="baziExample">{{baziExample}}</figcaption></figure>
 </section>
@@ -154,14 +267,14 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 </ul>
 <p id="methods">{{methods}}</p>
 </div>
-<figure><img id="ziwei-screen" src="{{base}}assets/screens/ziwei-{{lang}}.webp" loading="lazy" alt="{{ziImage}}" width="804" height="1748"></figure>
+<figure><a class="zoom" href="{{base}}assets/screens/ziwei-{{lang}}.webp"><img id="ziwei-screen" src="{{base}}assets/screens/ziwei-{{lang}}.webp" loading="lazy" alt="{{ziImage}}" width="804" height="1748"><span>{{zoom}}</span></a><figcaption>{{preview}}</figcaption></figure>
 </section>
 <section class="reading walkthrough wrap" aria-labelledby="readTitle">
 <div>
 <h2 id="readTitle">{{readTitle}}</h2>
 <p id="readIntro">{{readIntro}}</p>
 </div>
-<div class="palaces" role="img" aria-label="{{ziImage}}" lang="{{chartLang}}">
+<div class="palaces" role="img" aria-label="{{palaceAlt}}">
 {{palaces}}
 </div>
 <div>
@@ -171,12 +284,6 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <p id="readNote">{{readNote}}</p>
 <p id="compare">{{compare}}</p>
 </div>
-</section>
-<section class="wrap">
-<h2 id="guide">{{guide}}</h2>
-<ol class="steps" id="steps">
-{{steps}}
-</ol>
 </section>
 <section class="checks" aria-labelledby="checks"><div class="wrap">
 <h2 id="checks">{{checks}}</h2>
@@ -221,13 +328,16 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <li><a href="https://zh.wikisource.org/wiki/淵海子平大全">淵海子平</a></li>
 <li><a href="https://www.quanxue.cn/qt_mingxiang/mangpaimd/mangpaimd01.html" lang="zh-Hans">盲派秘典 · 前言</a></li>
 <li><a href="https://www.ncc.com.tw/fate/paleo/bg/bg_034.htm">子平真詮評註</a></li>
+<li><a href="https://www.ncc.com.tw/books/goods.php?from=rss&amp;id=9828">陳錦芳 · 飛星紫微斗數、紫微斗數考證合集（1988）</a></li>
 <li><a href="https://myeong.app/zh/ziwei/schools">紫微斗數流派 · 三合派、飛星四化派與中州派</a></li>
 </ul>
 </details>
 </section>
+<div class="actions wrap"><a class="cta" href="{{store}}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>{{cta}}</a> <a href="#demo">{{seeExample}}</a></div>
 </main>
+<dialog id="viewer" aria-label="{{zoom}}"><form method="dialog"><button>{{close}} ×</button></form><img alt=""></dialog>
 <footer class="wrap">
-<span><span id="credit">{{creditStart}}<a href="mailto:jack.firewoods2026@gmail.com">DJ Jake</a>{{creditEnd}}</span> <span lang="zh-Hans">火森林</span></span>
+<span><span id="credit" lang="en">💌 Fate Drop · made by <a href="mailto:jack.firewoods2026@gmail.com">DJ Jake</a> from </span> <span lang="zh-Hans">火森林</span></span>
 <img src="{{base}}assets/fire-five-woods.webp" alt="火木木木木木" lang="zh-Hans" loading="lazy" width="600" height="200">
 <a id="privacy" href="{{base}}{{privacyFile}}">{{privacy}}</a>
 <div class="social-links">

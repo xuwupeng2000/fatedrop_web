@@ -2,16 +2,10 @@
   "en": {
     "language": "English",
     "pageTitle": "Fate Drop: BaZi & Zi Wei Charts with AI Prompts for iPhone",
-    "description": "Fate Drop calculates your BaZi or Zi Wei Dou Shu chart on iPhone and writes an expert prompt to paste into your favorite AI.",
+    "description": "AI can give a detailed reading and still get the chart wrong. Fate Drop calculates your BaZi chart on iPhone and turns it into a tailored prompt for your favorite AI. Zi Wei Dou Shu · Feature preview",
     "label": "Language",
-    "headline": "AI can read a chart. Can it calculate one?",
-    "reasons": [
-      "It can get the chart wrong.",
-      "Give AI only a birth time and it sometimes miscalculates the Four Pillars. A great reading of the wrong chart is no use to you.",
-      "Good prompts are hard to write.",
-      "The school, the luck cycles and the current year all matter. Ask vaguely and you get a vague answer."
-    ],
-    "purpose": "That’s why I built Fate Drop. It calculates your BaZi or Zi Wei Dou Shu chart on your iPhone, then writes a prompt for your question and chosen school. Copy it into your favorite AI.",
+    "headline": "Can AI calculate your birth chart correctly?",
+    "purpose": "AI can give a detailed reading and still get the chart wrong. Fate Drop calculates your BaZi chart on iPhone and turns it into a tailored prompt for your favorite AI.",
     "cta": "Download on the App Store",
     "schools": "BaZi · Zi Ping, Mang Pai, Ge Ju",
     "ziwei": "Zi Wei Dou Shu",
@@ -20,12 +14,12 @@
     "image": "BaZi chart with the Four Pillars and Five Elements",
     "ziImage": "Zi Wei chart showing the twelve palaces and their stars",
     "checks": "Put the AI to the test",
-    "checksIntro": "There’s an old custom in Chinese fortune-telling: before you listen to a reading, see if the reader can get three things right about your past. You can try it with AI, too. You ask the questions.",
+    "checksIntro": "Here’s a game inspired by a Chinese fortune-telling tradition. Can AI guess the years of three events in your past?",
     "checkSteps": [
       "Write them down.",
       "Privately note three past events and their years, such as a move, a job change and a graduation. Don’t tell the AI.",
       "Ask the AI.",
-      "Paste in your Fate Drop prompt. After the reading, ask in the same chat:",
+      "Start a fresh chat without sharing your personal history. Paste your prompt and add the following request.",
       "Check the answers.",
       "Count the misses as well as the hits."
     ],
@@ -37,11 +31,11 @@
     "guide": "Three steps to your reading",
     "steps": [
       "Fate Drop calculates the chart.",
-      "It adjusts your birth time to true solar time, then builds your BaZi or Zi Wei chart.",
+      "It adjusts your birth time to true solar time, then builds your BaZi chart.",
       "Fate Drop writes the prompt.",
       "Pick a topic and a school. Your chart data and the reading method go in together.",
       "Your AI gives the reading.",
-      "Copy, paste and send. A different AI may give a different answer."
+      "Open your AI app, paste the prompt, review it and send it."
     ],
     "ziHistory": "Where does Zi Wei Dou Shu come from?",
     "ziOrigins": "In ancient China, the Zi Wei enclosure in the northern sky stood for the celestial emperor’s home, and “Purple Palace” became a name for the imperial palace. Zi Wei Dou Shu is often called the “art of emperors” today, but we haven’t found a reliable early source for that phrase. The 1607 supplement to the Daoist Canon includes a three-volume work with the same name, though its stars differ clearly from those in common use today.",
@@ -64,10 +58,6 @@
     "origins": "About 1,000 years ago, around China’s Song dynasty, a method traditionally linked to Xu Ziping started using four pieces of your birth time: year, month, day, and hour. Each gets two Chinese characters. That’s your BaZi, literally “eight characters.”",
     "legacy": "People used it to look for patterns in life and luck. A thousand years later, we’re still asking about love. The group chat just looks different now.",
     "source": "Read the historical catalogue entry",
-    "credit": [
-      "💌 Fate Drop · made by ",
-      " from "
-    ],
     "privacy": "Privacy Policy",
     "readTitle": "How do you read a Zi Wei chart?",
     "readIntro": "This is our demo profile, and the question is about work. Each box is a palace, or area of life, with its main star below. Start with the Career Palace, then compare the three palaces linked to it.",
@@ -83,16 +73,16 @@
     ],
     "readNote": "This is only the first step. A full reading also looks at the supporting stars, the Four Transformations and the ten-year cycles. Fate Drop puts all of that in the prompt.",
     "baziTitle": "What is BaZi?",
-    "baziIntro": "BaZi turns your birth year, month, day and hour into four pillars of two Chinese characters each: eight characters in all. It reads how those characters relate, which suits questions about overall character and how the years rise and fall.",
+    "baziIntro": "BaZi turns your birth year, month, day and hour into four pillars of two Chinese characters each: eight characters in all. It reads how those characters relate, which suits questions about overall character and how different periods of life may unfold.",
     "baziPoints": [
       "Four Pillars",
       "One each for year, month, day and hour. A Heavenly Stem sits on top, an Earthly Branch below.",
       "Day Master",
       "The top character of the day pillar stands for you. The other seven are read in relation to it.",
       "Five Elements",
-      "Every character carries wood, fire, earth, metal or water. What matters is the balance, and how they feed or check each other."
+      "Each stem and branch is associated with an element. The season and how the elements support or restrain one another matter as much as their distribution."
     ],
-    "baziExample": "In our demo profile, the Day Master is 辛, a metal character.",
+    "baziExample": "In this example, the Day Master is 辛 (Xin), associated with the Metal element.",
     "pillarLabels": [
       "Year",
       "Month",
@@ -100,7 +90,7 @@
       "Hour"
     ],
     "ziTitle": "What is Zi Wei Dou Shu?",
-    "ziIntro": "Zi Wei Dou Shu also starts from your birth time, but it gives you a chart of twelve boxes. Each covers one area of life, so it suits specific questions about work, love or money.",
+    "ziIntro": "Zi Wei Dou Shu is a traditional Chinese system that maps your birth details onto twelve interconnected sections called palaces. Each represents an area of life, such as work, relationships or money.",
     "ziPoints": [
       "Twelve Palaces",
       "Life, Spouse, Wealth, Career and more. Each palace covers one side of life.",
@@ -108,21 +98,36 @@
       "Fourteen main stars, such as Zi Wei, Tian Ji and Tai Yang, are spread across the palaces. Each has its own character.",
       "Four Transformations",
       "Lu, Quan, Ke and Ji mark where things flow, where you push, where you’re recognized and where you may get stuck."
-    ]
+    ],
+    "seeExample": "See a sample prompt",
+    "availability": "Free · Only for iPhone",
+    "zoom": "Enlarge screenshot",
+    "close": "Close",
+    "preview": "Zi Wei Dou Shu · Feature preview",
+    "demoTitle": "One question, six approaches",
+    "question": "Is this a good year to change jobs?",
+    "instruction": "A broad question can get a vague answer. Pick a school to see what a more specific prompt asks the AI to consider. These examples use the demo chart.",
+    "evidence": "Explain the case for and against a move. Separate chart data from interpretation.",
+    "excerpt": "Read original prompt excerpts in Simplified Chinese",
+    "examples": {
+      "ziping": "Start with the Xin Metal Day Master. Use the birth season and Ten Gods to compare the current luck cycle with this year’s influence on work.",
+      "mangpai": "Start with the day pillar. Which stems and branches combine or clash, and how might this year bring those interactions into play at work?",
+      "geju": "Identify a possible pattern from the birth month. What supports, disrupts or restores it this year?",
+      "sanhe": "Compare the Career Palace with Life, Wealth and Spouse. How do the ten-year cycle and the current year differ?",
+      "zhongzhou": "Read Tian Tong in Career together with Tai Yin opposite it. How do supporting stars and the Four Transformations affect this pair?",
+      "feixing": "Starting from the stem of the Career Palace, trace the Four Transformations to their destinations. Use only paths shown in the chart."
+    },
+    "examplePillars": "庚午　壬午　辛亥　乙未",
+    "examplePalaces": "官禄 天同 · 命宫 巨门 · 财帛 天机 · 夫妻 太阴",
+    "scan": "Scan with your iPhone to download"
   },
   "fr": {
     "language": "Français",
     "pageTitle": "Fate Drop : thèmes BaZi et Zi Wei avec prompts IA sur iPhone",
-    "description": "Fate Drop calcule ton thème BaZi ou Zi Wei Dou Shu sur iPhone et rédige un prompt expert à coller dans ton IA préférée.",
+    "description": "Même une lecture détaillée peut partir d’un calcul erroné. Fate Drop établit ton thème BaZi sur iPhone et prépare un prompt adapté à ta question, à coller dans ton IA préférée. Zi Wei Dou Shu · Aperçu de la fonctionnalité",
     "label": "Langue",
-    "headline": "L’IA sait lire un thème. Et le calculer ?",
-    "reasons": [
-      "Elle peut se tromper de thème.",
-      "Avec ta seule heure de naissance, l’IA calcule parfois mal les quatre piliers. Même la plus belle lecture ne sert à rien si le thème est faux.",
-      "Un bon prompt est difficile à écrire.",
-      "Il faut préciser l’école, les cycles de chance et l’année en cours. À question vague, réponse vague."
-    ],
-    "purpose": "C’est pour ça que j’ai créé Fate Drop. L’app calcule ton thème BaZi ou Zi Wei Dou Shu sur ton iPhone, puis rédige un prompt adapté à ta question et à ton école. Copie-le dans ton IA préférée.",
+    "headline": "L’IA peut-elle calculer ton thème sans se tromper ?",
+    "purpose": "Même une lecture détaillée peut partir d’un calcul erroné. Fate Drop établit ton thème BaZi sur iPhone et prépare un prompt adapté à ta question, à coller dans ton IA préférée.",
     "cta": "Télécharger dans l’App Store",
     "schools": "BaZi · Zi Ping, Mang Pai, Ge Ju",
     "ziwei": "Zi Wei Dou Shu",
@@ -131,12 +136,12 @@
     "image": "Thème BaZi avec les quatre piliers et les cinq éléments",
     "ziImage": "Les douze palais et les étoiles du thème Zi Wei",
     "checks": "Mets l’IA à l’épreuve",
-    "checksIntro": "Il existe une vieille habitude dans la divination chinoise : avant d’écouter la suite, on vérifie que le devin tombe juste sur trois faits du passé. Tu peux faire pareil avec l’IA. C’est toi qui poses les questions.",
+    "checksIntro": "Voici un jeu inspiré de la divination chinoise. L’IA saura-t-elle deviner l’année de trois événements de ta vie ?",
     "checkSteps": [
       "Note-les d’abord.",
       "Écris de ton côté trois événements passés et leur année, par exemple un déménagement, un changement de travail et un diplôme. N’en dis rien à l’IA.",
       "Interroge l’IA.",
-      "Colle le prompt de Fate Drop. Une fois la lecture terminée, demande dans la même conversation :",
+      "Ouvre une nouvelle conversation sans raconter ton passé. Colle le prompt et ajoute cette demande.",
       "Compare les réponses.",
       "Compte aussi les erreurs, pas seulement les bonnes réponses."
     ],
@@ -148,11 +153,11 @@
     "guide": "Ta lecture en trois étapes",
     "steps": [
       "Fate Drop calcule le thème.",
-      "L’app convertit ton heure de naissance en heure solaire vraie, puis établit ton thème BaZi ou Zi Wei.",
+      "L’app convertit ton heure de naissance en heure solaire vraie, puis établit ton thème BaZi.",
       "Fate Drop rédige le prompt.",
-      "Choisis un sujet et une école. Les données du thème et la méthode de lecture y sont réunies.",
+      "Choisis un sujet et une méthode d’interprétation. Le prompt les associe aux données du thème.",
       "Ton IA fait la lecture.",
-      "Copie, colle, envoie. Une autre IA peut donner une autre réponse."
+      "Ouvre ton appli d’IA, colle le prompt et relis-le avant de l’envoyer."
     ],
     "ziHistory": "D’où vient le Zi Wei Dou Shu ?",
     "ziOrigins": "En Chine ancienne, l’enceinte céleste de Zi Wei représentait la demeure de l’empereur céleste, et « palais pourpre » désignait aussi le palais impérial. On appelle souvent aujourd’hui le Zi Wei Dou Shu « l’art des empereurs », mais nous n’avons pas trouvé de source ancienne fiable pour cette expression. Le supplément au Canon taoïste de 1607 contient un ouvrage du même nom en trois volumes, mais ses étoiles diffèrent nettement de celles utilisées aujourd’hui.",
@@ -175,10 +180,6 @@
     "origins": "Il y a environ 1 000 ans, à l’époque de la dynastie Song en Chine, une méthode associée à Xu Ziping utilisait quatre infos sur ta naissance : l’année, le mois, le jour et l’heure. Deux caractères chinois par info : voilà les « huit caractères » du BaZi.",
     "legacy": "On s’en servait pour chercher des tendances dans la vie et la chance. Mille ans plus tard, on pose toujours des questions sur l’amour. C’est le chat de groupe qui a changé.",
     "source": "Consulter la notice historique",
-    "credit": [
-      "💌 Fate Drop · made by ",
-      " from "
-    ],
     "privacy": "Politique de confidentialité",
     "readTitle": "Comment lire un thème Zi Wei ?",
     "readIntro": "Voici notre profil d’exemple, avec une question sur le travail. Chaque case est un palais, c’est-à-dire un domaine de vie, avec son étoile principale en dessous. Commence par le palais de la carrière, puis compare les trois palais qui lui sont liés.",
@@ -201,16 +202,16 @@
       "Maître du jour",
       "Le caractère du haut du pilier du jour te représente. Les sept autres se lisent par rapport à lui.",
       "Cinq éléments",
-      "Chaque caractère porte le bois, le feu, la terre, le métal ou l’eau. On regarde leur équilibre et la façon dont ils se nourrissent ou se freinent."
+      "Chaque tronc et chaque branche sont associés à un élément. On tient compte de la saison et de la façon dont les éléments se nourrissent ou se freinent."
     ],
-    "baziExample": "Dans le profil d’exemple, le maître du jour est 辛, un caractère de métal.",
+    "baziExample": "Dans le profil d’exemple, le maître du jour est 辛, un signe associé à l’élément Métal.",
     "pillarLabels": [
       "Année",
       "Mois",
       "Jour",
       "Heure"
     ],
-    "ziTitle": "C’est quoi, le Zi Wei Dou Shu ?",
+    "ziTitle": "Qu’est-ce que le Zi Wei Dou Shu ?",
     "ziIntro": "Le Zi Wei Dou Shu part aussi de ta naissance, mais donne un thème de douze cases. Chacune couvre un domaine de vie, ce qui convient bien aux questions précises sur le travail, l’amour ou l’argent.",
     "ziPoints": [
       "Douze palais",
@@ -218,22 +219,37 @@
       "Étoiles",
       "Quatorze étoiles principales, comme Zi Wei, Tian Ji et Tai Yang, se répartissent dans les palais. Chacune a son caractère.",
       "Quatre transformations",
-      "Lu, Quan, Ke et Ji montrent où ça coule, où tu forces, où tu es reconnu et où ça peut coincer."
-    ]
+      "Les quatre transformations mettent en lumière les facilités, les responsabilités, la reconnaissance et les obstacles possibles."
+    ],
+    "seeExample": "Voir un exemple de prompt",
+    "availability": "Gratuit · Sur iPhone uniquement",
+    "zoom": "Agrandir la capture",
+    "close": "Fermer",
+    "preview": "Zi Wei Dou Shu · Aperçu de la fonctionnalité",
+    "demoTitle": "Une question, six approches",
+    "question": "Est-ce le bon moment pour changer de travail cette année ?",
+    "instruction": "Choisis une école pour comparer les angles de lecture. Ces prompts abrégés s’appuient sur le profil d’exemple.",
+    "evidence": "Explique ce qui plaide pour ou contre un changement. Distingue les données du thème de ton interprétation.",
+    "excerpt": "Lire deux extraits originaux en chinois simplifié",
+    "examples": {
+      "ziping": "Pars du maître du jour, le Métal Xin. À partir de la saison de naissance et des dix dieux, compare les effets du cycle actuel et de l’année sur le travail.",
+      "mangpai": "Pars du pilier du jour. Quels troncs et branches s’associent ou s’opposent ? Comment ces interactions pourraient-elles se manifester au travail cette année ?",
+      "geju": "Propose une structure à partir du mois de naissance. Qu’est-ce qui la renforce, la fragilise ou la rétablit cette année ?",
+      "sanhe": "Compare le palais de la carrière à ceux de la vie, de la richesse et du couple. Distingue le cycle de dix ans de l’année en cours.",
+      "zhongzhou": "Étudie Tian Tong dans le palais de la carrière et Tai Yin en face. Que changent les étoiles secondaires et les quatre transformations ?",
+      "feixing": "Pars du tronc du palais de la carrière et suis les quatre transformations jusqu’à leurs palais de destination. Utilise uniquement les trajets indiqués."
+    },
+    "examplePillars": "庚午　壬午　辛亥　乙未",
+    "examplePalaces": "官禄 天同 · 命宫 巨门 · 财帛 天机 · 夫妻 太阴",
+    "scan": "Scanne avec ton iPhone pour télécharger l’app"
   },
   "de": {
     "language": "Deutsch",
     "pageTitle": "Fate Drop: BaZi und Zi Wei mit KI-Prompts fürs iPhone",
-    "description": "Fate Drop berechnet dein BaZi- oder Zi-Wei-Diagramm auf dem iPhone und schreibt einen fachkundigen Prompt, den du in deine Lieblings-KI einfügst.",
+    "description": "Auch eine kluge Deutung hilft wenig, wenn die Rechnung falsch ist. Fate Drop erstellt dein BaZi-Geburtsdiagramm auf dem iPhone und formuliert einen passenden Prompt für deine KI. Zi Wei Dou Shu · Vorschau",
     "label": "Sprache",
-    "headline": "KI kann ein Horoskop deuten. Auch berechnen?",
-    "reasons": [
-      "Sie verrechnet sich manchmal.",
-      "Kennt die KI nur deine Geburtszeit, liegt sie bei den vier Säulen mitunter falsch. Dann hilft auch die schönste Deutung nichts.",
-      "Gute Prompts sind schwer zu schreiben.",
-      "Schule, Glückszyklen und das laufende Jahr gehören hinein. Fragst du vage, bleibt auch die Antwort vage."
-    ],
-    "purpose": "Deshalb habe ich Fate Drop entwickelt. Die App berechnet dein BaZi- oder Zi-Wei-Diagramm auf dem iPhone und schreibt den Prompt passend zu deiner Frage und Schule. Kopier ihn einfach in deine Lieblings-KI.",
+    "headline": "Stimmt die BaZi-Berechnung der KI?",
+    "purpose": "Auch eine kluge Deutung hilft wenig, wenn die Rechnung falsch ist. Fate Drop erstellt dein BaZi-Geburtsdiagramm auf dem iPhone und formuliert einen passenden Prompt für deine KI.",
     "cta": "Im App Store laden",
     "schools": "BaZi · Zi Ping, Mang Pai, Ge Ju",
     "ziwei": "Zi Wei Dou Shu",
@@ -242,12 +258,12 @@
     "image": "BaZi-Diagramm mit den vier Säulen und fünf Elementen",
     "ziImage": "Zi-Wei-Diagramm mit den zwölf Palästen und ihren Sternen",
     "checks": "Stell die KI auf die Probe",
-    "checksIntro": "In der chinesischen Wahrsagerei gibt es einen alten Brauch: Erst soll dein Gegenüber drei Dinge aus deiner Vergangenheit treffen, dann entscheidest du, ob du weiter zuhörst. Das kannst du auch mit einer KI ausprobieren. Die Fragen stellst du selbst.",
+    "checksIntro": "Ein Spiel aus der Tradition der chinesischen Wahrsagerei. Kann die KI die Jahre von drei Ereignissen aus deinem Leben erraten?",
     "checkSteps": [
       "Schreib sie auf.",
       "Notiere für dich drei Ereignisse mit Jahreszahl, etwa einen Umzug, einen Jobwechsel und einen Abschluss. Verrate der KI nichts davon.",
       "Frag die KI.",
-      "Füge den Prompt von Fate Drop ein. Frag nach der Deutung im selben Chat:",
+      "Öffne einen neuen Chat, ohne von deiner Vergangenheit zu erzählen. Füge den Prompt ein und ergänze diese Frage.",
       "Vergleiche die Antworten.",
       "Zähl auch die Fehler mit, nicht nur die Treffer."
     ],
@@ -258,12 +274,12 @@
     "caption": "Fate Drop auf dem iPhone · Demoprofil",
     "guide": "In drei Schritten zur Deutung",
     "steps": [
-      "Fate Drop berechnet das Diagramm.",
-      "Die App rechnet deine Geburtszeit in die wahre Sonnenzeit um und erstellt dein BaZi- oder Zi-Wei-Diagramm.",
+      "Fate Drop erstellt dein Geburtsdiagramm.",
+      "Die App rechnet deine Geburtszeit in die wahre Sonnenzeit um und erstellt dein BaZi-Geburtsdiagramm.",
       "Fate Drop schreibt den Prompt.",
-      "Wähl Thema und Schule. Diagrammdaten und Deutungsmethode sind gleich mit drin.",
+      "Wähle Thema und Methode. Der Prompt enthält beides und die Daten deines Geburtsdiagramms.",
       "Deine KI liefert die Deutung.",
-      "Kopieren, einfügen, senden. Eine andere KI kann anders antworten."
+      "Öffne deine KI-App, füge den Prompt ein und prüfe ihn vor dem Senden."
     ],
     "ziHistory": "Woher kommt Zi Wei Dou Shu?",
     "ziOrigins": "Im alten China stand die Himmelsregion Zi Wei für den Sitz des Himmelskaisers, und „Purpurpalast“ wurde auch zum Namen für den Kaiserpalast. Heute heißt Zi Wei Dou Shu oft „Kunst der Kaiser“. Eine verlässliche frühe Quelle dafür haben wir nicht gefunden. Der Nachtrag zum daoistischen Kanon von 1607 enthält ein dreibändiges Werk gleichen Namens. Seine Sterne unterscheiden sich aber deutlich von den heute üblichen.",
@@ -286,10 +302,6 @@
     "origins": "Vor rund 1.000 Jahren, zur Zeit der Song-Dynastie in China, nutzte eine traditionell mit Xu Ziping verbundene Methode vier Angaben zur Geburt: Jahr, Monat, Tag und Stunde. Jede steht für zwei chinesische Schriftzeichen. Daher der Name BaZi: „acht Zeichen“.",
     "legacy": "Damit suchten Menschen nach Mustern im Leben und im Glück. Tausend Jahre später fragen wir immer noch nach der Liebe. Nur der Gruppenchat sieht anders aus.",
     "source": "Den historischen Katalogeintrag lesen",
-    "credit": [
-      "💌 Fate Drop · made by ",
-      " from "
-    ],
     "privacy": "Datenschutzerklärung",
     "readTitle": "Wie liest man ein Zi-Wei-Diagramm?",
     "readIntro": "Hier siehst du unser Beispielprofil mit einer Frage zum Beruf. Jedes Feld ist ein Palast, also ein Lebensbereich. Darunter steht der Hauptstern. Beginne beim Karrierepalast und vergleiche ihn mit den drei verbundenen Palästen.",
@@ -312,7 +324,7 @@
       "Tagesmeister",
       "Das obere Zeichen der Tagessäule steht für dich. Die anderen sieben werden in Bezug darauf gelesen.",
       "Fünf Elemente",
-      "Jedes Zeichen gehört zu Holz, Feuer, Erde, Metall oder Wasser. Entscheidend ist, wie stark sie sind und ob sie einander nähren oder bremsen."
+      "Jeder Stamm und jeder Zweig ist einem Element zugeordnet. Auch die Jahreszeit und die Wechselwirkungen der Elemente spielen eine Rolle."
     ],
     "baziExample": "Im Beispielprofil ist der Tagesmeister 辛, ein Metall-Zeichen.",
     "pillarLabels": [
@@ -330,21 +342,36 @@
       "Vierzehn Hauptsterne wie Zi Wei, Tian Ji und Tai Yang verteilen sich auf die Paläste. Jeder hat seinen eigenen Charakter.",
       "Vier Wandlungen",
       "Lu, Quan, Ke und Ji zeigen, wo es läuft, wo du Kraft einsetzt, wo du Anerkennung findest und wo es haken kann."
-    ]
+    ],
+    "seeExample": "Beispiel ansehen",
+    "availability": "Kostenlos · Nur für iPhone",
+    "zoom": "Bild vergrößern",
+    "close": "Schließen",
+    "preview": "Zi Wei Dou Shu · Vorschau",
+    "demoTitle": "Eine Frage, sechs Ansätze",
+    "question": "Soll ich dieses Jahr den Job wechseln?",
+    "instruction": "Eine vage Frage führt oft zu einer vagen Antwort. Wähle eine Methode und vergleiche die kurzen Beispielprompts.",
+    "evidence": "Was spricht für und was gegen einen Wechsel? Trenne die Angaben im Diagramm von deiner Deutung.",
+    "excerpt": "Originalauszüge auf Chinesisch (Kurzzeichen)",
+    "examples": {
+      "ziping": "Gehe vom Tagesmeister Xin-Metall aus. Vergleiche anhand der Geburtszeit im Jahreslauf und der Zehn Götter, wie der aktuelle Zyklus und dieses Jahr auf den Beruf wirken.",
+      "mangpai": "Beginne bei der Tagessäule. Welche Stämme und Zweige verbinden sich oder stehen im Konflikt? Wie könnte sich das dieses Jahr im Beruf zeigen?",
+      "geju": "Leite aus dem Geburtsmonat eine mögliche Struktur ab. Was stärkt, stört oder stabilisiert sie in diesem Jahr?",
+      "sanhe": "Vergleiche den Karrierepalast mit den Palästen für Leben, Vermögen und Partnerschaft. Unterscheide den Zehnjahreszyklus vom laufenden Jahr.",
+      "zhongzhou": "Betrachte Tian Tong im Karrierepalast zusammen mit Tai Yin gegenüber. Wie wirken die Nebensterne und die vier Wandlungen auf dieses Paar?",
+      "feixing": "Verfolge die vier Wandlungen vom Stamm des Karrierepalasts bis zum jeweiligen Zielpalast. Nutze nur die im Diagramm belegten Wege."
+    },
+    "examplePillars": "庚午　壬午　辛亥　乙未",
+    "examplePalaces": "官禄 天同 · 命宫 巨门 · 财帛 天机 · 夫妻 太阴",
+    "scan": "Zum Laden mit dem iPhone scannen"
   },
   "it": {
     "language": "Italiano",
     "pageTitle": "Fate Drop: temi BaZi e Zi Wei con prompt per l’IA su iPhone",
-    "description": "Fate Drop calcola il tuo tema BaZi o Zi Wei Dou Shu su iPhone e scrive un prompt esperto da incollare nella tua IA preferita.",
+    "description": "Anche una lettura dettagliata può partire da un calcolo sbagliato. Fate Drop calcola il tema BaZi su iPhone e prepara un prompt su misura da incollare nella tua IA preferita. Zi Wei Dou Shu · Anteprima",
     "label": "Lingua",
-    "headline": "L’IA sa leggere un tema natale. E calcolarlo?",
-    "reasons": [
-      "Può sbagliare il tema.",
-      "Se le dai solo l’ora di nascita, a volte l’IA calcola male i Quattro Pilastri. Con il tema sbagliato, anche la lettura più bella non serve.",
-      "Scrivere un buon prompt è difficile.",
-      "Contano la scuola, i cicli di fortuna e l’anno in corso. A domanda vaga, risposta vaga."
-    ],
-    "purpose": "Ecco perché ho creato Fate Drop. L’app calcola il tuo tema BaZi o Zi Wei Dou Shu su iPhone e scrive un prompt adatto alla tua domanda e alla scuola scelta. Copialo nella tua IA preferita.",
+    "headline": "L’IA sa calcolare il tuo tema natale?",
+    "purpose": "Anche una lettura dettagliata può partire da un calcolo sbagliato. Fate Drop calcola il tema BaZi su iPhone e prepara un prompt su misura da incollare nella tua IA preferita.",
     "cta": "Scarica su App Store",
     "schools": "BaZi · Zi Ping, Mang Pai, Ge Ju",
     "ziwei": "Zi Wei Dou Shu",
@@ -353,12 +380,12 @@
     "image": "Tema BaZi con i Quattro Pilastri e i Cinque Elementi",
     "ziImage": "Tema Zi Wei con i dodici palazzi e le stelle",
     "checks": "Metti alla prova l’IA",
-    "checksIntro": "Nella divinazione cinese c’è una vecchia usanza: prima di ascoltare il resto, si controlla se chi legge indovina tre fatti del tuo passato. Puoi provarci anche con l’IA. Le domande le fai tu.",
+    "checksIntro": "Ecco un gioco ispirato alla divinazione cinese. L’IA saprà indovinare gli anni di tre eventi del tuo passato?",
     "checkSteps": [
       "Prima scrivili.",
       "Annota per conto tuo tre eventi passati con l’anno, per esempio un trasloco, un cambio di lavoro e un diploma. Non dirli all’IA.",
       "Poi chiedi all’IA.",
-      "Incolla il prompt di Fate Drop. Quando la lettura è finita, chiedi nella stessa chat:",
+      "Apri una nuova chat senza raccontare la tua storia. Incolla il prompt e aggiungi questa richiesta.",
       "Confronta le risposte.",
       "Conta anche gli errori, non solo quelle giuste."
     ],
@@ -370,11 +397,11 @@
     "guide": "La tua lettura in tre passi",
     "steps": [
       "Fate Drop calcola il tema.",
-      "L’app converte l’ora di nascita in ora solare vera e crea il tuo tema BaZi o Zi Wei.",
+      "L’app converte l’ora di nascita in ora solare vera e crea il tuo tema BaZi.",
       "Fate Drop scrive il prompt.",
-      "Scegli l’argomento e la scuola. I dati del tema e il metodo di lettura sono già inclusi.",
+      "Scegli l’argomento e la scuola di interpretazione. I dati del tema e il metodo di lettura sono già inclusi.",
       "La tua IA fa la lettura.",
-      "Copia, incolla e invia. Un’altra IA può dare una risposta diversa."
+      "Apri la tua app di IA, incolla il prompt e rileggilo prima di inviarlo."
     ],
     "ziHistory": "Da dove viene lo Zi Wei Dou Shu?",
     "ziOrigins": "Nell’antica Cina la regione celeste di Zi Wei rappresentava la dimora dell’imperatore celeste, e «palazzo purpureo» indicava anche il palazzo imperiale. Oggi lo Zi Wei Dou Shu è spesso chiamato «l’arte degli imperatori», ma non abbiamo trovato una fonte antica affidabile per questa espressione. Il supplemento al Canone taoista del 1607 contiene un’opera omonima in tre volumi, ma le sue stelle sono chiaramente diverse da quelle usate oggi.",
@@ -397,10 +424,6 @@
     "origins": "Circa mille anni fa, ai tempi della dinastia Song in Cina, un metodo tradizionalmente legato a Xu Ziping usava quattro dati di nascita: anno, mese, giorno e ora. A ognuno corrispondono due caratteri cinesi. Ecco il BaZi, cioè «otto caratteri».",
     "legacy": "La gente lo usava per cercare schemi nella vita e nella fortuna. Mille anni dopo chiediamo ancora dell’amore. È cambiata solo la chat di gruppo.",
     "source": "Leggi la voce del catalogo storico",
-    "credit": [
-      "💌 Fate Drop · made by ",
-      " from "
-    ],
     "privacy": "Informativa sulla privacy",
     "readTitle": "Come si legge un tema Zi Wei?",
     "readIntro": "Questo è il nostro profilo di esempio, con una domanda sul lavoro. Ogni casella è un palazzo, cioè un ambito della vita, con la stella principale sotto il nome. Parti dal palazzo della carriera e confrontalo con i tre palazzi collegati.",
@@ -423,9 +446,9 @@
       "Maestro del giorno",
       "Il carattere in alto nel pilastro del giorno rappresenta te. Gli altri sette si leggono in rapporto a lui.",
       "Cinque elementi",
-      "Ogni carattere porta legno, fuoco, terra, metallo o acqua. Conta il loro equilibrio e come si nutrono o si frenano."
+      "Ogni tronco e ogni ramo sono associati a un elemento. Contano anche la stagione e il modo in cui gli elementi si alimentano o si limitano a vicenda."
     ],
-    "baziExample": "Nel profilo di esempio il maestro del giorno è 辛, un carattere di metallo.",
+    "baziExample": "Nel profilo di esempio il maestro del giorno è 辛, un segno associato all’elemento Metallo.",
     "pillarLabels": [
       "Anno",
       "Mese",
@@ -440,22 +463,37 @@
       "Stelle",
       "Quattordici stelle principali, come Zi Wei, Tian Ji e Tai Yang, si distribuiscono nei palazzi. Ognuna ha il suo carattere.",
       "Quattro trasformazioni",
-      "Lu, Quan, Ke e Ji indicano dove le cose scorrono, dove spingi, dove ottieni riconoscimento e dove puoi bloccarti."
-    ]
+      "Le quattro trasformazioni indicano le opportunità, le responsabilità, i riconoscimenti e i possibili ostacoli."
+    ],
+    "seeExample": "Vedi un esempio",
+    "availability": "Gratis · Solo per iPhone",
+    "zoom": "Ingrandisci schermata",
+    "close": "Chiudi",
+    "preview": "Zi Wei Dou Shu · Anteprima",
+    "demoTitle": "Una domanda, sei approcci",
+    "question": "Mi conviene cambiare lavoro quest’anno?",
+    "instruction": "Scegli una scuola per confrontare i metodi. Questi brevi esempi di prompt si basano sul profilo dimostrativo.",
+    "evidence": "Spiega cosa depone a favore e contro il cambiamento. Distingui i dati del tema dalla tua interpretazione.",
+    "excerpt": "Leggi gli estratti originali in cinese semplificato",
+    "examples": {
+      "ziping": "Parti dal maestro del giorno, il Metallo Xin. Usa la stagione di nascita e i dieci dèi per confrontare gli effetti del ciclo attuale e dell’anno sul lavoro.",
+      "mangpai": "Parti dal pilastro del giorno. Quali tronchi e rami si combinano o si scontrano? Come potrebbe riflettersi sul lavoro quest’anno?",
+      "geju": "Individua una possibile struttura a partire dal mese di nascita. Che cosa la rafforza, la indebolisce o la ristabilisce quest’anno?",
+      "sanhe": "Confronta il palazzo della carriera con quelli della vita, della ricchezza e della coppia. Distingui il ciclo decennale dall’anno in corso.",
+      "zhongzhou": "Considera insieme Tian Tong nel palazzo della carriera e Tai Yin di fronte. Come incidono le stelle secondarie e le quattro trasformazioni?",
+      "feixing": "Parti dal tronco del palazzo della carriera e segui le quattro trasformazioni fino ai palazzi di destinazione. Usa solo i percorsi presenti nel tema."
+    },
+    "examplePillars": "庚午　壬午　辛亥　乙未",
+    "examplePalaces": "官禄 天同 · 命宫 巨门 · 财帛 天机 · 夫妻 太阴",
+    "scan": "Scansiona con iPhone per scaricare l’app"
   },
   "ko": {
     "language": "한국어",
-    "pageTitle": "Fate Drop: 사주·자미두수 명반과 AI 프롬프트 iPhone 앱",
-    "description": "Fate Drop은 iPhone에서 사주와 자미두수를 계산하고 전문적인 프롬프트까지 써 줘요. 복사해서 자주 쓰는 AI에 붙여 넣으세요.",
+    "pageTitle": "Fate Drop · 사주 · AI · iPhone",
+    "description": "Fate Drop이 iPhone에서 사주 명식을 만들고 질문에 맞는 프롬프트를 써 줘요. 복사해서 평소 쓰는 AI에 붙여 넣어 보세요. 자미두수 기능 미리보기",
     "label": "언어",
-    "headline": "AI는 풀이에 능해도 명식을 잘못 짤 때가 있어요",
-    "reasons": [
-      "명식을 틀릴 수 있어요.",
-      "태어난 시간만 알려 주면 AI가 사주를 잘못 계산하기도 해요. 명식이 틀리면 아무리 멋진 풀이도 소용없어요.",
-      "프롬프트 쓰기가 어려워요.",
-      "유파, 대운, 세운까지 알려 줘야 해요. 질문이 모호하면 답도 두루뭉술해져요."
-    ],
-    "purpose": "그래서 Fate Drop을 만들었어요. iPhone에서 사주 명식이나 자미두수 명반을 만들고, 질문과 유파에 맞춰 프롬프트를 써 줘요. 복사해서 자주 쓰는 AI에 붙여 넣으면 돼요.",
+    "headline": "AI는 풀이를 잘해도 사주를 잘못 짤 수 있어요",
+    "purpose": "Fate Drop이 iPhone에서 사주 명식을 만들고 질문에 맞는 프롬프트를 써 줘요. 복사해서 평소 쓰는 AI에 붙여 넣어 보세요.",
     "cta": "App Store에서 다운로드",
     "schools": "사주 · 자평, 맹파, 격국",
     "ziwei": "자미두수",
@@ -464,12 +502,12 @@
     "image": "사주 명식의 네 기둥과 오행 분포",
     "ziImage": "열두 궁과 별을 보여 주는 자미두수 명반",
     "checks": "믿기 전에 AI를 시험해 보세요",
-    "checksIntro": "중국 점술에는 ‘과삼관(過三關)’이라는 오랜 관습이 있어요. 지난 일 세 가지를 맞히는지 먼저 보고, 풀이를 더 들을지 정하는 거예요. AI에게도 똑같이 해 볼 수 있어요. 질문은 직접 하시면 돼요.",
+    "checksIntro": "중국의 전통 점술에서 아이디어를 얻은 게임이에요. 과거에 겪은 세 가지 일이 각각 몇 년도였는지 AI에게 맞혀 보라고 해 보세요.",
     "checkSteps": [
       "먼저 적어 두세요.",
       "이사, 이직, 졸업처럼 지난 일 세 가지와 그 연도를 혼자만 적어 두세요. AI에게는 알려 주지 마세요.",
       "AI에게 물어보세요.",
-      "Fate Drop 프롬프트를 붙여 넣고 풀이가 끝나면 같은 대화창에서 이어서 물어보세요.",
+      "개인적인 경험을 말하지 않은 새 대화에 프롬프트를 붙여 넣고 다음 질문을 덧붙이세요.",
       "답을 맞춰 보세요.",
       "맞힌 것만 기억하지 말고 틀린 것도 함께 세어 보세요."
     ],
@@ -478,14 +516,14 @@
     "limits": "사주와 자미두수는 태어난 때를 바탕으로 풀이하는 중국 전통 명리예요. 종교가 아니며 특별한 믿음이 없어도 괜찮아요. 정확도에는 한계가 있으니 참고용으로만 가볍게 즐겨 주세요.",
     "disclaimer": "재미로 가볍게 봐 주세요. 사주 보고 바로 퇴사하면 곤란하잖아요.",
     "caption": "iPhone용 Fate Drop · 예시 프로필",
-    "guide": "AI랑 살짝 신비한 얘기 해볼까요?",
+    "guide": "AI로 풀이를 받아보는 3단계",
     "steps": [
-      "Fate Drop이 명식을 세워요.",
-      "태어난 곳에 맞춰 진태양시로 바꾼 뒤 사주 명식이나 자미두수 명반을 만들어요.",
+      "Fate Drop이 사주 명식을 만들어요.",
+      "출생지를 기준으로 진태양시를 계산해 사주 명식을 만들어요.",
       "Fate Drop이 프롬프트를 써요.",
       "주제와 유파를 고르면 명식 정보와 풀이 방법을 함께 담아요.",
       "선택한 AI가 풀이해요.",
-      "복사하고 붙여 넣어 보내세요. AI가 바뀌면 답도 달라질 수 있어요."
+      "평소 쓰는 AI를 열고 프롬프트를 붙여 넣은 뒤 내용을 확인하고 보내세요."
     ],
     "ziHistory": "자미두수는 어디서 왔을까요?",
     "ziOrigins": "고대 중국에서 자미원은 천제의 거처를 상징했고 ‘자궁(紫宮)’은 황궁을 뜻하는 말로도 쓰였어요. 요즘 자미두수를 ‘제왕의 학문’이라고도 부르지만, 믿을 만한 옛 출처는 찾지 못했어요. 1607년의 《속도장》에 같은 이름의 책 세 권이 실려 있지만, 사용하는 별은 오늘날의 자미두수와 뚜렷하게 달라요.",
@@ -508,10 +546,6 @@
     "origins": "약 천 년 전 중국 송나라 무렵, 서자평과 관련 있다고 전해지는 방식은 태어난 해, 달, 날, 시를 사용했어요. 각각 한자 두 글자로 나타내니, 모두 여덟 글자. 그래서 팔자예요.",
     "legacy": "옛사람들은 이걸로 인생과 운의 흐름을 살펴봤어요. 천 년이 지나도 연애가 궁금한 건 똑같네요. 달라진 건 단톡방 정도?",
     "source": "역사 문헌 목록 보기",
-    "credit": [
-      "💌 Fate Drop · made by ",
-      " from "
-    ],
     "privacy": "개인정보 처리방침",
     "readTitle": "자미두수 명반은 어떻게 볼까요?",
     "readIntro": "예시 프로필로 직업운을 살펴볼게요. 칸 하나가 ‘궁’이고, 삶의 한 영역을 뜻해요. 궁 이름 아래에 있는 것이 주성이에요. 먼저 관록궁을 보고, 연결된 세 궁과 견주어 봐요. 이것을 ‘삼방사정’이라고 해요.",
@@ -534,7 +568,7 @@
       "일간",
       "일주의 윗글자가 나를 나타내요. 나머지 일곱 글자는 일간을 중심으로 봐요.",
       "오행",
-      "글자마다 목, 화, 토, 금, 수 가운데 하나를 품고 있어요. 얼마나 많은지, 서로 돕는지 누르는지를 봐요."
+      "천간과 지지는 각각 오행 중 하나에 속해요. 분포와 함께 계절과 오행이 서로 돕고 제어하는 관계도 살펴요."
     ],
     "baziExample": "예시 프로필의 일간은 ‘신(辛)’이고 오행으로는 금이에요.",
     "pillarLabels": [
@@ -543,7 +577,7 @@
       "일주",
       "시주"
     ],
-    "ziTitle": "자미두수란?",
+    "ziTitle": "자미두수란 무엇인가요?",
     "ziIntro": "자미두수도 태어난 때를 쓰지만, 열두 칸으로 된 명반을 만들어요. 삶을 열두 영역으로 나누어 보기 때문에 직업, 연애, 돈처럼 구체적인 질문에 잘 맞아요.",
     "ziPoints": [
       "십이궁",
@@ -552,21 +586,36 @@
       "자미, 천기, 태양 같은 열네 주성이 여러 궁에 놓여요. 별마다 성격이 달라요.",
       "사화",
       "화록, 화권, 화과, 화기. 잘 풀리는 곳, 힘을 쓰는 곳, 인정받는 곳, 막히기 쉬운 곳을 알려 줘요."
-    ]
+    ],
+    "seeExample": "프롬프트 예시 보기",
+    "availability": "무료 · iPhone 전용",
+    "zoom": "스크린샷 확대",
+    "close": "닫기",
+    "preview": "자미두수 기능 미리보기",
+    "demoTitle": "같은 질문을 여섯 가지 방식으로",
+    "question": "올해 이직해도 될까요?",
+    "instruction": "유파를 선택해 어떤 점에 주목하는지 비교해 보세요. 예시 명식과 명반을 바탕으로 짧게 정리한 프롬프트예요.",
+    "evidence": "이직에 유리한 점과 불리한 점을 설명하고 자료와 해석을 구분해 주세요.",
+    "excerpt": "앱 프롬프트 원문 일부 보기(중국어 간체)",
+    "examples": {
+      "ziping": "일간인 신금과 월령, 십성을 중심으로 현재 대운과 세운이 직장 생활에 미치는 영향을 비교해 주세요.",
+      "mangpai": "일주를 중심으로 간지의 합과 충을 살피고 올해 어떤 작용이 직장 변화로 이어질 수 있는지 설명해 주세요.",
+      "geju": "월령으로 격국 후보를 찾고 성격, 파격, 구응의 조건이 올해 어떻게 달라지는지 살펴보세요.",
+      "sanhe": "관록궁을 명궁, 재백궁, 부처궁과 함께 보고 대한과 유년의 차이를 비교해 주세요.",
+      "zhongzhou": "관록궁의 천동과 맞은편 태음을 함께 보고 보조성과 사화가 이 조합에 미치는 영향을 설명해 주세요.",
+      "feixing": "관록궁의 궁간에서 사화가 어느 궁으로 향하는지 명반에 있는 경로만 따라가 주세요."
+    },
+    "examplePillars": "庚午　壬午　辛亥　乙未",
+    "examplePalaces": "官禄 天同 · 命宫 巨门 · 财帛 天机 · 夫妻 太阴",
+    "scan": "iPhone으로 스캔해 다운로드하세요"
   },
   "ja": {
     "language": "日本語",
-    "pageTitle": "Fate Drop：四柱推命・紫微斗数の命盤と AI プロンプトの iPhone アプリ",
-    "description": "Fate Drop は iPhone で四柱推命と紫微斗数の命盤を作成し、鑑定用のプロンプトまで用意します。コピーして、いつもの AI に貼り付けるだけです。",
+    "pageTitle": "Fate Drop · 四柱推命 · AI · iPhone",
+    "description": "Fate Drop は iPhone で四柱推命の命式を作り、相談内容に合わせてプロンプトを用意します。コピーして、いつもの AI に貼り付けてください。 紫微斗数の機能プレビュー",
     "label": "言語",
-    "headline": "AI は命式を読むのが得意。でも、作るときは？",
-    "reasons": [
-      "命式を間違えることがあります。",
-      "出生時刻だけを伝えると、AI は四柱の計算を誤ることがあります。命式が違えば、どんなに見事な鑑定も役に立ちません。",
-      "プロンプトを書くのが難しい。",
-      "流派、大運、流年まで伝える必要があります。質問があいまいだと、答えもぼんやりします。"
-    ],
-    "purpose": "そこで Fate Drop を作りました。iPhone で四柱推命の命式や紫微斗数の命盤を作成し、相談内容と流派に合わせたプロンプトを用意します。あとはコピーして、いつもの AI に貼り付けるだけです。",
+    "headline": "AIの命式、計算は合っていますか？",
+    "purpose": "Fate Drop は iPhone で四柱推命の命式を作り、相談内容に合わせてプロンプトを用意します。コピーして、いつもの AI に貼り付けてください。",
     "cta": "App Store でダウンロード",
     "schools": "四柱推命 · 子平、盲派、格局",
     "ziwei": "紫微斗数",
@@ -575,12 +624,12 @@
     "image": "四柱推命の命式と五行の分布",
     "ziImage": "十二宮と星を示す紫微斗数の命盤",
     "checks": "信じる前に、AI を試してみよう",
-    "checksIntro": "中国の占いには「過三関」という昔ながらの習慣があります。過去の出来事を三つ言い当ててもらい、続きを聞くかどうかを決めるというものです。AI にも同じことを試せます。質問するのはあなた自身です。",
+    "checksIntro": "中国の占いの習わしをヒントにしたゲームです。過去の三つの出来事が何年だったか、AI に当ててもらいましょう。",
     "checkSteps": [
       "まず書き留める。",
       "引っ越し、転職、卒業など、過去の出来事を三つ、年と一緒にメモします。AI には教えないでください。",
       "AI に聞く。",
-      "Fate Drop のプロンプトを貼り付け、鑑定が終わったら、同じチャットで続けてこう聞きます。",
+      "過去の経験を伝えていない新しいチャットにプロンプトを貼り付け、次の質問を加えます。",
       "答え合わせをする。",
       "当たったものだけでなく、外れたものも数えましょう。"
     ],
@@ -589,14 +638,14 @@
     "limits": "四柱推命と紫微斗数は、生まれた日時をもとに読み解く中国の伝統的な占術です。宗教ではなく、信仰も必要ありません。精度には限界があります。参考や娯楽の範囲でお楽しみください。",
     "disclaimer": "占いは気楽にお楽しみください。命式だけを見て、勢いで退職するのはお待ちください。",
     "caption": "iPhone 版 Fate Drop · サンプルプロフィール",
-    "guide": "AI とちょっと不思議な話をしよう",
+    "guide": "AIに鑑定を依頼するまでの3ステップ",
     "steps": [
-      "Fate Drop が命盤を作成。",
-      "出生地に合わせて真太陽時に換算し、四柱推命の命式や紫微斗数の命盤を作ります。",
+      "Fate Drop が命式を作成します。",
+      "出生地に合わせて真太陽時に換算し、四柱推命の命式を作ります。",
       "Fate Drop がプロンプトを作成。",
-      "テーマと流派を選ぶと、命盤のデータと読み方をまとめて書き込みます。",
+      "テーマと流派に合わせて、命式のデータと読み方をまとめます。",
       "お使いの AI が鑑定。",
-      "コピーして貼り付け、送信します。AI が変われば答えも変わります。"
+      "いつもの AI を開き、プロンプトを貼り付け、内容を確認して送信します。"
     ],
     "ziHistory": "紫微斗数はどこから来たの？",
     "ziOrigins": "古代中国で紫微垣は天帝の住まいとされ、「紫宮」は皇宮の別名にもなりました。紫微斗数は「帝王の学」とも呼ばれますが、信頼できる古い出典は見つかっていません。1607年の『続道蔵』には同じ名前の書物が三巻収められていますが、使われている星は現在の紫微斗数とは大きく異なります。",
@@ -619,10 +668,6 @@
     "origins": "今から約千年前、中国の宋のころ。徐子平にゆかりがあるとされる占いでは、生まれた年・月・日・時刻を使いました。それぞれ漢字二文字で表すので、合わせて八文字。それが「八字」です。",
     "legacy": "昔の人は、これで人生や運の流れを読み取ろうとしました。千年たっても恋愛のことが気になるのは同じ。変わったのは、グループチャットで話すようになったことくらいかもしれません。",
     "source": "歴史資料の目録を読む",
-    "credit": [
-      "💌 Fate Drop · made by ",
-      " from "
-    ],
     "privacy": "プライバシーポリシー",
     "readTitle": "紫微斗数の命盤はどう読む？",
     "readIntro": "サンプルの命盤で、仕事について見てみましょう。一つひとつのマスが「宮」で、人生の一分野を表します。宮の名前の下にあるのが主星です。まず官禄宮を見て、関わりの深い三つの宮と照らし合わせます。これが「三方四正」です。",
@@ -645,7 +690,7 @@
       "日主",
       "日柱の上の文字があなた自身を表します。残りの七文字は、これを中心に読みます。",
       "五行",
-      "どの文字にも木・火・土・金・水があります。その多さや、助け合い、抑え合う関係を見ます。"
+      "十干と十二支には、それぞれ木・火・土・金・水のいずれかの性質があります。季節や五行の相生・相剋も考慮します。"
     ],
     "baziExample": "サンプルの日主は「辛」、五行では金にあたります。",
     "pillarLabels": [
@@ -663,21 +708,36 @@
       "紫微、天機、太陽など十四の主星が各宮に入ります。星ごとに個性があります。",
       "四化",
       "化禄・化権・化科・化忌。順調なところ、力が入るところ、評価されるところ、つまずきやすいところを示します。"
-    ]
+    ],
+    "seeExample": "プロンプトの例を見る",
+    "availability": "無料 · iPhone 専用",
+    "zoom": "スクリーンショットを拡大",
+    "close": "閉じる",
+    "preview": "紫微斗数の機能プレビュー",
+    "demoTitle": "一つの相談、六つの読み方",
+    "question": "今年は転職に向いていますか？",
+    "instruction": "質問が漠然としていると、答えも曖昧になりがちです。流派を選んで、質問をどう具体化するか比べてみましょう。以下はサンプルをもとにした短い例です。",
+    "evidence": "転職に有利な点と不利な点を挙げ、命式・命盤のデータと解釈を区別してください。",
+    "excerpt": "アプリのプロンプト原文を一部読む（簡体字中国語）",
+    "examples": {
+      "ziping": "日主の辛を中心に、月令と通変星から、現在の大運と流年が仕事に及ぼす影響を比べてください。",
+      "mangpai": "日柱を起点に干支の合や冲を調べ、今年の運が職場の変化にどう関わるか説明してください。",
+      "geju": "月令から格局の候補を挙げ、成立、破格、救済の条件が今年どう変わるか確認してください。",
+      "sanhe": "官禄宮を命宮・財帛宮・夫妻宮と照らし合わせ、大限と流年による違いを説明してください。",
+      "zhongzhou": "官禄宮の天同と向かいの太陰を組み合わせ、補助星と四化の影響を説明してください。",
+      "feixing": "官禄宮の宮干から四化の行き先をたどり、命盤に示された経路だけを使ってください。"
+    },
+    "examplePillars": "庚午　壬午　辛亥　乙未",
+    "examplePalaces": "官禄 天同 · 命宫 巨门 · 财帛 天机 · 夫妻 太阴",
+    "scan": "iPhoneで読み取ってダウンロード"
   },
   "vi": {
     "language": "Tiếng Việt",
     "pageTitle": "Fate Drop: Lá số Bát Tự, Tử Vi và câu lệnh AI trên iPhone",
-    "description": "Fate Drop lập lá số Bát Tự và Tử Vi trên iPhone, rồi soạn sẵn câu lệnh chuyên sâu. Bạn chỉ cần sao chép và dán vào AI mình thích.",
+    "description": "Fate Drop lập lá số Bát Tự trên iPhone và soạn câu lệnh theo câu hỏi của bạn. Chỉ cần sao chép rồi dán vào ứng dụng AI bạn thích. Tử Vi · Xem trước tính năng",
     "label": "Ngôn ngữ",
     "headline": "AI luận giải giỏi, nhưng vẫn có thể lập sai lá số.",
-    "reasons": [
-      "AI có thể lập sai lá số.",
-      "Nếu chỉ biết giờ sinh, đôi khi AI tính sai cả Tứ Trụ. Lá số đã sai thì lời luận giải hay đến mấy cũng vô ích.",
-      "Viết câu lệnh hay không dễ.",
-      "Phải nêu rõ trường phái, đại vận và lưu niên. Hỏi chung chung thì câu trả lời cũng chung chung."
-    ],
-    "purpose": "Vì vậy, mình tạo ra Fate Drop. Ứng dụng lập lá số Bát Tự hoặc Tử Vi trên iPhone, rồi soạn câu lệnh theo câu hỏi và trường phái bạn chọn. Bạn chỉ cần sao chép và dán vào AI mình thích.",
+    "purpose": "Fate Drop lập lá số Bát Tự trên iPhone và soạn câu lệnh theo câu hỏi của bạn. Chỉ cần sao chép rồi dán vào ứng dụng AI bạn thích.",
     "cta": "Tải về từ App Store",
     "schools": "Bát Tự · Tử Bình, Manh phái, Cách cục",
     "ziwei": "Tử Vi",
@@ -686,12 +746,12 @@
     "image": "Lá số Bát Tự với Tứ Trụ và phân bố Ngũ hành",
     "ziImage": "Lá số Tử Vi với 12 cung và các sao",
     "checks": "Thử tài AI trước khi tin",
-    "checksIntro": "Xem bói kiểu Trung Hoa có một lệ cũ gọi là “qua ba ải”: thầy phải nói đúng ba việc trong quá khứ của bạn, rồi bạn mới quyết định có nghe tiếp hay không. Bạn cũng có thể thử AI như vậy, và chính bạn là người đặt câu hỏi.",
+    "checksIntro": "Đây là trò chơi lấy cảm hứng từ một tập tục xem mệnh của Trung Hoa. AI có đoán đúng năm xảy ra ba việc trong quá khứ của bạn không?",
     "checkSteps": [
       "Ghi lại trước.",
       "Tự ghi ra ba việc đã qua kèm năm, chẳng hạn chuyển nhà, đổi việc và tốt nghiệp. Đừng cho AI biết.",
       "Hỏi AI.",
-      "Dán câu lệnh của Fate Drop. Khi AI luận giải xong, hỏi tiếp trong cùng cuộc trò chuyện:",
+      "Mở cuộc trò chuyện mới và đừng kể chuyện riêng. Dán câu lệnh rồi thêm yêu cầu sau.",
       "Đối chiếu kết quả.",
       "Tính cả những việc AI nói sai, đừng chỉ nhớ những việc nói đúng."
     ],
@@ -700,17 +760,17 @@
     "limits": "Bát Tự và Tử Vi là các môn mệnh lý truyền thống của Trung Hoa, không phải tôn giáo và không đòi hỏi tín ngưỡng nào. Độ chính xác có hạn, chỉ dùng để tham khảo và giải trí.",
     "disclaimer": "Xem để tham khảo thôi nhé. Đừng vội nghỉ việc chỉ vì một lá số!",
     "caption": "Fate Drop trên iPhone · Hồ sơ mẫu",
-    "guide": "Khám phá lá số cùng AI",
+    "guide": "Ba bước để AI luận giải lá số",
     "steps": [
       "Fate Drop lập lá số.",
-      "Ứng dụng đổi giờ sinh sang giờ mặt trời thực theo nơi sinh, rồi lập lá số Bát Tự hoặc Tử Vi.",
+      "Ứng dụng đổi giờ sinh sang giờ mặt trời thực theo nơi sinh, rồi lập lá số Bát Tự.",
       "Fate Drop soạn câu lệnh.",
-      "Chọn chủ đề và trường phái. Dữ liệu lá số và cách luận giải được đưa vào cùng lúc.",
+      "Chọn chủ đề và trường phái. Ứng dụng đưa dữ liệu lá số và phương pháp luận giải vào câu lệnh.",
       "AI bạn chọn sẽ luận giải.",
-      "Sao chép, dán rồi gửi. Mỗi AI có thể trả lời khác nhau."
+      "Mở ứng dụng AI bạn thích, dán câu lệnh và kiểm tra trước khi gửi."
     ],
     "ziHistory": "Tử Vi Đẩu Số bắt nguồn từ đâu?",
-    "ziOrigins": "Người Trung Hoa xưa xem vùng sao Tử Vi là nơi ở của Thiên Đế, và “Tử Cung” (紫宮) cũng dùng để chỉ hoàng cung. Ngày nay Tử Vi Đẩu Số thường được gọi là “thuật đế vương”, nhưng chúng tôi chưa tìm thấy nguồn cổ đáng tin cậy cho cách gọi này. Tục Đạo Tạng năm 1607 có một bộ sách cùng tên gồm ba quyển, nhưng các sao trong đó khác rõ rệt so với Tử Vi phổ biến hiện nay.",
+    "ziOrigins": "Người Trung Hoa xưa xem vùng sao Tử Vi là nơi ở của Thiên Đế, và tên gọi cung điện của Thiên Đế (紫宮) cũng được dùng để chỉ hoàng cung. Ngày nay Tử Vi Đẩu Số thường được gọi là “thuật đế vương”, nhưng chưa có nguồn cổ đáng tin cậy cho cách gọi này. Tục Đạo Tạng năm 1607 có một bộ sách cùng tên gồm ba quyển, nhưng các sao trong đó khác rõ rệt so với Tử Vi phổ biến hiện nay.",
     "lineages": "Nguồn gốc sáu cách luận lá số",
     "bazi": "Bát Tự",
     "references": "Tài liệu tham khảo",
@@ -730,10 +790,6 @@
     "origins": "Khoảng 1.000 năm trước, vào thời Tống ở Trung Quốc, một phương pháp thường gắn với tên tuổi Từ Tử Bình dùng bốn mốc thời gian sinh là năm, tháng, ngày và giờ. Mỗi mốc được viết bằng hai chữ Hán, ghép lại thành tám chữ, gọi là Bát Tự.",
     "legacy": "Người xưa dùng Bát Tự để tìm hiểu cuộc đời và vận may. Nghìn năm sau, chúng ta vẫn hỏi chuyện tình duyên, chỉ khác là giờ có nhóm chat để kể cho nhau nghe.",
     "source": "Xem mục thư tịch cổ",
-    "credit": [
-      "💌 Fate Drop · Tác giả ",
-      " từ "
-    ],
     "privacy": "Chính sách quyền riêng tư",
     "readTitle": "Đọc lá số Tử Vi như thế nào?",
     "readIntro": "Đây là lá số của hồ sơ mẫu, với câu hỏi về công việc. Mỗi ô là một cung, ứng với một mặt của cuộc sống, bên dưới tên cung là chính tinh. Hãy bắt đầu từ cung Quan Lộc rồi đối chiếu ba cung liên quan. Cách xem này gọi là “tam phương tứ chính”.",
@@ -756,7 +812,7 @@
       "Nhật chủ",
       "Chữ bên trên của trụ ngày đại diện cho bạn. Bảy chữ còn lại đều được xem xoay quanh chữ này.",
       "Ngũ hành",
-      "Mỗi chữ mang một hành: Mộc, Hỏa, Thổ, Kim hoặc Thủy. Cần xem hành nào nhiều, hành nào ít và chúng sinh khắc ra sao."
+      "Mỗi thiên can và địa chi đều thuộc một hành. Ngoài sự phân bố, cần xét mùa sinh và quan hệ tương sinh, tương khắc."
     ],
     "baziExample": "Trong hồ sơ mẫu, nhật chủ là “Tân” (辛), thuộc hành Kim.",
     "pillarLabels": [
@@ -765,7 +821,7 @@
       "Ngày",
       "Giờ"
     ],
-    "ziTitle": "Tử Vi Đẩu Số là gì?",
+    "ziTitle": "Tử Vi là gì?",
     "ziIntro": "Tử Vi cũng dùng ngày giờ sinh nhưng lập ra lá số gồm mười hai ô. Cuộc sống được chia thành mười hai mặt, nên hợp với những câu hỏi cụ thể như công việc, tình cảm hay tiền bạc.",
     "ziPoints": [
       "Mười hai cung",
@@ -774,21 +830,36 @@
       "Mười bốn chính tinh như Tử Vi, Thiên Cơ, Thái Dương nằm rải ở các cung. Mỗi sao có tính cách riêng.",
       "Tứ Hóa",
       "Hóa Lộc, Hóa Quyền, Hóa Khoa, Hóa Kỵ cho biết chỗ nào thuận, chỗ nào phải dốc sức, chỗ nào được ghi nhận và chỗ nào dễ vướng mắc."
-    ]
+    ],
+    "seeExample": "Xem câu lệnh mẫu",
+    "availability": "Miễn phí · Chỉ trên iPhone · Xem trước bản tiếng Việt",
+    "zoom": "Phóng to ảnh",
+    "close": "Đóng",
+    "preview": "Tử Vi · Xem trước tính năng",
+    "demoTitle": "Một câu hỏi, sáu cách luận",
+    "question": "Năm nay tôi có nên đổi việc không?",
+    "instruction": "Viết câu lệnh phù hợp không hề đơn giản. Chọn một trường phái để xem cách đặt câu hỏi cụ thể hơn. Các ví dụ rút gọn dùng lá số mẫu.",
+    "evidence": "Nêu cả lý do nên và không nên đổi việc. Phân biệt dữ liệu lá số với suy luận.",
+    "excerpt": "Xem trích đoạn gốc bằng tiếng Trung giản thể",
+    "examples": {
+      "ziping": "Lấy Nhật chủ Tân Kim làm trọng tâm. Dựa vào nguyệt lệnh và Thập thần để so sánh ảnh hưởng của đại vận và lưu niên đến công việc.",
+      "mangpai": "Bắt đầu từ trụ ngày, xác định các can chi hợp hoặc xung. Năm nay những tương tác đó có thể dẫn đến thay đổi gì ở nơi làm việc?",
+      "geju": "Dựa vào nguyệt lệnh để đề xuất cách cục. Xét xem điều kiện thành cách, phá cách và cứu giải thay đổi thế nào trong năm nay.",
+      "sanhe": "Đối chiếu cung Quan Lộc với Mệnh, Tài Bạch và Phu Thê. So sánh ảnh hưởng của đại hạn và lưu niên.",
+      "zhongzhou": "Xét Thiên Đồng ở cung Quan Lộc cùng Thái Âm ở cung đối diện. Phụ tinh và Tứ Hóa ảnh hưởng thế nào đến bộ sao này?",
+      "feixing": "Từ thiên can của cung Quan Lộc, lần theo Tứ Hóa đến từng cung nhận. Chỉ dùng những đường phi hóa có trong lá số."
+    },
+    "examplePillars": "庚午　壬午　辛亥　乙未",
+    "examplePalaces": "官禄 天同 · 命宫 巨门 · 财帛 天机 · 夫妻 太阴",
+    "scan": "Quét bằng iPhone để tải ứng dụng"
   },
   "th": {
     "language": "ภาษาไทย",
     "pageTitle": "Fate Drop: ผูกดวงปาจื้อ จื่อเวยโต่วซู่ และพรอมต์ AI บน iPhone",
-    "description": "Fate Drop ผูกดวงปาจื้อและจื่อเวยโต่วซู่บน iPhone พร้อมเขียนพรอมต์แบบมืออาชีพให้ แค่คัดลอกไปวางใน AI ที่คุณชอบ",
+    "description": "Fate Drop ผูกดวงปาจื้อบน iPhone แล้วเขียนพรอมต์ให้ตรงกับคำถามของคุณ คัดลอกไปวางในแอป AI ที่คุณชอบได้เลย ตัวอย่างฟีเจอร์จื่อเวยโต่วซู่",
     "label": "ภาษา",
     "headline": "AI อ่านดวงเก่ง แต่ผูกดวงพลาดได้",
-    "reasons": [
-      "AI อาจผูกดวงผิด",
-      "ถ้าให้แค่เวลาเกิด บางครั้ง AI ก็คำนวณสี่เสาผิด เมื่อดวงผิด คำทำนายจะดีแค่ไหนก็ไม่มีประโยชน์",
-      "พรอมต์ที่ดีเขียนยาก",
-      "ต้องบอกทั้งสำนัก รอบดวงใหญ่ และดวงรายปี ถามกว้าง ๆ ก็ได้คำตอบกว้าง ๆ"
-    ],
-    "purpose": "นี่คือเหตุผลที่ผมสร้าง Fate Drop แอปจะผูกดวงปาจื้อหรือจื่อเวยโต่วซู่บน iPhone แล้วเขียนพรอมต์ตามคำถามและสำนักที่คุณเลือก แค่คัดลอกไปวางใน AI ที่คุณชอบ",
+    "purpose": "Fate Drop ผูกดวงปาจื้อบน iPhone แล้วเขียนพรอมต์ให้ตรงกับคำถามของคุณ คัดลอกไปวางในแอป AI ที่คุณชอบได้เลย",
     "cta": "ดาวน์โหลดจาก App Store",
     "schools": "ปาจื้อ · จื่อผิง หมางไพ่ เก๋อจวี๋",
     "ziwei": "จื่อเวยโต่วซู่",
@@ -797,28 +868,28 @@
     "image": "ผังดวงปาจื้อแสดงสี่เสาและสัดส่วนธาตุทั้งห้า",
     "ziImage": "ผังดวงจื่อเวยโต่วซู่แสดง 12 วังและดวงดาว",
     "checks": "ลองทดสอบ AI ก่อนเชื่อ",
-    "checksIntro": "การดูดวงแบบจีนมีธรรมเนียมเก่าแก่อย่างหนึ่ง คือให้หมอดูทายเรื่องในอดีตของคุณให้ถูกสามเรื่องก่อน แล้วค่อยตัดสินใจว่าจะฟังต่อหรือไม่ คุณลองแบบเดียวกันกับ AI ได้ โดยคุณเป็นคนถามเอง",
+    "checksIntro": "ลองเล่นเกมที่ได้แรงบันดาลใจจากธรรมเนียมการดูดวงของจีน ให้ AI ทายปี ค.ศ. ที่เกิดเหตุการณ์ในอดีตสามเรื่อง",
     "checkSteps": [
       "จดไว้ก่อน",
-      "จดเหตุการณ์ในอดีตสามเรื่องพร้อมปีไว้ดูเอง เช่น ย้ายบ้าน เปลี่ยนงาน และเรียนจบ อย่าบอก AI",
+      "จดเหตุการณ์ในอดีตสามเรื่องพร้อมปี ค.ศ. ไว้ดูเอง เช่น ย้ายบ้าน เปลี่ยนงาน และเรียนจบ อย่าบอก AI",
       "ถาม AI",
-      "วางพรอมต์จาก Fate Drop เมื่อ AI ทำนายเสร็จแล้ว ให้ถามต่อในแชตเดิมว่า",
+      "เปิดแชตใหม่โดยไม่เล่าประวัติส่วนตัว วางพรอมต์แล้วเพิ่มคำถามนี้",
       "เทียบคำตอบ",
       "นับเรื่องที่ทายผิดด้วย อย่าจำแค่เรื่องที่ทายถูก"
     ],
-    "checkQuestion": "จากผังดวงนี้เท่านั้น ช่วยบอกปีที่ฉันน่าจะย้ายบ้าน เปลี่ยนงาน และเรียนจบมากที่สุด เรื่องละหนึ่งปี พร้อมอธิบายเหตุผล",
+    "checkQuestion": "โปรดใช้เฉพาะผังดวงนี้ แล้วระบุปี ค.ศ. ที่ฉันน่าจะย้ายบ้าน เปลี่ยนงาน และเรียนจบมากที่สุด เลือกเพียงหนึ่งปีต่อเหตุการณ์พร้อมอธิบายเหตุผล",
     "checksNote": "ถึงจะถูกทั้งสามเรื่องก็อาจเป็นเรื่องบังเอิญ ไม่ได้พิสูจน์ว่า AI ทำนายอนาคตได้ ลองเล่นเป็นการทดสอบสนุก ๆ ก็พอ",
     "limits": "ปาจื้อและจื่อเวยโต่วซู่เป็นศาสตร์ดูดวงดั้งเดิมของจีน ไม่ใช่ศาสนา และไม่จำเป็นต้องมีความเชื่อใด ๆ ความแม่นยำมีจำกัด ใช้เพื่อประกอบการพิจารณาและความบันเทิงเท่านั้น",
     "disclaimer": "อ่านไว้เป็นแนวทางนะ อย่าเพิ่งลาออกเพราะคำทำนายล่ะ!",
-    "caption": "Fate Drop บน iPhone · โปรไฟล์ตัวอย่าง",
-    "guide": "อ่านดวงกับ AI ได้ในสามขั้นตอน",
+    "caption": "Fate Drop บน iPhone · โปรไฟล์ตัวอย่าง · ค.ศ. 1990",
+    "guide": "อ่านดวงกับ AI ในสามขั้นตอน",
     "steps": [
       "Fate Drop ผูกดวง",
-      "แอปแปลงเวลาเกิดเป็นเวลาสุริยะจริงตามเมืองที่เกิด แล้วสร้างผังดวงปาจื้อหรือจื่อเวยโต่วซู่",
+      "แอปแปลงเวลาเกิดเป็นเวลาสุริยะจริงตามเมืองที่เกิด แล้วสร้างผังดวงปาจื้อ",
       "Fate Drop เขียนพรอมต์",
       "เลือกหัวข้อและสำนัก แอปจะใส่ข้อมูลดวงและวิธีอ่านไว้ให้ครบ",
       "AI ที่คุณเลือกเป็นผู้ทำนาย",
-      "คัดลอก วาง แล้วส่ง AI แต่ละตัวอาจตอบไม่เหมือนกัน"
+      "เปิดแอป AI ที่ชอบ วางพรอมต์แล้วตรวจสอบก่อนส่ง"
     ],
     "ziHistory": "จื่อเวยโต่วซู่มาจากไหน",
     "ziOrigins": "ชาวจีนโบราณถือว่าเขตดาวจื่อเวยเป็นที่ประทับของจักรพรรดิสวรรค์ และ “วังม่วง” ก็ใช้เรียกพระราชวังด้วย ปัจจุบันมักเรียกจื่อเวยโต่วซู่ว่า “วิชาแห่งจักรพรรดิ” แต่เรายังไม่พบแหล่งข้อมูลเก่าแก่ที่เชื่อถือได้ของคำเรียกนี้ ภาคผนวกคัมภีร์เต๋าปี ค.ศ. 1607 มีตำราชื่อเดียวกันสามเล่ม แต่ดาวที่ใช้ต่างจากจื่อเวยโต่วซู่ที่นิยมในปัจจุบันอย่างชัดเจน",
@@ -836,15 +907,11 @@
     "zhongzhou": "จงโจว",
     "zhongzhouHistory": "ปลายศตวรรษที่ 20 หวังถิงจือเผยแพร่วิชานี้ในฮ่องกงผ่านบทเรียนและหนังสือ โดยอ่านดาวที่อยู่วังเดียวกันหรืออยู่ตรงข้ามกันเป็นกลุ่ม",
     "feixing": "เฟยซิง",
-    "feixingHistory": "ได้รับความนิยมในไต้หวันช่วงทศวรรษ 1980 โดยนำหลักการแปรสภาพทั้งสี่มาติดตามความสัมพันธ์ระหว่างวังต้นทางและปลายทาง",
+    "feixingHistory": "ได้รับความนิยมในไต้หวันช่วงทศวรรษ ค.ศ. 1980 โดยนำหลักการแปรสภาพทั้งสี่มาติดตามความสัมพันธ์ระหว่างวังต้นทางและปลายทาง",
     "history": "ปาจื้อมาจากไหน",
     "origins": "ราว 1,000 ปีก่อน ในสมัยราชวงศ์ซ่งของจีน มีวิธีพยากรณ์ที่เชื่อกันว่าสืบมาจากสวีจื่อผิง โดยใช้ปี เดือน วัน และยามเกิด แต่ละส่วนแทนด้วยอักษรจีนสองตัว รวมเป็นแปดตัว จึงเรียกว่า ปาจื้อ",
     "legacy": "คนสมัยก่อนใช้ปาจื้อดูแนวโน้มชีวิตและโชคชะตา พันปีผ่านไปเราก็ยังถามเรื่องความรักกันอยู่ แค่ย้ายมาคุยในแชตกลุ่มเท่านั้นเอง",
     "source": "ดูรายการเอกสารโบราณ",
-    "credit": [
-      "💌 Fate Drop · สร้างโดย ",
-      " จาก "
-    ],
     "privacy": "นโยบายความเป็นส่วนตัว",
     "readTitle": "ผังดวงจื่อเวยอ่านอย่างไร",
     "readIntro": "นี่คือผังดวงของโปรไฟล์ตัวอย่าง โดยถามเรื่องงาน แต่ละช่องคือหนึ่งวัง แทนชีวิตหนึ่งด้าน ใต้ชื่อวังคือดาวหลัก เริ่มจากวังการงาน แล้วเทียบกับอีกสามวังที่เชื่อมโยงกัน",
@@ -867,7 +934,7 @@
       "ดิถี",
       "อักษรตัวบนของเสาวันแทนตัวคุณเอง อีกเจ็ดตัวจะอ่านโดยยึดตัวนี้เป็นหลัก",
       "ห้าธาตุ",
-      "อักษรทุกตัวมีธาตุไม้ ไฟ ดิน ทอง หรือน้ำ ดูว่าธาตุใดมากน้อย และส่งเสริมหรือข่มกันอย่างไร"
+      "ก้านฟ้าและกิ่งดินแต่ละตัวสังกัดธาตุหนึ่งในห้าธาตุ ควรดูฤดูกาลเกิดและความสัมพันธ์ที่ส่งเสริมหรือข่มกันด้วย"
     ],
     "baziExample": "ในโปรไฟล์ตัวอย่าง ดิถีคือ 辛 ซึ่งเป็นธาตุทอง",
     "pillarLabels": [
@@ -884,22 +951,37 @@
       "ดวงดาว",
       "ดาวหลักสิบสี่ดวง เช่น จื่อเวย เทียนจี และไท่หยาง กระจายอยู่ตามวังต่าง ๆ แต่ละดวงมีนิสัยเฉพาะตัว",
       "การแปรสภาพทั้งสี่",
-      "ลู่ เฉวียน เคอ และจี้ บอกว่าเรื่องใดราบรื่น เรื่องใดต้องออกแรง เรื่องใดได้รับการยอมรับ และเรื่องใดอาจติดขัด"
-    ]
+      "ลู่ (禄) เฉวียน (权) เคอ (科) และจี้ (忌) บอกว่าเรื่องใดราบรื่น เรื่องใดต้องออกแรง เรื่องใดได้รับการยอมรับ และเรื่องใดอาจติดขัด"
+    ],
+    "seeExample": "ดูตัวอย่างพรอมต์",
+    "availability": "ฟรี · iPhone เท่านั้น · ตัวอย่างหน้าจอภาษาไทย",
+    "zoom": "ขยายภาพ",
+    "close": "ปิด",
+    "preview": "ตัวอย่างฟีเจอร์จื่อเวยโต่วซู่",
+    "demoTitle": "หนึ่งคำถาม หกแนวทาง",
+    "question": "ปีนี้ควรเปลี่ยนงานไหม",
+    "instruction": "เลือกสำนักเพื่อเปรียบเทียบจุดที่แต่ละสำนักให้ความสำคัญ พรอมต์ฉบับย่อเหล่านี้ใช้ข้อมูลจากผังดวงตัวอย่าง",
+    "evidence": "อธิบายทั้งเหตุผลที่ควรและไม่ควรเปลี่ยนงาน แยกข้อมูลในผังดวงออกจากการตีความ",
+    "excerpt": "อ่านบางส่วนของพรอมต์ต้นฉบับภาษาจีนตัวย่อ",
+    "examples": {
+      "ziping": "เริ่มจากดิถีซินธาตุทอง ใช้ฤดูกาลเกิดและสิบเทพเปรียบเทียบผลของรอบดวงใหญ่กับดวงรายปีที่มีต่อการงาน",
+      "mangpai": "เริ่มจากเสาวัน ดูว่าก้านฟ้าและกิ่งดินคู่ใดรวมกันหรือปะทะกัน ปีนี้จะส่งผลต่อการเปลี่ยนแปลงในที่ทำงานอย่างไร",
+      "geju": "พิจารณาโครงสร้างดวงจากเดือนเกิด ปีนี้มีปัจจัยใดเสริม ทำลาย หรือช่วยฟื้นโครงสร้างนั้น",
+      "sanhe": "เปรียบเทียบวังการงานกับวังชะตา วังทรัพย์ และวังคู่ครอง แยกผลของรอบสิบปีออกจากผลของปีนี้",
+      "zhongzhou": "พิจารณาดาวเทียนถงในวังการงานร่วมกับดาวไท่อินในวังตรงข้าม ดาวรองและการแปรสภาพทั้งสี่ส่งผลต่อดาวคู่นี้อย่างไร",
+      "feixing": "เริ่มจากก้านฟ้าของวังการงาน ติดตามการแปรสภาพทั้งสี่ไปยังวังปลายทางโดยใช้เฉพาะเส้นทางที่มีในผังดวง"
+    },
+    "examplePillars": "庚午　壬午　辛亥　乙未",
+    "examplePalaces": "官禄 天同 · 命宫 巨门 · 财帛 天机 · 夫妻 太阴",
+    "scan": "สแกนด้วย iPhone เพื่อดาวน์โหลด"
   },
   "zh-Hans": {
     "language": "简体中文",
     "pageTitle": "Fate Drop：八字与紫微斗数排盘、AI 提示词 iPhone App",
-    "description": "Fate Drop 在 iPhone 上排八字和紫微斗数，并写好专业提示词。复制后，贴进你常用的 AI。",
+    "description": "Fate Drop 在 iPhone 上排好八字，把命盘和流派的解读方法写进提示词。复制给你常用的 AI，问事业、感情或财运。 紫微斗数 · 功能预览",
     "label": "语言",
     "headline": "AI 解盘很厉害，排盘却容易出错。",
-    "reasons": [
-      "排盘会错。",
-      "只给出生时间，AI 有时连四柱都会算错。盘错了，解读再精彩也没用。",
-      "提示词难写。",
-      "流派、大运、流年都要交代清楚。问得含糊，答案就泛泛而谈。"
-    ],
-    "purpose": "所以我做了 Fate Drop。它在你的 iPhone 上先排好八字或紫微斗数命盘，再按你的问题和流派写好提示词。复制后，贴进你常用的 AI 就行。",
+    "purpose": "Fate Drop 在 iPhone 上排好八字，把命盘和流派的解读方法写进提示词。复制给你常用的 AI，问事业、感情或财运。",
     "cta": "在 App Store 下载",
     "schools": "八字 · 子平、盲派、格局",
     "ziwei": "紫微斗数",
@@ -908,12 +990,12 @@
     "image": "八字命盘中的四柱和五行分布",
     "ziImage": "紫微斗数命盘中的十二宫和星曜",
     "checks": "算命先「过三关」",
-    "checksIntro": "「过三关」是算命的老习惯：先让对方说中你过去的三件事，再决定要不要往下听。对 AI 也可以这样试，问题由你自己来问。",
+    "checksIntro": "我们借用民间「过三关」的说法，改成一个小游戏，看看 AI 能不能猜中三件往事的年份。",
     "checkSteps": [
       "先记下来。",
       "私下写好三件往事和年份，比如搬家、换工作、毕业。别告诉 AI。",
       "再问 AI。",
-      "贴上 Fate Drop 的提示词，等 AI 解读完，在同一个对话里接着问：",
+      "新开一个没有透露过个人经历的对话，粘贴提示词，再加上这段话。",
       "最后对答案。",
       "没说中的也要算，别只记得说中的。"
     ],
@@ -922,14 +1004,14 @@
     "limits": "八字和紫微斗数是中国传统命理，不是宗教，也不需要任何信仰。解读的准确度有限，仅供参考和娱乐。",
     "disclaimer": "当个有趣的参考就好。先别因为一张命盘就辞职。",
     "caption": "iPhone 上的 Fate Drop · 示例档案",
-    "guide": "和 AI 聊聊玄学",
+    "guide": "三步，让 AI 帮你解盘",
     "steps": [
       "Fate Drop 排盘。",
-      "按出生地换算真太阳时，再排出八字或紫微斗数命盘。",
+      "按出生地换算真太阳时，再排出八字命盘。",
       "Fate Drop 写提示词。",
       "选好话题和流派，命盘数据和解读方法会一起写进去。",
       "你选的 AI 来解盘。",
-      "复制、粘贴、发送。换一个 AI，答案也会不同。"
+      "打开常用的 AI，粘贴提示词，检查内容后再发送。"
     ],
     "ziHistory": "紫微斗数从哪里来？",
     "ziOrigins": "紫微垣在古代象征天帝居所，「紫宫」也用来代称皇宫。今天常说的「帝王之学」，我们没有找到可靠的早期出处。1607 年的《续道藏》收有三卷同名著作，但所用星曜与今天通行的紫微斗数有明显差别。",
@@ -947,18 +1029,14 @@
     "zhongzhou": "中州",
     "zhongzhouHistory": "20 世纪后期，王亭之在香港通过讲义和著作推广中州派。它把同宫或彼此对照的星曜放在一起读，逐渐形成以星系组合为主的解读方法。",
     "feixing": "飞星",
-    "feixingHistory": "从斗数的禄、权、科、忌四化发展出一套追踪宫位关系的读法，20 世纪 80 年代在台湾兴起。读盘时既看从哪一宫飞出，也看落在哪一宫。",
+    "feixingHistory": "从斗数的禄、权、科、忌四化发展出一套追踪宫位关系的读法，20 世纪 80 年代在台湾已有相关出版物。读盘时既看从哪一宫飞出，也看落在哪一宫。",
     "history": "八字从哪里来？",
     "origins": "大约一千年前，中国宋代前后，传统上与徐子平相关的命理方法会看出生的年、月、日、时。每一项用两个汉字表示，加起来八个字，所以叫「八字」。",
     "legacy": "古人拿它看人生和运势的变化。一千年后，大家还是爱问感情。只是问完还能发到群里。",
     "source": "查看历史文献目录",
-    "credit": [
-      "💌 Fate Drop · made by ",
-      " from "
-    ],
     "privacy": "隐私政策",
     "readTitle": "一张紫微命盘怎么看？",
-    "readIntro": "以示例档案为例，问的是事业。每一格是一个宫位，代表生活的一个方面，宫名下面是主星。先找到官禄，再对照另外三宫，这就是「三方四正」。",
+    "readIntro": "以这张命盘为例，问的是事业。每一格是一个宫位，代表生活的一个方面，宫名下面是主星。先找到官禄，再对照另外三宫，这就是「三方四正」。",
     "readPoints": [
       "官禄 · 天同",
       "看工作和事业。天同重和气、求安稳，传统上认为适合与人协作、步调平稳的环境。",
@@ -978,7 +1056,7 @@
       "日主",
       "日柱上面的字代表你自己，其余七个字都围绕它来看。",
       "五行",
-      "每个字都带有木、火、土、金、水，看的是它们的多少，以及相生相克。"
+      "天干地支各有五行属性。除了看分布，还要结合季节以及相生相克，理解它们在命局中的作用。"
     ],
     "baziExample": "示例档案的日主是「辛」，五行属金。",
     "pillarLabels": [
@@ -996,21 +1074,36 @@
       "紫微、天机、太阳等十四颗主星分布在各宫，各有各的性格。",
       "四化",
       "化禄、化权、化科、化忌，标出哪里顺、哪里使力、哪里得人认可、哪里容易卡住。"
-    ]
+    ],
+    "seeExample": "查看提示词示例",
+    "availability": "免费 · 仅限 iPhone · 中国大陆区暂不可用",
+    "zoom": "放大截图",
+    "close": "关闭",
+    "preview": "紫微斗数 · 功能预览",
+    "demoTitle": "同一个问题，六种问法",
+    "question": "今年适合换工作吗？",
+    "instruction": "只问一句，AI 可能只给出笼统的回答。选个流派，看看怎样把问题问得更具体。以下简短示例根据演示命盘改写。",
+    "evidence": "请说明支持和不支持换工作的依据，区分命盘数据与推测。",
+    "excerpt": "查看 App 提示词原文节选（简体中文）",
+    "examples": {
+      "ziping": "以日主辛金为中心，结合月令和十神，比较当前大运和流年对事业的影响。",
+      "mangpai": "从日柱出发，说明哪些干支发生合冲，岁运如何引动工作环境的变化。",
+      "geju": "从月令提出可能的格局，核对成格、破格和救应条件，再看今年有何变化。",
+      "sanhe": "从官禄宫出发，对照命宫、财帛宫和夫妻宫，比较大限与流年的变化。",
+      "zhongzhou": "把官禄宫的天同和对宫的太阴放在一起看，说明辅星和四化怎样改变这一组合。",
+      "feixing": "从官禄宫的宫干出发，追踪禄、权、科、忌的落宫，只引用命盘中已有的路径。"
+    },
+    "examplePillars": "庚午　壬午　辛亥　乙未",
+    "examplePalaces": "官禄 天同 · 命宫 巨门 · 财帛 天机 · 夫妻 太阴",
+    "scan": "用 iPhone 扫码下载"
   },
   "zh-Hant": {
     "language": "繁體中文",
     "pageTitle": "Fate Drop：八字與紫微斗數排盤、AI 提示詞 iPhone App",
-    "description": "Fate Drop 在 iPhone 上排八字和紫微斗數，並寫好專業提示詞。複製後，貼進你慣用的 AI。",
+    "description": "Fate Drop 在 iPhone 上排好八字，把命盤和流派的解讀方法寫進提示詞。複製給你慣用的 AI，問事業、感情或財運。 紫微斗數 · 功能預覽",
     "label": "語言",
     "headline": "AI 解盤很厲害，排盤卻容易出錯。",
-    "reasons": [
-      "排盤會錯。",
-      "只給出生時間，AI 有時連四柱都會算錯。盤錯了，解讀再精彩也沒用。",
-      "提示詞難寫。",
-      "流派、大運、流年都要交代清楚。問得含糊，答案就泛泛而談。"
-    ],
-    "purpose": "所以我做了 Fate Drop。它在你的 iPhone 上先排好八字或紫微斗數命盤，再依你的問題和流派寫好提示詞。複製後，貼進你慣用的 AI 就行。",
+    "purpose": "Fate Drop 在 iPhone 上排好八字，把命盤和流派的解讀方法寫進提示詞。複製給你慣用的 AI，問事業、感情或財運。",
     "cta": "在 App Store 下載",
     "schools": "八字 · 子平、盲派、格局",
     "ziwei": "紫微斗數",
@@ -1019,12 +1112,12 @@
     "image": "八字命盤中的四柱和五行分布",
     "ziImage": "紫微斗數命盤中的十二宮和星曜",
     "checks": "算命先「過三關」",
-    "checksIntro": "「過三關」是算命的老習慣：先讓對方說中你過去的三件事，再決定要不要往下聽。對 AI 也可以這樣試，問題由你自己來問。",
+    "checksIntro": "我們借用民間「過三關」的說法，改成一個小遊戲，看看 AI 能不能猜中三件往事的年份。",
     "checkSteps": [
       "先記下來。",
       "私下寫好三件往事和年份，例如搬家、換工作、畢業。別告訴 AI。",
       "再問 AI。",
-      "貼上 Fate Drop 的提示詞，等 AI 解讀完，在同一個對話裡接著問：",
+      "開啟一個沒有透露過個人經歷的新對話，貼上提示詞，再加上這段話。",
       "最後對答案。",
       "沒說中的也要算，別只記得說中的。"
     ],
@@ -1033,14 +1126,14 @@
     "limits": "八字和紫微斗數是中國傳統命理，不是宗教，也不需要任何信仰。解讀的準確度有限，僅供參考和娛樂。",
     "disclaimer": "當個有趣的參考就好。先別因為一張命盤就辭職。",
     "caption": "iPhone 上的 Fate Drop · 範例檔案",
-    "guide": "和 AI 聊聊玄學",
+    "guide": "三個步驟，讓 AI 幫你解盤",
     "steps": [
       "Fate Drop 排盤。",
-      "依出生地換算真太陽時，再排出八字或紫微斗數命盤。",
+      "依出生地換算真太陽時，再排出八字命盤。",
       "Fate Drop 寫提示詞。",
       "選好話題和流派，命盤資料和解讀方法會一起寫進去。",
       "你選的 AI 來解盤。",
-      "複製、貼上、傳送。換一個 AI，答案也會不同。"
+      "開啟慣用的 AI，貼上提示詞，確認內容後再送出。"
     ],
     "ziHistory": "紫微斗數從哪裡來？",
     "ziOrigins": "紫微垣在古代象徵天帝居所，「紫宮」也用來代稱皇宮。今天常說的「帝王之學」，我們沒有找到可靠的早期出處。1607 年的《續道藏》收有三卷同名著作，但所用星曜與今天通行的紫微斗數有明顯差別。",
@@ -1058,18 +1151,14 @@
     "zhongzhou": "中州",
     "zhongzhouHistory": "20 世紀後期，王亭之在香港透過講義和著作推廣中州派。它把同宮或彼此對照的星曜放在一起讀，逐漸形成以星系組合為主的解讀方法。",
     "feixing": "飛星",
-    "feixingHistory": "從斗數的祿、權、科、忌四化發展出一套追蹤宮位關係的讀法，1980 年代在臺灣興起。讀盤時既看從哪一宮飛出，也看落在哪一宮。",
+    "feixingHistory": "從斗數的祿、權、科、忌四化發展出一套追蹤宮位關係的讀法，1980 年代在臺灣已有相關出版品。讀盤時既看從哪一宮飛出，也看落在哪一宮。",
     "history": "八字從哪裡來？",
     "origins": "大約一千年前，中國宋代前後，傳統上與徐子平相關的命理方法會看出生的年、月、日、時。每一項用兩個漢字表示，加起來八個字，所以叫「八字」。",
     "legacy": "古人拿它看人生和運勢的變化。一千年後，大家還是愛問感情。只是問完還能丟到群組裡。",
     "source": "查看歷史文獻目錄",
-    "credit": [
-      "💌 Fate Drop · made by ",
-      " from "
-    ],
     "privacy": "隱私權政策",
     "readTitle": "一張紫微命盤怎麼看？",
-    "readIntro": "以示例檔案為例，問的是事業。每一格是一個宮位，代表生活的一個面向，宮名下面是主星。先找到官祿，再對照另外三宮，這就是「三方四正」。",
+    "readIntro": "以這份範例命盤來看，問的是事業。每一格是一個宮位，代表生活的一個面向，宮名下面是主星。先找到官祿，再對照另外三宮，這就是「三方四正」。",
     "readPoints": [
       "官祿 · 天同",
       "看工作和事業。天同重和氣、求安穩，傳統上認為適合與人協作、步調平穩的環境。",
@@ -1089,9 +1178,9 @@
       "日主",
       "日柱上面的字代表你自己，其餘七個字都圍繞它來看。",
       "五行",
-      "每個字都帶有木、火、土、金、水，看的是它們的多少，以及相生相剋。"
+      "天干地支各有五行屬性。除了看分布，還要結合季節與相生相剋，了解它們在命局中的作用。"
     ],
-    "baziExample": "示例檔案的日主是「辛」，五行屬金。",
+    "baziExample": "範例檔案的日主是「辛」，五行屬金。",
     "pillarLabels": [
       "年柱",
       "月柱",
@@ -1107,6 +1196,27 @@
       "紫微、天機、太陽等十四顆主星分布在各宮，各有各的性格。",
       "四化",
       "化祿、化權、化科、化忌，標出哪裡順、哪裡使力、哪裡得人認可、哪裡容易卡住。"
-    ]
+    ],
+    "seeExample": "查看提示詞範例",
+    "availability": "免費 · 僅適用於 iPhone",
+    "zoom": "放大截圖",
+    "close": "關閉",
+    "preview": "紫微斗數 · 功能預覽",
+    "demoTitle": "同一個問題，六種問法",
+    "question": "今年適合換工作嗎？",
+    "instruction": "只問一句，AI 可能只給出籠統的回答。選個流派，看看怎麼把問題問得更具體。以下簡短範例依示範命盤改寫。",
+    "evidence": "請說明支持和不支持換工作的依據，區分命盤資料與推測。",
+    "excerpt": "查看 App 提示詞原文節錄（簡體中文）",
+    "examples": {
+      "ziping": "以日主辛金為中心，結合月令和十神，比較目前大運和流年對事業的影響。",
+      "mangpai": "從日柱出發，說明哪些干支發生合沖，歲運如何引動工作環境的變化。",
+      "geju": "從月令提出可能的格局，核對成格、破格和救應條件，再看今年有何變化。",
+      "sanhe": "從官祿宮出發，對照命宮、財帛宮和夫妻宮，比較大限與流年的變化。",
+      "zhongzhou": "把官祿宮的天同和對宮的太陰放在一起看，說明輔星與四化如何改變這組星曜的表現。",
+      "feixing": "從官祿宮的宮干出發，追蹤祿、權、科、忌的落宮，只引用命盤中已有的路徑。"
+    },
+    "examplePillars": "庚午　壬午　辛亥　乙未",
+    "examplePalaces": "官祿 天同 · 命宮 巨門 · 財帛 天機 · 夫妻 太陰",
+    "scan": "用 iPhone 掃描下載"
   }
 }

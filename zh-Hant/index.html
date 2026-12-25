@@ -4,14 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fate Drop：八字與紫微斗數排盤、AI 提示詞 iPhone App</title>
-<meta name="description" content="Fate Drop 在 iPhone 上排八字和紫微斗數，並寫好專業提示詞。複製後，貼進你慣用的 AI。">
-<meta property="og:title" content="Fate Drop">
-<meta property="og:description" content="Fate Drop 在 iPhone 上排八字和紫微斗數，並寫好專業提示詞。複製後，貼進你慣用的 AI。">
+<meta name="description" content="Fate Drop 在 iPhone 上排好八字，把命盤和流派的解讀方法寫進提示詞。複製給你慣用的 AI，問事業、感情或財運。 紫微斗數 · 功能預覽">
+<link rel="canonical" href="https://xuwupeng2000.github.io/fatedrop_web/zh-Hant/">
+<link rel="alternate" hreflang="en" href="https://xuwupeng2000.github.io/fatedrop_web/en/">
+<link rel="alternate" hreflang="fr" href="https://xuwupeng2000.github.io/fatedrop_web/fr/">
+<link rel="alternate" hreflang="de" href="https://xuwupeng2000.github.io/fatedrop_web/de/">
+<link rel="alternate" hreflang="it" href="https://xuwupeng2000.github.io/fatedrop_web/it/">
+<link rel="alternate" hreflang="ko" href="https://xuwupeng2000.github.io/fatedrop_web/ko/">
+<link rel="alternate" hreflang="ja" href="https://xuwupeng2000.github.io/fatedrop_web/ja/">
+<link rel="alternate" hreflang="vi" href="https://xuwupeng2000.github.io/fatedrop_web/vi/">
+<link rel="alternate" hreflang="th" href="https://xuwupeng2000.github.io/fatedrop_web/th/">
+<link rel="alternate" hreflang="zh-Hans" href="https://xuwupeng2000.github.io/fatedrop_web/zh-Hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://xuwupeng2000.github.io/fatedrop_web/zh-Hant/">
+<link rel="alternate" hreflang="x-default" href="https://xuwupeng2000.github.io/fatedrop_web/">
+<meta name="apple-itunes-app" content="app-id=6843185216">
+<meta property="og:title" content="Fate Drop：八字與紫微斗數排盤、AI 提示詞 iPhone App">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://xuwupeng2000.github.io/fatedrop_web/zh-Hant/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Fate Drop", "operatingSystem": "iOS", "applicationCategory": "LifestyleApplication", "url": "https://xuwupeng2000.github.io/fatedrop_web/zh-Hant/", "installUrl": "https://apps.apple.com/app/id6843185216", "description": "Fate Drop 在 iPhone 上排好八字，把命盤和流派的解讀方法寫進提示詞。複製給你慣用的 AI，問事業、感情或財運。 紫微斗數 · 功能預覽", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<meta property="og:description" content="Fate Drop 在 iPhone 上排好八字，把命盤和流派的解讀方法寫進提示詞。複製給你慣用的 AI，問事業、感情或財運。 紫微斗數 · 功能預覽">
 <meta property="og:image" content="https://xuwupeng2000.github.io/fatedrop_web/assets/fate-drop.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="1024">
-<meta property="og:image:alt" content="Fate Drop app icon">
+<meta property="og:image:alt" content="Fate Drop">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../assets/logo.webp" type="image/webp">
 <script defer src="https://cloud.umami.is/script.js" data-domains="xuwupeng2000.github.io" data-website-id="592c511d-7af7-4aef-a215-2c7a1019bbd2"></script>
@@ -23,7 +40,33 @@ document.addEventListener("DOMContentLoaded", () => {
   picker.addEventListener("change", () => {
     // Storage can be blocked in private browsing. Navigation still works without it.
     try { localStorage.setItem("language", picker.value); } catch {}
-    location.href = "../" + picker.value + "/";
+    location.href = "../" + picker.value + "/" + location.hash;
+  });
+  const choices = document.querySelectorAll("[data-prompt]");
+  for (const choice of choices) {
+    choice.addEventListener("click", () => {
+      for (const button of choices) button.setAttribute("aria-pressed", String(button === choice));
+      document.getElementById("exampleSchool").textContent = choice.textContent;
+      document.getElementById("exampleMethod").textContent = choice.dataset.prompt;
+      for (const chart of document.querySelectorAll("[data-example]")) {
+        chart.hidden = chart.dataset.example !== choice.dataset.chart;
+      }
+    });
+  }
+  const viewer = document.getElementById("viewer");
+  for (const link of document.querySelectorAll(".zoom")) {
+    link.addEventListener("click", event => {
+      if (!viewer.showModal || event.metaKey || event.ctrlKey) return;
+      event.preventDefault();
+      const image = viewer.querySelector("img");
+      image.src = link.href;
+      image.alt = link.querySelector("img").alt;
+      viewer.showModal();
+      viewer.scrollTop = 0;
+    });
+  }
+  viewer.addEventListener("click", event => {
+    if (event.target === viewer) viewer.close();
   });
 });
 </script>
@@ -64,8 +107,7 @@ footer img { width: 10rem; height: auto; max-width: 100%; }
 @media (min-width: 48rem) { .ziwei figure { grid-area: 1 / 1; } }
 @media (max-width: 47.999rem) { .hero,.steps { grid-template-columns: 1fr; } }
 :lang(th):is(h1,h2), :lang(vi):is(h1,h2) { line-height: 1.3; letter-spacing: normal; overflow-wrap: anywhere; }
-@media (max-width: 32rem) {
-}
+
 .zi-history { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #bcced7; }
 .history p { max-width: 76ch; }
 .lineages { padding-block: 3rem; border-bottom: 1px solid #ccd7dd; }
@@ -75,12 +117,8 @@ footer img { width: 10rem; height: auto; max-width: 100%; }
 .traditions dd { margin: .35rem 0 1.3rem; color: var(--muted); }
 summary { cursor: pointer; color: #244e67; }
 @media (min-width: 48rem) { .traditions { grid-template-columns: 1fr 1fr; } }
-.reasons { display: grid; gap: 1rem; padding: 0; list-style: none; margin-block: 1.5rem; }
-.reasons li { border-inline-start: 3px solid #8c4026; padding-inline-start: 1rem; }
-.reasons strong { font-size: 1.2rem; }
-.reasons p { margin: .15rem 0 0; }
 .cta { display: inline-block; margin-block: .25rem 1rem; padding: .8rem 1.4rem; border-radius: .6rem; background: var(--ink); color: white; font-weight: 700; text-decoration: none; }
-.cta[hidden] { display: none; }
+
 .check-steps { padding-inline-start: 1.4rem; max-width: 72ch; }
 .check-steps li { margin-block: .9rem; padding-inline-start: .3rem; }
 .check-steps p { margin: .15rem 0 0; }
@@ -113,6 +151,63 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 .pillar { display: grid; gap: .5rem; padding: 1rem .2rem 1.2rem; background: #fcf5ed; border-block: 4px solid #a57c52; font-size: .85rem; }
 .pillar b { font: 700 clamp(2.1rem, 9vw, 3.4rem)/1.2 "Songti SC", "Songti TC", "Noto Serif CJK SC", serif; }
 .pillar.self b:first-of-type { color: #a93e2a; }
+body:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+h1:lang(ko), h2:lang(ko), h1:lang(ja), h2:lang(ja) { line-height: 1.23; }
+:focus-visible { outline: 3px solid #b74925; outline-offset: 4px; }
+.actions { display: flex; gap: .75rem 1.25rem; align-items: center; flex-wrap: wrap; }
+.actions .cta { margin: 0; }
+.cta { display: inline-flex; gap: .6rem; align-items: center; justify-content: center; line-height: 1.4; }
+.cta:hover { background: #28506b; }
+.cta svg { flex: none; }
+.region, .note { color: var(--muted); font-size: .9rem; margin: .7rem 0; }
+#guide, #demo { scroll-margin-top: 1rem; }
+#guide { margin-top: 2rem; }
+.steps { margin-bottom: 1rem; }
+#demo { margin-block: 2.5rem; background: #f6efe5; padding: clamp(1.1rem,4vw,3rem); border-radius: 1rem; }
+.demo-body { display: grid; grid-template-columns: 2fr 3fr; gap: 2rem; }
+fieldset { border: 0; margin: 0 0 1rem; padding: 0; min-width: 0; }
+legend { font-weight: 700; margin-bottom: .4rem; }
+button { font: inherit; color: inherit; cursor: pointer; }
+fieldset button { font-size: .96rem; border: 1px solid #91755d; background: transparent; padding: .5rem .8rem; min-height: 44px; border-radius: 2rem; margin: .2rem .25rem .2rem 0; }
+fieldset button[aria-pressed=true] { background: #883d24; color: white; border-color: #883d24; }
+.sample { padding: 1.3rem; border-radius: .65rem; border-top: 3px solid #a57c52; background: white; }
+.sample strong { color: #883d24; }
+.sample p:last-child { margin-bottom: 0; }
+#demo details { margin-top: 1.2rem; }
+#demo blockquote { max-width: 74ch; }
+.zoom { display: block; cursor: zoom-in; }
+.zoom span { display: inline-block; margin-top: .9rem; font-size: .9rem; text-decoration: underline; }
+dialog { padding: 0; border: none; background: transparent; max-height: 94dvh; max-width: 96vw; }
+dialog::backdrop { background: #0c1c2ee0; }
+dialog img { display: block; width: min(96vw, 32rem); }
+dialog form { position: sticky; top: 0; text-align: right; background: var(--ink); }
+dialog button { color: white; background: none; border: none; padding: .65rem 1rem; }
+html:has(dialog[open]) { overflow: hidden; }
+@media (max-width: 47.999rem) {
+  header { padding-block: 1rem; }
+  .brand img { width: 44px; height: 44px; }
+  .brand { gap: .5rem; font-size: 1.15rem; }
+  .hero { padding-block: 1rem; gap: 1rem; }
+  .lede { font-size: 1.05rem; line-height: 1.5; }
+  .actions { justify-content: center; gap: .6rem; }
+  .cta { width: 100%; }
+  .demo-body { grid-template-columns: 1fr; gap: .4rem; }
+  #demo { margin-top: 1.5rem; }
+  fieldset button { font-size: .9rem; padding-inline: .6rem; }
+}
+@media (min-width: 48rem) {
+  main > .hero:first-child { align-items: start; padding-top: 1rem; }
+  main > .hero:first-child > div { padding-top: clamp(1rem, 4vw, 4rem); }
+  h1 { font-size: clamp(2.1rem, 4vw, 3.6rem); }
+}
+h1:lang(de), h2:lang(de) { hyphens: auto; }
+main > .actions { padding-block: 2rem 1rem; }
+.region { text-wrap: pretty; }
+.scan { display: none; }
+@media (min-width: 62rem) {
+  .scan { display: flex; gap: .9rem; align-items: center; margin-top: 1rem; color: var(--muted); font-size: .95rem; max-width: 24rem; }
+  .scan img { border: 1px solid #cfdbe1; border-radius: .5rem; image-rendering: pixelated; }
+}
 </style>
 </head>
 <body>
@@ -133,14 +228,44 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <section class="hero wrap">
 <div>
 <h1 id="headline">AI 解盤很厲害，排盤卻容易出錯。</h1>
-<ul class="reasons" id="reasons">
-<li><strong>排盤會錯。</strong><p>只給出生時間，AI 有時連四柱都會算錯。盤錯了，解讀再精彩也沒用。</p></li>
-<li><strong>提示詞難寫。</strong><p>流派、大運、流年都要交代清楚。問得含糊，答案就泛泛而談。</p></li>
-</ul>
-<p id="purpose" class="lede">所以我做了 Fate Drop。它在你的 iPhone 上先排好八字或紫微斗數命盤，再依你的問題和流派寫好提示詞。複製後，貼進你慣用的 AI 就行。</p>
-<p id="disclaimer" class="muted">當個有趣的參考就好。先別因為一張命盤就辭職。</p>
+<p id="purpose" class="lede">Fate Drop 在 iPhone 上排好八字，把命盤和流派的解讀方法寫進提示詞。複製給你慣用的 AI，問事業、感情或財運。</p>
+<div class="actions"><a class="cta" href="https://apps.apple.com/app/id6843185216"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>在 App Store 下載</a>
+<a href="#demo">查看提示詞範例</a></div>
+<p class="region">免費 · 僅適用於 iPhone</p>
+<a class="note" href="#ziTitle">紫微斗數 · 功能預覽 ↓</a>
+<div class="scan"><img src="../assets/app-store-6843185216.png" alt="" width="124" height="124">用 iPhone 掃描下載</div>
 </div>
-<figure><img id="bazi-screen" src="../assets/screens/bazi-zh-Hant.webp" fetchpriority="high" alt="八字命盤中的四柱和五行分布" width="804" height="1748"><figcaption id="caption">iPhone 上的 Fate Drop · 範例檔案</figcaption></figure>
+<figure><a class="zoom" href="../assets/screens/bazi-zh-Hant.webp"><img id="bazi-screen" src="../assets/screens/bazi-zh-Hant.webp" fetchpriority="high" alt="八字命盤中的四柱和五行分布" width="804" height="1748"><span>放大截圖</span></a><figcaption id="caption">iPhone 上的 Fate Drop · 範例檔案</figcaption></figure>
+</section>
+<section class="wrap">
+<h2 id="guide">三個步驟，讓 AI 幫你解盤</h2>
+<ol class="steps" id="steps">
+<li><strong>Fate Drop 排盤。</strong><p>依出生地換算真太陽時，再排出八字命盤。</p></li>
+<li><strong>Fate Drop 寫提示詞。</strong><p>選好話題和流派，命盤資料和解讀方法會一起寫進去。</p></li>
+<li><strong>你選的 AI 來解盤。</strong><p>開啟慣用的 AI，貼上提示詞，確認內容後再送出。</p></li>
+</ol>
+<p class="note">當個有趣的參考就好。先別因為一張命盤就辭職。</p>
+<a class="cta" href="https://apps.apple.com/app/id6843185216"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>在 App Store 下載</a>
+</section>
+<section id="demo" class="wrap" aria-labelledby="demoTitle">
+<h2 id="demoTitle">同一個問題，六種問法</h2>
+<p class="lede">今年適合換工作嗎？</p>
+<p>只問一句，AI 可能只給出籠統的回答。選個流派，看看怎麼把問題問得更具體。以下簡短範例依示範命盤改寫。</p>
+<div class="demo-body">
+<div><fieldset><legend>八字</legend><button type="button" aria-pressed="true" data-prompt="以日主辛金為中心，結合月令和十神，比較目前大運和流年對事業的影響。" data-chart="bazi">子平</button><button type="button" aria-pressed="false" data-prompt="從日柱出發，說明哪些干支發生合沖，歲運如何引動工作環境的變化。" data-chart="bazi">盲派</button><button type="button" aria-pressed="false" data-prompt="從月令提出可能的格局，核對成格、破格和救應條件，再看今年有何變化。" data-chart="bazi">格局</button></fieldset>
+<fieldset><legend>紫微斗數</legend><button type="button" aria-pressed="false" data-prompt="從官祿宮出發，對照命宮、財帛宮和夫妻宮，比較大限與流年的變化。" data-chart="ziwei">三合</button><button type="button" aria-pressed="false" data-prompt="把官祿宮的天同和對宮的太陰放在一起看，說明輔星與四化如何改變這組星曜的表現。" data-chart="ziwei">中州</button><button type="button" aria-pressed="false" data-prompt="從官祿宮的宮干出發，追蹤祿、權、科、忌的落宮，只引用命盤中已有的路徑。" data-chart="ziwei">飛星</button></fieldset></div>
+<div class="sample" aria-live="polite" aria-atomic="true">
+<strong id="exampleSchool">子平</strong>
+<p data-example="bazi" lang="zh-Hant">庚午　壬午　辛亥　乙未</p>
+<p data-example="ziwei" lang="zh-Hant" hidden>官祿 天同 · 命宮 巨門 · 財帛 天機 · 夫妻 太陰</p>
+<p id="exampleMethod">以日主辛金為中心，結合月令和十神，比較目前大運和流年對事業的影響。</p>
+<p>請說明支持和不支持換工作的依據，區分命盤資料與推測。</p>
+</div>
+</div>
+<details><summary>查看 App 提示詞原文節錄（簡體中文）</summary>
+<blockquote lang="zh-Hans">【解读流派 · 子平】<br>以日主为中心，从月令、通根、透干和生克制化判断日主得令、得地、得势的程度。解释十神如何影响所问话题，再看大运和流年如何改变原局的平衡。不要只按五行数量定强弱。</blockquote>
+<blockquote lang="zh-Hans">【解读流派 · 三合】<br>以所问话题对应的本宫为起点，逐一对照两个三合宫和对宫。结合主星、辅煞与庙旺落陷，指出哪些组合相互支持、哪些形成牵制。空宫借对宫时说明依据，再比较大限和流年的叠宫变化。</blockquote>
+</details>
 </section>
 <section class="reading wrap" aria-labelledby="baziTitle">
 <div>
@@ -149,16 +274,16 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <ul class="traits" id="baziPoints">
 <li><strong>四柱</strong><p>年、月、日、時各一柱，上面是天干，下面是地支。</p></li>
 <li><strong>日主</strong><p>日柱上面的字代表你自己，其餘七個字都圍繞它來看。</p></li>
-<li><strong>五行</strong><p>每個字都帶有木、火、土、金、水，看的是它們的多少，以及相生相剋。</p></li>
+<li><strong>五行</strong><p>天干地支各有五行屬性。除了看分布，還要結合季節與相生相剋，了解它們在命局中的作用。</p></li>
 </ul>
 <p id="schools">八字 · 子平、盲派、格局</p>
 </div>
-<figure class="pillars-figure"><div class="pillars" role="img" aria-label="八字命盤中的四柱和五行分布">
+<figure class="pillars-figure"><div class="pillars" role="img" aria-label="年柱 庚午, 月柱 壬午, 日柱 辛亥, 時柱 乙未. 範例檔案的日主是「辛」，五行屬金。">
 <div class="pillar"><span>年柱</span><b lang="zh">庚</b><b lang="zh">午</b></div>
 <div class="pillar"><span>月柱</span><b lang="zh">壬</b><b lang="zh">午</b></div>
 <div class="pillar self"><span>日柱</span><b lang="zh">辛</b><b lang="zh">亥</b></div>
 <div class="pillar"><span>時柱</span><b lang="zh">乙</b><b lang="zh">未</b></div>
-</div><figcaption id="baziExample">示例檔案的日主是「辛」，五行屬金。</figcaption></figure>
+</div><figcaption id="baziExample">範例檔案的日主是「辛」，五行屬金。</figcaption></figure>
 </section>
 <section class="hero ziwei wrap" aria-labelledby="ziTitle">
 <div>
@@ -171,27 +296,27 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 </ul>
 <p id="methods">三合派看三方四正，中州派看星曜組合，飛星派追蹤四化從哪一宮飛入哪一宮。</p>
 </div>
-<figure><img id="ziwei-screen" src="../assets/screens/ziwei-zh-Hant.webp" loading="lazy" alt="紫微斗數命盤中的十二宮和星曜" width="804" height="1748"></figure>
+<figure><a class="zoom" href="../assets/screens/ziwei-zh-Hant.webp"><img id="ziwei-screen" src="../assets/screens/ziwei-zh-Hant.webp" loading="lazy" alt="紫微斗數命盤中的十二宮和星曜" width="804" height="1748"><span>放大截圖</span></a><figcaption>紫微斗數 · 功能預覽</figcaption></figure>
 </section>
 <section class="reading walkthrough wrap" aria-labelledby="readTitle">
 <div>
 <h2 id="readTitle">一張紫微命盤怎麼看？</h2>
-<p id="readIntro">以示例檔案為例，問的是事業。每一格是一個宮位，代表生活的一個面向，宮名下面是主星。先找到官祿，再對照另外三宮，這就是「三方四正」。</p>
+<p id="readIntro">以這份範例命盤來看，問的是事業。每一格是一個宮位，代表生活的一個面向，宮名下面是主星。先找到官祿，再對照另外三宮，這就是「三方四正」。</p>
 </div>
-<div class="palaces" role="img" aria-label="紫微斗數命盤中的十二宮和星曜" lang="zh-Hant">
-<div class="palace" style="grid-area: 1 / 1"><span>遷移</span><b>太陽</b></div>
-<div class="palace" style="grid-area: 1 / 2"><span>疾厄</span><b>破軍</b></div>
-<div class="palace linked" style="grid-area: 1 / 3"><i>3</i><span>財帛</span><b>天機</b></div>
-<div class="palace" style="grid-area: 1 / 4"><span>子女</span><b>紫微<br>天府</b></div>
-<div class="palace" style="grid-area: 2 / 1"><span>僕役</span><b>武曲</b></div>
-<div class="palace linked" style="grid-area: 2 / 4"><i>4</i><span>夫妻</span><b>太陰</b></div>
-<div class="palace focus" style="grid-area: 3 / 1"><i>1</i><span>官祿</span><b>天同</b></div>
-<div class="palace" style="grid-area: 3 / 4"><span>兄弟</span><b>貪狼</b></div>
-<div class="palace" style="grid-area: 4 / 1"><span>田宅</span><b>七殺</b></div>
-<div class="palace" style="grid-area: 4 / 2"><span>福德</span><b>天梁</b></div>
-<div class="palace" style="grid-area: 4 / 3"><span>父母</span><b>廉貞<br>天相</b></div>
-<div class="palace linked" style="grid-area: 4 / 4"><i>2</i><span>命宮</span><b>巨門</b></div>
-<div class="palace-center"><span>命宮</span><b>巨門</b><span>土五局</span></div>
+<div class="palaces" role="img" aria-label="官祿 · 天同, 命宮 · 巨門, 財帛 · 天機, 夫妻 · 太陰">
+<div class="palace" style="grid-area: 1 / 1"><span lang="zh-Hant">遷移</span><b lang="zh-Hant">太陽</b></div>
+<div class="palace" style="grid-area: 1 / 2"><span lang="zh-Hant">疾厄</span><b lang="zh-Hant">破軍</b></div>
+<div class="palace linked" style="grid-area: 1 / 3"><i>3</i><span lang="zh-Hant">財帛</span><b lang="zh-Hant">天機</b></div>
+<div class="palace" style="grid-area: 1 / 4"><span lang="zh-Hant">子女</span><b lang="zh-Hant">紫微<br>天府</b></div>
+<div class="palace" style="grid-area: 2 / 1"><span lang="zh-Hant">僕役</span><b lang="zh-Hant">武曲</b></div>
+<div class="palace linked" style="grid-area: 2 / 4"><i>4</i><span lang="zh-Hant">夫妻</span><b lang="zh-Hant">太陰</b></div>
+<div class="palace focus" style="grid-area: 3 / 1"><i>1</i><span lang="zh-Hant">官祿</span><b lang="zh-Hant">天同</b></div>
+<div class="palace" style="grid-area: 3 / 4"><span lang="zh-Hant">兄弟</span><b lang="zh-Hant">貪狼</b></div>
+<div class="palace" style="grid-area: 4 / 1"><span lang="zh-Hant">田宅</span><b lang="zh-Hant">七殺</b></div>
+<div class="palace" style="grid-area: 4 / 2"><span lang="zh-Hant">福德</span><b lang="zh-Hant">天梁</b></div>
+<div class="palace" style="grid-area: 4 / 3"><span lang="zh-Hant">父母</span><b lang="zh-Hant">廉貞<br>天相</b></div>
+<div class="palace linked" style="grid-area: 4 / 4"><i>2</i><span lang="zh-Hant">命宮</span><b lang="zh-Hant">巨門</b></div>
+<div class="palace-center"><span lang="zh-Hant">命宮</span><b lang="zh-Hant">巨門</b><span lang="zh-Hant">土五局</span></div>
 </div>
 <div>
 <ol class="read-points" id="readPoints">
@@ -204,20 +329,12 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <p id="compare">複製提示詞，貼到你慣用的 AI 裡。換個流派再問一次，就能比較兩次解讀各自的依據。</p>
 </div>
 </section>
-<section class="wrap">
-<h2 id="guide">和 AI 聊聊玄學</h2>
-<ol class="steps" id="steps">
-<li><strong>Fate Drop 排盤。</strong><p>依出生地換算真太陽時，再排出八字或紫微斗數命盤。</p></li>
-<li><strong>Fate Drop 寫提示詞。</strong><p>選好話題和流派，命盤資料和解讀方法會一起寫進去。</p></li>
-<li><strong>你選的 AI 來解盤。</strong><p>複製、貼上、傳送。換一個 AI，答案也會不同。</p></li>
-</ol>
-</section>
 <section class="checks" aria-labelledby="checks"><div class="wrap">
 <h2 id="checks">算命先「過三關」</h2>
-<p id="checksIntro">「過三關」是算命的老習慣：先讓對方說中你過去的三件事，再決定要不要往下聽。對 AI 也可以這樣試，問題由你自己來問。</p>
+<p id="checksIntro">我們借用民間「過三關」的說法，改成一個小遊戲，看看 AI 能不能猜中三件往事的年份。</p>
 <ol class="check-steps" id="checkSteps">
 <li><strong>先記下來。</strong><p>私下寫好三件往事和年份，例如搬家、換工作、畢業。別告訴 AI。</p></li>
-<li><strong>再問 AI。</strong><p>貼上 Fate Drop 的提示詞，等 AI 解讀完，在同一個對話裡接著問：</p><blockquote id="checkQuestion">請只根據這張命盤，說出我過去最可能搬家、換工作和畢業的年份，每件事只給一個年份，並說明依據。</blockquote></li>
+<li><strong>再問 AI。</strong><p>開啟一個沒有透露過個人經歷的新對話，貼上提示詞，再加上這段話。</p><blockquote id="checkQuestion">請只根據這張命盤，說出我過去最可能搬家、換工作和畢業的年份，每件事只給一個年份，並說明依據。</blockquote></li>
 <li><strong>最後對答案。</strong><p>沒說中的也要算，別只記得說中的。</p></li>
 </ol>
 <p id="checksNote">三關都過了，也可能是碰巧，不代表它能預測未來。當個好玩的測試就好。</p>
@@ -246,7 +363,7 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <dl>
 <dt id="sanhe" data-history>三合</dt><dd id="sanheHistory" data-history>沿襲傳統斗數合看多宮的讀法，後來在臺灣廣為流傳。以命宮為例，還要對照財帛宮、官祿宮和對面的遷移宮，合稱「三方四正」。</dd>
 <dt id="zhongzhou" data-history>中州</dt><dd id="zhongzhouHistory" data-history>20 世紀後期，王亭之在香港透過講義和著作推廣中州派。它把同宮或彼此對照的星曜放在一起讀，逐漸形成以星系組合為主的解讀方法。</dd>
-<dt id="feixing" data-history>飛星</dt><dd id="feixingHistory" data-history>從斗數的祿、權、科、忌四化發展出一套追蹤宮位關係的讀法，1980 年代在臺灣興起。讀盤時既看從哪一宮飛出，也看落在哪一宮。</dd>
+<dt id="feixing" data-history>飛星</dt><dd id="feixingHistory" data-history>從斗數的祿、權、科、忌四化發展出一套追蹤宮位關係的讀法，1980 年代在臺灣已有相關出版品。讀盤時既看從哪一宮飛出，也看落在哪一宮。</dd>
 </dl></div>
 </div>
 <details>
@@ -257,13 +374,16 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <li><a href="https://zh.wikisource.org/wiki/淵海子平大全">淵海子平</a></li>
 <li><a href="https://www.quanxue.cn/qt_mingxiang/mangpaimd/mangpaimd01.html" lang="zh-Hans">盲派秘典 · 前言</a></li>
 <li><a href="https://www.ncc.com.tw/fate/paleo/bg/bg_034.htm">子平真詮評註</a></li>
+<li><a href="https://www.ncc.com.tw/books/goods.php?from=rss&amp;id=9828">陳錦芳 · 飛星紫微斗數、紫微斗數考證合集（1988）</a></li>
 <li><a href="https://myeong.app/zh/ziwei/schools">紫微斗數流派 · 三合派、飛星四化派與中州派</a></li>
 </ul>
 </details>
 </section>
+<div class="actions wrap"><a class="cta" href="https://apps.apple.com/app/id6843185216"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>在 App Store 下載</a> <a href="#demo">查看提示詞範例</a></div>
 </main>
+<dialog id="viewer" aria-label="放大截圖"><form method="dialog"><button>關閉 ×</button></form><img alt=""></dialog>
 <footer class="wrap">
-<span><span id="credit">💌 Fate Drop · made by <a href="mailto:jack.firewoods2026@gmail.com">DJ Jake</a> from </span> <span lang="zh-Hans">火森林</span></span>
+<span><span id="credit" lang="en">💌 Fate Drop · made by <a href="mailto:jack.firewoods2026@gmail.com">DJ Jake</a> from </span> <span lang="zh-Hans">火森林</span></span>
 <img src="../assets/fire-five-woods.webp" alt="火木木木木木" lang="zh-Hans" loading="lazy" width="600" height="200">
 <a id="privacy" href="../privacy-zh-Hant.html">隱私權政策</a>
 <div class="social-links">

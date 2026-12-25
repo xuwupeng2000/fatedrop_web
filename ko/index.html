@@ -3,15 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fate Drop: 사주·자미두수 명반과 AI 프롬프트 iPhone 앱</title>
-<meta name="description" content="Fate Drop은 iPhone에서 사주와 자미두수를 계산하고 전문적인 프롬프트까지 써 줘요. 복사해서 자주 쓰는 AI에 붙여 넣으세요.">
-<meta property="og:title" content="Fate Drop">
-<meta property="og:description" content="Fate Drop은 iPhone에서 사주와 자미두수를 계산하고 전문적인 프롬프트까지 써 줘요. 복사해서 자주 쓰는 AI에 붙여 넣으세요.">
+<title>Fate Drop · 사주 · AI · iPhone</title>
+<meta name="description" content="Fate Drop이 iPhone에서 사주 명식을 만들고 질문에 맞는 프롬프트를 써 줘요. 복사해서 평소 쓰는 AI에 붙여 넣어 보세요. 자미두수 기능 미리보기">
+<link rel="canonical" href="https://xuwupeng2000.github.io/fatedrop_web/ko/">
+<link rel="alternate" hreflang="en" href="https://xuwupeng2000.github.io/fatedrop_web/en/">
+<link rel="alternate" hreflang="fr" href="https://xuwupeng2000.github.io/fatedrop_web/fr/">
+<link rel="alternate" hreflang="de" href="https://xuwupeng2000.github.io/fatedrop_web/de/">
+<link rel="alternate" hreflang="it" href="https://xuwupeng2000.github.io/fatedrop_web/it/">
+<link rel="alternate" hreflang="ko" href="https://xuwupeng2000.github.io/fatedrop_web/ko/">
+<link rel="alternate" hreflang="ja" href="https://xuwupeng2000.github.io/fatedrop_web/ja/">
+<link rel="alternate" hreflang="vi" href="https://xuwupeng2000.github.io/fatedrop_web/vi/">
+<link rel="alternate" hreflang="th" href="https://xuwupeng2000.github.io/fatedrop_web/th/">
+<link rel="alternate" hreflang="zh-Hans" href="https://xuwupeng2000.github.io/fatedrop_web/zh-Hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://xuwupeng2000.github.io/fatedrop_web/zh-Hant/">
+<link rel="alternate" hreflang="x-default" href="https://xuwupeng2000.github.io/fatedrop_web/">
+<meta name="apple-itunes-app" content="app-id=6843185216">
+<meta property="og:title" content="Fate Drop · 사주 · AI · iPhone">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://xuwupeng2000.github.io/fatedrop_web/ko/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Fate Drop", "operatingSystem": "iOS", "applicationCategory": "LifestyleApplication", "url": "https://xuwupeng2000.github.io/fatedrop_web/ko/", "installUrl": "https://apps.apple.com/app/id6843185216", "description": "Fate Drop이 iPhone에서 사주 명식을 만들고 질문에 맞는 프롬프트를 써 줘요. 복사해서 평소 쓰는 AI에 붙여 넣어 보세요. 자미두수 기능 미리보기", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<meta property="og:description" content="Fate Drop이 iPhone에서 사주 명식을 만들고 질문에 맞는 프롬프트를 써 줘요. 복사해서 평소 쓰는 AI에 붙여 넣어 보세요. 자미두수 기능 미리보기">
 <meta property="og:image" content="https://xuwupeng2000.github.io/fatedrop_web/assets/fate-drop.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="1024">
-<meta property="og:image:alt" content="Fate Drop app icon">
+<meta property="og:image:alt" content="Fate Drop">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../assets/logo.webp" type="image/webp">
 <script defer src="https://cloud.umami.is/script.js" data-domains="xuwupeng2000.github.io" data-website-id="592c511d-7af7-4aef-a215-2c7a1019bbd2"></script>
@@ -23,7 +40,33 @@ document.addEventListener("DOMContentLoaded", () => {
   picker.addEventListener("change", () => {
     // Storage can be blocked in private browsing. Navigation still works without it.
     try { localStorage.setItem("language", picker.value); } catch {}
-    location.href = "../" + picker.value + "/";
+    location.href = "../" + picker.value + "/" + location.hash;
+  });
+  const choices = document.querySelectorAll("[data-prompt]");
+  for (const choice of choices) {
+    choice.addEventListener("click", () => {
+      for (const button of choices) button.setAttribute("aria-pressed", String(button === choice));
+      document.getElementById("exampleSchool").textContent = choice.textContent;
+      document.getElementById("exampleMethod").textContent = choice.dataset.prompt;
+      for (const chart of document.querySelectorAll("[data-example]")) {
+        chart.hidden = chart.dataset.example !== choice.dataset.chart;
+      }
+    });
+  }
+  const viewer = document.getElementById("viewer");
+  for (const link of document.querySelectorAll(".zoom")) {
+    link.addEventListener("click", event => {
+      if (!viewer.showModal || event.metaKey || event.ctrlKey) return;
+      event.preventDefault();
+      const image = viewer.querySelector("img");
+      image.src = link.href;
+      image.alt = link.querySelector("img").alt;
+      viewer.showModal();
+      viewer.scrollTop = 0;
+    });
+  }
+  viewer.addEventListener("click", event => {
+    if (event.target === viewer) viewer.close();
   });
 });
 </script>
@@ -64,8 +107,7 @@ footer img { width: 10rem; height: auto; max-width: 100%; }
 @media (min-width: 48rem) { .ziwei figure { grid-area: 1 / 1; } }
 @media (max-width: 47.999rem) { .hero,.steps { grid-template-columns: 1fr; } }
 :lang(th):is(h1,h2), :lang(vi):is(h1,h2) { line-height: 1.3; letter-spacing: normal; overflow-wrap: anywhere; }
-@media (max-width: 32rem) {
-}
+
 .zi-history { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #bcced7; }
 .history p { max-width: 76ch; }
 .lineages { padding-block: 3rem; border-bottom: 1px solid #ccd7dd; }
@@ -75,12 +117,8 @@ footer img { width: 10rem; height: auto; max-width: 100%; }
 .traditions dd { margin: .35rem 0 1.3rem; color: var(--muted); }
 summary { cursor: pointer; color: #244e67; }
 @media (min-width: 48rem) { .traditions { grid-template-columns: 1fr 1fr; } }
-.reasons { display: grid; gap: 1rem; padding: 0; list-style: none; margin-block: 1.5rem; }
-.reasons li { border-inline-start: 3px solid #8c4026; padding-inline-start: 1rem; }
-.reasons strong { font-size: 1.2rem; }
-.reasons p { margin: .15rem 0 0; }
 .cta { display: inline-block; margin-block: .25rem 1rem; padding: .8rem 1.4rem; border-radius: .6rem; background: var(--ink); color: white; font-weight: 700; text-decoration: none; }
-.cta[hidden] { display: none; }
+
 .check-steps { padding-inline-start: 1.4rem; max-width: 72ch; }
 .check-steps li { margin-block: .9rem; padding-inline-start: .3rem; }
 .check-steps p { margin: .15rem 0 0; }
@@ -113,6 +151,63 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 .pillar { display: grid; gap: .5rem; padding: 1rem .2rem 1.2rem; background: #fcf5ed; border-block: 4px solid #a57c52; font-size: .85rem; }
 .pillar b { font: 700 clamp(2.1rem, 9vw, 3.4rem)/1.2 "Songti SC", "Songti TC", "Noto Serif CJK SC", serif; }
 .pillar.self b:first-of-type { color: #a93e2a; }
+body:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+h1:lang(ko), h2:lang(ko), h1:lang(ja), h2:lang(ja) { line-height: 1.23; }
+:focus-visible { outline: 3px solid #b74925; outline-offset: 4px; }
+.actions { display: flex; gap: .75rem 1.25rem; align-items: center; flex-wrap: wrap; }
+.actions .cta { margin: 0; }
+.cta { display: inline-flex; gap: .6rem; align-items: center; justify-content: center; line-height: 1.4; }
+.cta:hover { background: #28506b; }
+.cta svg { flex: none; }
+.region, .note { color: var(--muted); font-size: .9rem; margin: .7rem 0; }
+#guide, #demo { scroll-margin-top: 1rem; }
+#guide { margin-top: 2rem; }
+.steps { margin-bottom: 1rem; }
+#demo { margin-block: 2.5rem; background: #f6efe5; padding: clamp(1.1rem,4vw,3rem); border-radius: 1rem; }
+.demo-body { display: grid; grid-template-columns: 2fr 3fr; gap: 2rem; }
+fieldset { border: 0; margin: 0 0 1rem; padding: 0; min-width: 0; }
+legend { font-weight: 700; margin-bottom: .4rem; }
+button { font: inherit; color: inherit; cursor: pointer; }
+fieldset button { font-size: .96rem; border: 1px solid #91755d; background: transparent; padding: .5rem .8rem; min-height: 44px; border-radius: 2rem; margin: .2rem .25rem .2rem 0; }
+fieldset button[aria-pressed=true] { background: #883d24; color: white; border-color: #883d24; }
+.sample { padding: 1.3rem; border-radius: .65rem; border-top: 3px solid #a57c52; background: white; }
+.sample strong { color: #883d24; }
+.sample p:last-child { margin-bottom: 0; }
+#demo details { margin-top: 1.2rem; }
+#demo blockquote { max-width: 74ch; }
+.zoom { display: block; cursor: zoom-in; }
+.zoom span { display: inline-block; margin-top: .9rem; font-size: .9rem; text-decoration: underline; }
+dialog { padding: 0; border: none; background: transparent; max-height: 94dvh; max-width: 96vw; }
+dialog::backdrop { background: #0c1c2ee0; }
+dialog img { display: block; width: min(96vw, 32rem); }
+dialog form { position: sticky; top: 0; text-align: right; background: var(--ink); }
+dialog button { color: white; background: none; border: none; padding: .65rem 1rem; }
+html:has(dialog[open]) { overflow: hidden; }
+@media (max-width: 47.999rem) {
+  header { padding-block: 1rem; }
+  .brand img { width: 44px; height: 44px; }
+  .brand { gap: .5rem; font-size: 1.15rem; }
+  .hero { padding-block: 1rem; gap: 1rem; }
+  .lede { font-size: 1.05rem; line-height: 1.5; }
+  .actions { justify-content: center; gap: .6rem; }
+  .cta { width: 100%; }
+  .demo-body { grid-template-columns: 1fr; gap: .4rem; }
+  #demo { margin-top: 1.5rem; }
+  fieldset button { font-size: .9rem; padding-inline: .6rem; }
+}
+@media (min-width: 48rem) {
+  main > .hero:first-child { align-items: start; padding-top: 1rem; }
+  main > .hero:first-child > div { padding-top: clamp(1rem, 4vw, 4rem); }
+  h1 { font-size: clamp(2.1rem, 4vw, 3.6rem); }
+}
+h1:lang(de), h2:lang(de) { hyphens: auto; }
+main > .actions { padding-block: 2rem 1rem; }
+.region { text-wrap: pretty; }
+.scan { display: none; }
+@media (min-width: 62rem) {
+  .scan { display: flex; gap: .9rem; align-items: center; margin-top: 1rem; color: var(--muted); font-size: .95rem; max-width: 24rem; }
+  .scan img { border: 1px solid #cfdbe1; border-radius: .5rem; image-rendering: pixelated; }
+}
 </style>
 </head>
 <body>
@@ -132,15 +227,45 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <main>
 <section class="hero wrap">
 <div>
-<h1 id="headline">AI는 풀이에 능해도 명식을 잘못 짤 때가 있어요</h1>
-<ul class="reasons" id="reasons">
-<li><strong>명식을 틀릴 수 있어요.</strong><p>태어난 시간만 알려 주면 AI가 사주를 잘못 계산하기도 해요. 명식이 틀리면 아무리 멋진 풀이도 소용없어요.</p></li>
-<li><strong>프롬프트 쓰기가 어려워요.</strong><p>유파, 대운, 세운까지 알려 줘야 해요. 질문이 모호하면 답도 두루뭉술해져요.</p></li>
-</ul>
-<p id="purpose" class="lede">그래서 Fate Drop을 만들었어요. iPhone에서 사주 명식이나 자미두수 명반을 만들고, 질문과 유파에 맞춰 프롬프트를 써 줘요. 복사해서 자주 쓰는 AI에 붙여 넣으면 돼요.</p>
-<p id="disclaimer" class="muted">재미로 가볍게 봐 주세요. 사주 보고 바로 퇴사하면 곤란하잖아요.</p>
+<h1 id="headline">AI는 풀이를 잘해도 사주를 잘못 짤 수 있어요</h1>
+<p id="purpose" class="lede">Fate Drop이 iPhone에서 사주 명식을 만들고 질문에 맞는 프롬프트를 써 줘요. 복사해서 평소 쓰는 AI에 붙여 넣어 보세요.</p>
+<div class="actions"><a class="cta" href="https://apps.apple.com/app/id6843185216"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>App Store에서 다운로드</a>
+<a href="#demo">프롬프트 예시 보기</a></div>
+<p class="region">무료 · iPhone 전용</p>
+<a class="note" href="#ziTitle">자미두수 기능 미리보기 ↓</a>
+<div class="scan"><img src="../assets/app-store-6843185216.png" alt="" width="124" height="124">iPhone으로 스캔해 다운로드하세요</div>
 </div>
-<figure><img id="bazi-screen" src="../assets/screens/bazi-ko.webp" fetchpriority="high" alt="사주 명식의 네 기둥과 오행 분포" width="804" height="1748"><figcaption id="caption">iPhone용 Fate Drop · 예시 프로필</figcaption></figure>
+<figure><a class="zoom" href="../assets/screens/bazi-ko.webp"><img id="bazi-screen" src="../assets/screens/bazi-ko.webp" fetchpriority="high" alt="사주 명식의 네 기둥과 오행 분포" width="804" height="1748"><span>스크린샷 확대</span></a><figcaption id="caption">iPhone용 Fate Drop · 예시 프로필</figcaption></figure>
+</section>
+<section class="wrap">
+<h2 id="guide">AI로 풀이를 받아보는 3단계</h2>
+<ol class="steps" id="steps">
+<li><strong>Fate Drop이 사주 명식을 만들어요.</strong><p>출생지를 기준으로 진태양시를 계산해 사주 명식을 만들어요.</p></li>
+<li><strong>Fate Drop이 프롬프트를 써요.</strong><p>주제와 유파를 고르면 명식 정보와 풀이 방법을 함께 담아요.</p></li>
+<li><strong>선택한 AI가 풀이해요.</strong><p>평소 쓰는 AI를 열고 프롬프트를 붙여 넣은 뒤 내용을 확인하고 보내세요.</p></li>
+</ol>
+<p class="note">재미로 가볍게 봐 주세요. 사주 보고 바로 퇴사하면 곤란하잖아요.</p>
+<a class="cta" href="https://apps.apple.com/app/id6843185216"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>App Store에서 다운로드</a>
+</section>
+<section id="demo" class="wrap" aria-labelledby="demoTitle">
+<h2 id="demoTitle">같은 질문을 여섯 가지 방식으로</h2>
+<p class="lede">올해 이직해도 될까요?</p>
+<p>유파를 선택해 어떤 점에 주목하는지 비교해 보세요. 예시 명식과 명반을 바탕으로 짧게 정리한 프롬프트예요.</p>
+<div class="demo-body">
+<div><fieldset><legend>사주</legend><button type="button" aria-pressed="true" data-prompt="일간인 신금과 월령, 십성을 중심으로 현재 대운과 세운이 직장 생활에 미치는 영향을 비교해 주세요." data-chart="bazi">자평</button><button type="button" aria-pressed="false" data-prompt="일주를 중심으로 간지의 합과 충을 살피고 올해 어떤 작용이 직장 변화로 이어질 수 있는지 설명해 주세요." data-chart="bazi">맹파</button><button type="button" aria-pressed="false" data-prompt="월령으로 격국 후보를 찾고 성격, 파격, 구응의 조건이 올해 어떻게 달라지는지 살펴보세요." data-chart="bazi">격국</button></fieldset>
+<fieldset><legend>자미두수</legend><button type="button" aria-pressed="false" data-prompt="관록궁을 명궁, 재백궁, 부처궁과 함께 보고 대한과 유년의 차이를 비교해 주세요." data-chart="ziwei">삼합</button><button type="button" aria-pressed="false" data-prompt="관록궁의 천동과 맞은편 태음을 함께 보고 보조성과 사화가 이 조합에 미치는 영향을 설명해 주세요." data-chart="ziwei">중주</button><button type="button" aria-pressed="false" data-prompt="관록궁의 궁간에서 사화가 어느 궁으로 향하는지 명반에 있는 경로만 따라가 주세요." data-chart="ziwei">비성</button></fieldset></div>
+<div class="sample" aria-live="polite" aria-atomic="true">
+<strong id="exampleSchool">자평</strong>
+<p data-example="bazi" lang="zh-Hans">庚午　壬午　辛亥　乙未</p>
+<p data-example="ziwei" lang="zh-Hans" hidden>官禄 天同 · 命宫 巨门 · 财帛 天机 · 夫妻 太阴</p>
+<p id="exampleMethod">일간인 신금과 월령, 십성을 중심으로 현재 대운과 세운이 직장 생활에 미치는 영향을 비교해 주세요.</p>
+<p>이직에 유리한 점과 불리한 점을 설명하고 자료와 해석을 구분해 주세요.</p>
+</div>
+</div>
+<details><summary>앱 프롬프트 원문 일부 보기(중국어 간체)</summary>
+<blockquote lang="zh-Hans">【解读流派 · 子平】<br>以日主为中心，从月令、通根、透干和生克制化判断日主得令、得地、得势的程度。解释十神如何影响所问话题，再看大运和流年如何改变原局的平衡。不要只按五行数量定强弱。</blockquote>
+<blockquote lang="zh-Hans">【解读流派 · 三合】<br>以所问话题对应的本宫为起点，逐一对照两个三合宫和对宫。结合主星、辅煞与庙旺落陷，指出哪些组合相互支持、哪些形成牵制。空宫借对宫时说明依据，再比较大限和流年的叠宫变化。</blockquote>
+</details>
 </section>
 <section class="reading wrap" aria-labelledby="baziTitle">
 <div>
@@ -149,11 +274,11 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <ul class="traits" id="baziPoints">
 <li><strong>네 기둥</strong><p>연, 월, 일, 시가 한 기둥씩이에요. 위는 천간, 아래는 지지예요.</p></li>
 <li><strong>일간</strong><p>일주의 윗글자가 나를 나타내요. 나머지 일곱 글자는 일간을 중심으로 봐요.</p></li>
-<li><strong>오행</strong><p>글자마다 목, 화, 토, 금, 수 가운데 하나를 품고 있어요. 얼마나 많은지, 서로 돕는지 누르는지를 봐요.</p></li>
+<li><strong>오행</strong><p>천간과 지지는 각각 오행 중 하나에 속해요. 분포와 함께 계절과 오행이 서로 돕고 제어하는 관계도 살펴요.</p></li>
 </ul>
 <p id="schools">사주 · 자평, 맹파, 격국</p>
 </div>
-<figure class="pillars-figure"><div class="pillars" role="img" aria-label="사주 명식의 네 기둥과 오행 분포">
+<figure class="pillars-figure"><div class="pillars" role="img" aria-label="연주 庚午, 월주 壬午, 일주 辛亥, 시주 乙未. 예시 프로필의 일간은 ‘신(辛)’이고 오행으로는 금이에요.">
 <div class="pillar"><span>연주</span><b lang="zh">庚</b><b lang="zh">午</b></div>
 <div class="pillar"><span>월주</span><b lang="zh">壬</b><b lang="zh">午</b></div>
 <div class="pillar self"><span>일주</span><b lang="zh">辛</b><b lang="zh">亥</b></div>
@@ -162,7 +287,7 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 </section>
 <section class="hero ziwei wrap" aria-labelledby="ziTitle">
 <div>
-<h2 id="ziTitle">자미두수란?</h2>
+<h2 id="ziTitle">자미두수란 무엇인가요?</h2>
 <p id="ziIntro">자미두수도 태어난 때를 쓰지만, 열두 칸으로 된 명반을 만들어요. 삶을 열두 영역으로 나누어 보기 때문에 직업, 연애, 돈처럼 구체적인 질문에 잘 맞아요.</p>
 <ul class="traits" id="ziPoints">
 <li><strong>십이궁</strong><p>명궁, 부처궁, 재백궁, 관록궁 등 궁마다 삶의 한 영역을 맡아요.</p></li>
@@ -171,27 +296,27 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 </ul>
 <p id="methods">삼합파는 삼방사정을, 중주파는 별의 조합을 살펴봐요. 비성파는 사화가 어느 궁에서 어느 궁으로 이동하는지 따라가요.</p>
 </div>
-<figure><img id="ziwei-screen" src="../assets/screens/ziwei-ko.webp" loading="lazy" alt="열두 궁과 별을 보여 주는 자미두수 명반" width="804" height="1748"></figure>
+<figure><a class="zoom" href="../assets/screens/ziwei-ko.webp"><img id="ziwei-screen" src="../assets/screens/ziwei-ko.webp" loading="lazy" alt="열두 궁과 별을 보여 주는 자미두수 명반" width="804" height="1748"><span>스크린샷 확대</span></a><figcaption>자미두수 기능 미리보기</figcaption></figure>
 </section>
 <section class="reading walkthrough wrap" aria-labelledby="readTitle">
 <div>
 <h2 id="readTitle">자미두수 명반은 어떻게 볼까요?</h2>
 <p id="readIntro">예시 프로필로 직업운을 살펴볼게요. 칸 하나가 ‘궁’이고, 삶의 한 영역을 뜻해요. 궁 이름 아래에 있는 것이 주성이에요. 먼저 관록궁을 보고, 연결된 세 궁과 견주어 봐요. 이것을 ‘삼방사정’이라고 해요.</p>
 </div>
-<div class="palaces" role="img" aria-label="열두 궁과 별을 보여 주는 자미두수 명반" lang="zh-Hans">
-<div class="palace" style="grid-area: 1 / 1"><span>迁移</span><b>太阳</b></div>
-<div class="palace" style="grid-area: 1 / 2"><span>疾厄</span><b>破军</b></div>
-<div class="palace linked" style="grid-area: 1 / 3"><i>3</i><span>财帛</span><b>天机</b></div>
-<div class="palace" style="grid-area: 1 / 4"><span>子女</span><b>紫微<br>天府</b></div>
-<div class="palace" style="grid-area: 2 / 1"><span>仆役</span><b>武曲</b></div>
-<div class="palace linked" style="grid-area: 2 / 4"><i>4</i><span>夫妻</span><b>太阴</b></div>
-<div class="palace focus" style="grid-area: 3 / 1"><i>1</i><span>官禄</span><b>天同</b></div>
-<div class="palace" style="grid-area: 3 / 4"><span>兄弟</span><b>贪狼</b></div>
-<div class="palace" style="grid-area: 4 / 1"><span>田宅</span><b>七杀</b></div>
-<div class="palace" style="grid-area: 4 / 2"><span>福德</span><b>天梁</b></div>
-<div class="palace" style="grid-area: 4 / 3"><span>父母</span><b>廉贞<br>天相</b></div>
-<div class="palace linked" style="grid-area: 4 / 4"><i>2</i><span>命宫</span><b>巨门</b></div>
-<div class="palace-center"><span>命宫</span><b>巨门</b><span>土五局</span></div>
+<div class="palaces" role="img" aria-label="관록궁(官禄) · 천동(天同), 명궁(命宫) · 거문(巨门), 재백궁(财帛) · 천기(天机), 부처궁(夫妻) · 태음(太阴)">
+<div class="palace" style="grid-area: 1 / 1"><span lang="zh-Hans">迁移</span><b lang="zh-Hans">太阳</b></div>
+<div class="palace" style="grid-area: 1 / 2"><span lang="zh-Hans">疾厄</span><b lang="zh-Hans">破军</b></div>
+<div class="palace linked" style="grid-area: 1 / 3"><i>3</i><span lang="zh-Hans">财帛</span><b lang="zh-Hans">天机</b></div>
+<div class="palace" style="grid-area: 1 / 4"><span lang="zh-Hans">子女</span><b lang="zh-Hans">紫微<br>天府</b></div>
+<div class="palace" style="grid-area: 2 / 1"><span lang="zh-Hans">仆役</span><b lang="zh-Hans">武曲</b></div>
+<div class="palace linked" style="grid-area: 2 / 4"><i>4</i><span lang="zh-Hans">夫妻</span><b lang="zh-Hans">太阴</b></div>
+<div class="palace focus" style="grid-area: 3 / 1"><i>1</i><span lang="zh-Hans">官禄</span><b lang="zh-Hans">天同</b></div>
+<div class="palace" style="grid-area: 3 / 4"><span lang="zh-Hans">兄弟</span><b lang="zh-Hans">贪狼</b></div>
+<div class="palace" style="grid-area: 4 / 1"><span lang="zh-Hans">田宅</span><b lang="zh-Hans">七杀</b></div>
+<div class="palace" style="grid-area: 4 / 2"><span lang="zh-Hans">福德</span><b lang="zh-Hans">天梁</b></div>
+<div class="palace" style="grid-area: 4 / 3"><span lang="zh-Hans">父母</span><b lang="zh-Hans">廉贞<br>天相</b></div>
+<div class="palace linked" style="grid-area: 4 / 4"><i>2</i><span lang="zh-Hans">命宫</span><b lang="zh-Hans">巨门</b></div>
+<div class="palace-center"><span lang="zh-Hans">命宫</span><b lang="zh-Hans">巨门</b><span lang="zh-Hans">土五局</span></div>
 </div>
 <div>
 <ol class="read-points" id="readPoints">
@@ -204,20 +329,12 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <p id="compare">프롬프트를 복사해 자주 쓰는 AI에 붙여 넣으세요. 유파를 바꿔 다시 질문하면 각 풀이의 근거를 비교할 수 있어요.</p>
 </div>
 </section>
-<section class="wrap">
-<h2 id="guide">AI랑 살짝 신비한 얘기 해볼까요?</h2>
-<ol class="steps" id="steps">
-<li><strong>Fate Drop이 명식을 세워요.</strong><p>태어난 곳에 맞춰 진태양시로 바꾼 뒤 사주 명식이나 자미두수 명반을 만들어요.</p></li>
-<li><strong>Fate Drop이 프롬프트를 써요.</strong><p>주제와 유파를 고르면 명식 정보와 풀이 방법을 함께 담아요.</p></li>
-<li><strong>선택한 AI가 풀이해요.</strong><p>복사하고 붙여 넣어 보내세요. AI가 바뀌면 답도 달라질 수 있어요.</p></li>
-</ol>
-</section>
 <section class="checks" aria-labelledby="checks"><div class="wrap">
 <h2 id="checks">믿기 전에 AI를 시험해 보세요</h2>
-<p id="checksIntro">중국 점술에는 ‘과삼관(過三關)’이라는 오랜 관습이 있어요. 지난 일 세 가지를 맞히는지 먼저 보고, 풀이를 더 들을지 정하는 거예요. AI에게도 똑같이 해 볼 수 있어요. 질문은 직접 하시면 돼요.</p>
+<p id="checksIntro">중국의 전통 점술에서 아이디어를 얻은 게임이에요. 과거에 겪은 세 가지 일이 각각 몇 년도였는지 AI에게 맞혀 보라고 해 보세요.</p>
 <ol class="check-steps" id="checkSteps">
 <li><strong>먼저 적어 두세요.</strong><p>이사, 이직, 졸업처럼 지난 일 세 가지와 그 연도를 혼자만 적어 두세요. AI에게는 알려 주지 마세요.</p></li>
-<li><strong>AI에게 물어보세요.</strong><p>Fate Drop 프롬프트를 붙여 넣고 풀이가 끝나면 같은 대화창에서 이어서 물어보세요.</p><blockquote id="checkQuestion">이 명식이나 명반만 보고 제가 이사, 이직, 졸업을 했을 가능성이 가장 높은 해를 하나씩만 말해 주세요. 근거도 설명해 주세요.</blockquote></li>
+<li><strong>AI에게 물어보세요.</strong><p>개인적인 경험을 말하지 않은 새 대화에 프롬프트를 붙여 넣고 다음 질문을 덧붙이세요.</p><blockquote id="checkQuestion">이 명식이나 명반만 보고 제가 이사, 이직, 졸업을 했을 가능성이 가장 높은 해를 하나씩만 말해 주세요. 근거도 설명해 주세요.</blockquote></li>
 <li><strong>답을 맞춰 보세요.</strong><p>맞힌 것만 기억하지 말고 틀린 것도 함께 세어 보세요.</p></li>
 </ol>
 <p id="checksNote">세 가지를 다 맞혀도 우연일 수 있어요. 미래를 예측할 수 있다는 증거는 아니니 재미있는 테스트로만 즐겨 주세요.</p>
@@ -257,13 +374,16 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <li><a href="https://zh.wikisource.org/wiki/淵海子平大全">淵海子平</a></li>
 <li><a href="https://www.quanxue.cn/qt_mingxiang/mangpaimd/mangpaimd01.html" lang="zh-Hans">盲派秘典 · 前言</a></li>
 <li><a href="https://www.ncc.com.tw/fate/paleo/bg/bg_034.htm">子平真詮評註</a></li>
+<li><a href="https://www.ncc.com.tw/books/goods.php?from=rss&amp;id=9828">陳錦芳 · 飛星紫微斗數、紫微斗數考證合集（1988）</a></li>
 <li><a href="https://myeong.app/zh/ziwei/schools">紫微斗數流派 · 三合派、飛星四化派與中州派</a></li>
 </ul>
 </details>
 </section>
+<div class="actions wrap"><a class="cta" href="https://apps.apple.com/app/id6843185216"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>App Store에서 다운로드</a> <a href="#demo">프롬프트 예시 보기</a></div>
 </main>
+<dialog id="viewer" aria-label="스크린샷 확대"><form method="dialog"><button>닫기 ×</button></form><img alt=""></dialog>
 <footer class="wrap">
-<span><span id="credit">💌 Fate Drop · made by <a href="mailto:jack.firewoods2026@gmail.com">DJ Jake</a> from </span> <span lang="zh-Hans">火森林</span></span>
+<span><span id="credit" lang="en">💌 Fate Drop · made by <a href="mailto:jack.firewoods2026@gmail.com">DJ Jake</a> from </span> <span lang="zh-Hans">火森林</span></span>
 <img src="../assets/fire-five-woods.webp" alt="火木木木木木" lang="zh-Hans" loading="lazy" width="600" height="200">
 <a id="privacy" href="../privacy-ko.html">개인정보 처리방침</a>
 <div class="social-links">
