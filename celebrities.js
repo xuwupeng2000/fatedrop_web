@@ -9,6 +9,9 @@ const celebrities = {
   "zh-Hant": { name: "李小龍", bio: "把功夫打進全世界大銀幕的人。", pillars: ["庚辰", "丁亥", "甲戌", "戊辰"], labels: ["年柱", "月柱", "日柱", "時柱"] }
 };
 
+celebrities.vi = { ...celebrities.en, bio: "Tác giả Ông già và biển cả. Câu văn ngắn, sóng biển lớn.", labels: ["Năm", "Tháng", "Ngày", "Giờ"] };
+celebrities.th = { ...celebrities.en, bio: "ผู้เขียนเฒ่าผจญทะเล ประโยคสั้น ๆ กับคลื่นลูกใหญ่", labels: ["ปี", "เดือน", "วัน", "ยาม"] };
+
 const chartCharacters = {
   stems: { 甲:"jia", 乙:"yi", 丙:"bing", 丁:"ding", 戊:"wu", 己:"ji", 庚:"geng", 辛:"xin", 壬:"ren", 癸:"gui" },
   branches: { 子:"zi", 丑:"chou", 寅:"yin", 卯:"mao", 辰:"chen", 巳:"si", 午:"wu", 未:"wei", 申:"shen", 酉:"you", 戌:"xu", 亥:"hai" }

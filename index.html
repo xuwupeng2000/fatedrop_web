@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fate Drop — Get spooky with AI</title>
-<meta name="description" content="Turn your birthday into a BaZi chart, pick what you're curious about, and get spooky with your favorite AI.">
+<meta name="description" content="Fate Drop calculates BaZi and Zi Wei Dou Shu charts on iPhone and writes AI prompts tailored to your question and school.">
 <meta property="og:title" content="Fate Drop">
-<meta property="og:description" content="Read the lore of your birthday">
+<meta property="og:description" content="Explore BaZi and Zi Wei Dou Shu with AI prompts tailored to six schools of interpretation.">
 <meta property="og:image" content="https://xuwupeng2000.github.io/fatedrop_web/assets/fate-drop.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1024">
@@ -15,8 +15,8 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/fate-drop.jpg" type="image/jpeg">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="592c511d-7af7-4aef-a215-2c7a1019bbd2"></script>
-<script src="celebrities.js" defer></script>
-<script src="languages.js" defer></script>
+<script src="celebrities.js?v=ziwei10" defer></script>
+<script src="languages.js?v=ziwei10" defer></script>
 <style>
 :root { color-scheme: light; --ink: #16293a; --muted: #465e6d; --paper: #fcfdff; --blue: #e8f1f6; }
 * { box-sizing: border-box; }
@@ -33,9 +33,9 @@ select { font: inherit; color: var(--ink); background: var(--paper); border: 1px
 .celebrity-chart { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.16rem, 1vw, .65rem); text-align: center; }
 .celebrity-pillar { min-width: 0; display: grid; align-content: start; gap: .25rem; font-size: clamp(.64rem, 1.6vw, .85rem); }
 .celebrity-pillar img { display: block; width: 100%; aspect-ratio: .78; object-fit: contain; border-radius: .28rem; }
-.hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(2rem,7vw,6rem); padding-block: clamp(2rem,6vw,5rem); }
-h1,h2 { font-family: Georgia,serif; line-height: 1.06; letter-spacing: -.035em; margin: 0; }
-h1 { font-size: clamp(3.2rem,7vw,6.5rem); }
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(2rem,7vw,6rem); padding-block: 2rem; }
+h1,h2 { font-family: Georgia,serif; line-height: 1.06; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: anywhere; margin: 0; }
+h1 { font-size: clamp(2.25rem,4.6vw,4rem); }
 h2 { font-size: clamp(2rem,4vw,3.5rem); }
 p { max-width: 57ch; }
 .lede { font-size: 1.2rem; }
@@ -54,7 +54,26 @@ footer img { width: 10rem; height: auto; max-width: 100%; }
 .social-links a { display: grid; width: 52px; height: 52px; place-items: center; }
 .social-links a:focus-visible { outline: 2px solid white; outline-offset: -3px; }
 .social-links img { width: 26px; height: 26px; object-fit: contain; }
-@media (max-width: 43rem) { .hero,.steps { grid-template-columns: 1fr; } }
+.hero figure { background: #f5eee4; }
+#schools { color: #8c4026; font-weight: 600; }
+.ziwei figure { background: var(--blue); }
+.checks { background: #f5eee4; padding-block: 3rem; }
+.checks p { max-width: 72ch; }
+@media (min-width: 48rem) { .ziwei figure { grid-area: 1 / 1; } }
+@media (max-width: 47.999rem) { .hero,.steps { grid-template-columns: 1fr; } }
+:lang(th):is(h1,h2), :lang(vi):is(h1,h2) { line-height: 1.3; letter-spacing: normal; overflow-wrap: anywhere; }
+@media (max-width: 32rem) {
+  .celebrity:lang(vi), .celebrity:lang(th) { grid-template-columns: 1fr; }
+}
+.zi-history { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #bcced7; }
+.history p { max-width: 76ch; }
+.lineages { padding-block: 3rem; border-bottom: 1px solid #ccd7dd; }
+.traditions { display: grid; gap: 1rem 4rem; margin-block: 2rem 1rem; }
+.traditions h3 { margin: 0; color: #8c4026; font-size: 1.45rem; }
+.traditions dt { border-top: 1px solid #ccd7dd; padding-top: 1rem; font-weight: 700; font-size: 1.15rem; }
+.traditions dd { margin: .35rem 0 1.3rem; color: var(--muted); }
+summary { cursor: pointer; color: #244e67; }
+@media (min-width: 48rem) { .traditions { grid-template-columns: 1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -68,23 +87,28 @@ footer img { width: 10rem; height: auto; max-width: 100%; }
 <option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option>
 <option value="de" lang="de">Deutsch</option><option value="it" lang="it">Italiano</option>
 <option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option>
+<option value="vi" lang="vi">Tiếng Việt</option><option value="th" lang="th">ภาษาไทย</option>
 <option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option>
 </select></header>
 <main>
-<section class="celebrity wrap" aria-labelledby="celebrity-name" hidden>
-<div class="celebrity-chart" id="celebrity-chart"></div>
-<div>
-<h2 id="celebrity-name"></h2>
-<p id="celebrity-bio"></p>
-</div>
-</section>
 <section class="hero wrap">
 <div>
-<h1 id="headline">Your birth time has lore.</h1>
-<p id="intro" class="lede">Fate Drop turns your birthday into a Chinese BaZi birth chart. Ask your favorite AI about work, love, money, or whatever’s keeping the group chat alive.</p>
+<h1 id="headline">AI can read a chart. Can it calculate one?</h1>
+<p id="intro" class="lede">AI can give a surprisingly detailed reading, yet get the chart wrong from your birth time alone. And some questions take a carefully written prompt.</p>
+<p id="purpose">That’s why I built Fate Drop. It calculates your BaZi or Zi Wei Dou Shu chart on your iPhone and tailors the prompt to your question and the school you choose.</p>
+<p id="schools">BaZi · Zi Ping, Mang Pai, Ge Ju</p>
 <p id="disclaimer" class="muted">Take the reading with a grain of salt. Please don’t quit your job over a chart.</p>
 </div>
-<figure><img src="assets/birth-chart.jpg" alt="Fate Drop iPhone app showing the Four Pillars chart and reading topics" width="483" height="1050"><figcaption id="caption">Fate Drop on iPhone · Demo profile</figcaption></figure>
+<figure><img id="bazi-screen" src="assets/screens/bazi-en.jpg" alt="BaZi chart with the Four Pillars and Five Elements" width="804" height="1748"><figcaption id="caption">Fate Drop on iPhone · Demo profile</figcaption></figure>
+</section>
+<section class="hero ziwei wrap" aria-labelledby="ziwei">
+<div>
+<h2 id="ziwei">Zi Wei Dou Shu</h2>
+<p id="question">“Should I change jobs this year?” Start with the Career Palace on the twelve-palace chart. Each school looks for different clues.</p>
+<p id="methods">San He compares related palaces. Zhong Zhou looks at how stars work together. Fei Xing traces the Four Transformations from palace to palace.</p>
+<p id="compare">Copy the prompt and paste it into your AI of choice. Try another school and compare the reasoning behind each reading.</p>
+</div>
+<figure><img id="ziwei-screen" src="assets/screens/ziwei-en.jpg" loading="lazy" alt="Zi Wei chart showing the twelve palaces and their stars" width="804" height="1748"></figure>
 </section>
 <section class="wrap">
 <h2 id="guide">Get spooky with AI</h2>
@@ -94,16 +118,61 @@ footer img { width: 10rem; height: auto; max-width: 100%; }
 <li><strong>Paste into your favorite AI.</strong><p>Fate Drop writes the prompt. The AI gives you its take.</p></li>
 </ol>
 </section>
+<section class="checks" aria-labelledby="checks"><div class="wrap">
+<h2 id="checks">Give the reading three checks</h2>
+<p id="verify">Before you read, write down three events you can verify, such as a move, a job change and a graduation. Leave them out of the prompt. Only give the reading any weight if it matches all three in specific detail.</p>
+<p id="limits">Here we explore BaZi and Zi Wei Dou Shu as forms of numerology, independent of religion. Even three matches don’t prove a prediction. Accuracy is limited. Enjoy the reading for reflection and entertainment only.</p>
+</div></section>
+<section class="celebrity wrap" aria-labelledby="celebrity-name" hidden>
+<div class="celebrity-chart" id="celebrity-chart"></div>
+<div>
+<h2 id="celebrity-name"></h2>
+<p id="celebrity-bio"></p>
+</div>
+</section>
 <section class="history" aria-labelledby="history-title"><div class="wrap">
 <h2 id="history-title">So, what’s Ziping BaZi?</h2>
 <p id="origins">About 1,000 years ago, around China’s Song dynasty, a method traditionally linked to Xu Ziping started using four pieces of your birth time: year, month, day, and hour. Each gets two Chinese characters. That’s your <em>BaZi</em>, literally “eight characters.”</p>
 <p id="legacy">People used it to look for patterns in life and luck. A thousand years later, we’re still asking about love. The group chat just looks different now.</p>
 <p><a id="source" href="https://ctext.org/wiki.pl?chapter=714361&amp;if=en&amp;remap=gb">Read the historical catalogue entry</a></p>
+<div class="zi-history">
+<h2 id="ziHistory" data-history>Zi Wei and the “art of emperors”</h2>
+<p id="ziOrigins" data-history>In ancient China, the Zi Wei enclosure in the northern sky was imagined as the celestial emperor’s palace. Earthly palaces borrowed its name. Zi Wei Dou Shu is sometimes called the “art of emperors.” Its origins remain debated, but a three-volume work bearing its name appeared in the 1607 supplement to the Daoist Canon.</p>
+</div>
 </div></section>
+<section class="lineages wrap" aria-labelledby="lineages">
+<h2 id="lineages" data-history>How six ways of reading a chart developed</h2>
+<div class="traditions">
+<div><h3 id="bazi" data-history>BaZi</h3>
+<dl>
+<dt id="ziping" data-history>Zi Ping</dt><dd id="zipingHistory" data-history>Traditionally named after Xu Ziping, this approach puts the heavenly stem of the birth day at the center of the chart. The classic Yuan Hai Zi Ping describes how to read the other characters in relation to this Day Master.</dd>
+<dt id="mangpai" data-history>Mang Pai</dt><dd id="mangpaiHistory" data-history>Blind practitioners passed down techniques through memorized verses. Local traditions varied. Mang Pai became a collective name for these methods, some of which later appeared in print.</dd>
+<dt id="geju" data-history>Ge Ju</dt><dd id="gejuHistory" data-history>This branch grew out of Zi Ping. In the Qing dynasty, Shen Xiaozhan’s Zi Ping Zhen Quan used the birth month to explain how patterns form, break down and regain support.</dd>
+</dl></div>
+<div><h3 id="ziGroup">Zi Wei Dou Shu</h3>
+<dl>
+<dt id="sanhe" data-history>San He</dt><dd id="sanheHistory" data-history>This traditional way of reading several palaces together gained a wide following in Taiwan. A reading of the Life Palace also considers Wealth, Career and the opposite palace, Travel.</dd>
+<dt id="zhongzhou" data-history>Zhong Zhou</dt><dd id="zhongzhouHistory" data-history>In late 20th-century Hong Kong, Wang Tingzhi brought this tradition to a wider audience through his courses and books. His approach treats stars in the same or opposite palaces as groups.</dd>
+<dt id="feixing" data-history>Fei Xing</dt><dd id="feixingHistory" data-history>This approach grew popular in Taiwan in the 1980s. It turned the Four Transformations into a way to trace connections, following each transformation from its starting palace to its destination.</dd>
+</dl></div>
+</div>
+<details>
+<summary id="references" data-history>Historical sources</summary>
+<ul lang="zh-Hant">
+<li><a href="https://www.dpm.org.cn/lemmas/243823.html" lang="zh-Hans">故宫博物院 · 象天立宫</a></li>
+<li><a href="https://chinese.ncku.edu.tw/var/file/142/1142/img/4253/7502.pdf#page=26">成大中文學報 · 第七十五期</a></li>
+<li><a href="https://zh.wikisource.org/wiki/淵海子平大全">淵海子平</a></li>
+<li><a href="https://www.quanxue.cn/qt_mingxiang/mangpaimd/mangpaimd01.html" lang="zh-Hans">盲派秘典 · 前言</a></li>
+<li><a href="https://www.ncc.com.tw/fate/paleo/bg/bg_034.htm">子平真詮評註</a></li>
+<li><a href="https://myeong.app/zh/ziwei/schools">紫微斗數流派 · 三合派、飛星四化派與中州派</a></li>
+</ul>
+</details>
+</section>
 </main>
 <footer class="wrap">
 <span><span id="credit">💌 Fate Drop · made by <a href="mailto:jack.firewoods2026@gmail.com">DJ Jake</a> from</span> <span lang="zh-Hans">火森林</span></span>
 <img src="assets/fire-five-woods.png" alt="火木木木木木" lang="zh-Hans" width="600" height="200">
+<a id="privacy" href="privacy.html">Privacy Policy</a>
 </footer>
 </body>
 </html>
