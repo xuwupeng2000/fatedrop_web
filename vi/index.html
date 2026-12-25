@@ -36,13 +36,6 @@ header { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid #6b7f8c; border-radius: .45rem; padding: .3rem .5rem; }
 .brand { display: inline-flex; align-items: center; gap: .9rem; font-weight: 700; font-size: 1.375rem; }
 .brand img { border-radius: .65rem; box-shadow: 0 5px 12px #16293a29; }
-.celebrity { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(.85rem, 5vw, 3rem); align-items: center; padding-block: clamp(1.5rem, 4vw, 3rem); }
-.celebrity[hidden] { display: none; }
-.celebrity h2 { font-size: clamp(1.3rem, 3.5vw, 3rem); }
-.celebrity p { margin: .55rem 0; }
-.celebrity-chart { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.16rem, 1vw, .65rem); text-align: center; }
-.celebrity-pillar { min-width: 0; display: grid; align-content: start; gap: .25rem; font-size: clamp(.64rem, 1.6vw, .85rem); }
-.celebrity-pillar img { display: block; width: 100%; aspect-ratio: .78; object-fit: contain; border-radius: .28rem; }
 .hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(2rem,7vw,6rem); padding-block: 2rem; }
 h1,h2 { font-family: Georgia,serif; line-height: 1.06; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: anywhere; margin: 0; }
 h1 { font-size: clamp(2.25rem,4.6vw,4rem); }
@@ -72,7 +65,6 @@ footer img { width: 10rem; height: auto; max-width: 100%; }
 @media (max-width: 47.999rem) { .hero,.steps { grid-template-columns: 1fr; } }
 :lang(th):is(h1,h2), :lang(vi):is(h1,h2) { line-height: 1.3; letter-spacing: normal; overflow-wrap: anywhere; }
 @media (max-width: 32rem) {
-  .celebrity:lang(vi), .celebrity:lang(th) { grid-template-columns: 1fr; }
 }
 .zi-history { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #bcced7; }
 .history p { max-width: 76ch; }
@@ -93,6 +85,34 @@ summary { cursor: pointer; color: #244e67; }
 .check-steps li { margin-block: .9rem; padding-inline-start: .3rem; }
 .check-steps p { margin: .15rem 0 0; }
 blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-radius: .55rem; }
+.reading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; padding-block: clamp(2rem, 5vw, 4rem); }
+.palaces { display: grid; grid-template: repeat(4, 1fr) / repeat(4, minmax(0, 1fr)); aspect-ratio: 1; border: 1px solid #a57c52; outline: 1px solid #c9ab86; outline-offset: 3px; background: #fcf5ed; font-family: "Songti SC", "Songti TC", "Noto Serif CJK SC", serif; }
+.palace { position: relative; display: grid; place-content: center; gap: .3rem; text-align: center; border: 1px solid #c9ab86; font-size: clamp(.78rem, 3.4vw, 1rem); line-height: 1.25; }
+.palace b { display: block; font-size: 1.12em; }
+.palace.linked { background: #f7e6d8; }
+.palace.focus { background: #f1d5cb; box-shadow: inset 0 0 0 2px #a93e2a; }
+.palace i, .read-points li::before { display: grid; width: 1.5rem; height: 1.5rem; place-items: center; border-radius: 50%; background: #8c4026; color: white; font: 700 .8rem/1 system-ui, sans-serif; }
+.palace i { position: absolute; top: .25rem; left: .25rem; width: 1.15rem; height: 1.15rem; font-size: .68rem; }
+.palace-center { grid-area: 2 / 2 / 4 / 4; display: grid; place-content: center; gap: .35rem; text-align: center; font-size: clamp(.85rem, 3.6vw, 1.1rem); }
+.palace-center b { font-size: 1.5em; }
+.read-points { list-style: none; padding: 0; counter-reset: point; }
+.read-points li { position: relative; margin-block: .9rem; padding-inline-start: 2.2rem; counter-increment: point; }
+.read-points li::before { content: counter(point); position: absolute; inset: .1rem auto auto 0; }
+.read-points p { margin: .15rem 0 0; }
+@media (max-width: 760px) { .reading { grid-template-columns: 1fr; } }
+@media (min-width: 761px) {
+  .walkthrough { row-gap: 0; }
+  .walkthrough > * { grid-column: 2; }
+  .walkthrough .palaces { grid-column: 1; grid-row: 1 / span 2; }
+}
+.traits { list-style: none; padding: 0; }
+.traits li { margin-block: .8rem; }
+.traits p { margin: .1rem 0 0; }
+.pillars-figure { margin: 0; padding: clamp(1rem, 4vw, 2rem); background: #f3ebe0; border-radius: 1rem; text-align: center; }
+.pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.4rem, 2vw, .9rem); }
+.pillar { display: grid; gap: .5rem; padding: 1rem .2rem 1.2rem; background: #fcf5ed; border-block: 4px solid #a57c52; font-size: .85rem; }
+.pillar b { font: 700 clamp(2.1rem, 9vw, 3.4rem)/1.2 "Songti SC", "Songti TC", "Noto Serif CJK SC", serif; }
+.pillar.self b:first-of-type { color: #a93e2a; }
 </style>
 </head>
 <body>
@@ -118,19 +138,71 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <li><strong>Viết câu lệnh hay không dễ.</strong><p>Phải nêu rõ trường phái, đại vận và lưu niên. Hỏi chung chung thì câu trả lời cũng chung chung.</p></li>
 </ul>
 <p id="purpose" class="lede">Vì vậy, mình tạo ra Fate Drop. Ứng dụng lập lá số Bát Tự hoặc Tử Vi trên iPhone, rồi soạn câu lệnh theo câu hỏi và trường phái bạn chọn. Bạn chỉ cần sao chép và dán vào AI mình thích.</p>
-<p id="schools">Bát Tự · Tử Bình, Manh phái, Cách cục</p>
 <p id="disclaimer" class="muted">Xem để tham khảo thôi nhé. Đừng vội nghỉ việc chỉ vì một lá số!</p>
 </div>
 <figure><img id="bazi-screen" src="../assets/screens/bazi-vi.webp" fetchpriority="high" alt="Lá số Bát Tự với Tứ Trụ và phân bố Ngũ hành" width="804" height="1748"><figcaption id="caption">Fate Drop trên iPhone · Hồ sơ mẫu</figcaption></figure>
 </section>
-<section class="hero ziwei wrap" aria-labelledby="ziwei">
+<section class="reading wrap" aria-labelledby="baziTitle">
 <div>
-<h2 id="ziwei">Tử Vi</h2>
-<p id="question">“Năm nay có nên đổi việc không?” Hãy chạm vào cung Quan Lộc (官禄) trên lá số 12 cung. Mỗi trường phái có một cách tiếp cận riêng.</p>
+<h2 id="baziTitle">Bát Tự là gì?</h2>
+<p id="baziIntro">Bát Tự ghi năm, tháng, ngày và giờ sinh thành bốn trụ, mỗi trụ hai chữ Hán, tổng cộng tám chữ. Cách xem này dựa vào mối quan hệ giữa tám chữ, hợp để hiểu tính cách tổng thể và những lúc thăng trầm qua từng năm.</p>
+<ul class="traits" id="baziPoints">
+<li><strong>Tứ Trụ</strong><p>Năm, tháng, ngày, giờ, mỗi mốc một trụ. Bên trên là thiên can, bên dưới là địa chi.</p></li>
+<li><strong>Nhật chủ</strong><p>Chữ bên trên của trụ ngày đại diện cho bạn. Bảy chữ còn lại đều được xem xoay quanh chữ này.</p></li>
+<li><strong>Ngũ hành</strong><p>Mỗi chữ mang một hành: Mộc, Hỏa, Thổ, Kim hoặc Thủy. Cần xem hành nào nhiều, hành nào ít và chúng sinh khắc ra sao.</p></li>
+</ul>
+<p id="schools">Bát Tự · Tử Bình, Manh phái, Cách cục</p>
+</div>
+<figure class="pillars-figure"><div class="pillars" role="img" aria-label="Lá số Bát Tự với Tứ Trụ và phân bố Ngũ hành">
+<div class="pillar"><span>Năm</span><b lang="zh">庚</b><b lang="zh">午</b></div>
+<div class="pillar"><span>Tháng</span><b lang="zh">壬</b><b lang="zh">午</b></div>
+<div class="pillar self"><span>Ngày</span><b lang="zh">辛</b><b lang="zh">亥</b></div>
+<div class="pillar"><span>Giờ</span><b lang="zh">乙</b><b lang="zh">未</b></div>
+</div><figcaption id="baziExample">Trong hồ sơ mẫu, nhật chủ là “Tân” (辛), thuộc hành Kim.</figcaption></figure>
+</section>
+<section class="hero ziwei wrap" aria-labelledby="ziTitle">
+<div>
+<h2 id="ziTitle">Tử Vi Đẩu Số là gì?</h2>
+<p id="ziIntro">Tử Vi cũng dùng ngày giờ sinh nhưng lập ra lá số gồm mười hai ô. Cuộc sống được chia thành mười hai mặt, nên hợp với những câu hỏi cụ thể như công việc, tình cảm hay tiền bạc.</p>
+<ul class="traits" id="ziPoints">
+<li><strong>Mười hai cung</strong><p>Mệnh, Phu Thê, Tài Bạch, Quan Lộc… Mỗi cung ứng với một mặt của cuộc sống.</p></li>
+<li><strong>Các sao</strong><p>Mười bốn chính tinh như Tử Vi, Thiên Cơ, Thái Dương nằm rải ở các cung. Mỗi sao có tính cách riêng.</p></li>
+<li><strong>Tứ Hóa</strong><p>Hóa Lộc, Hóa Quyền, Hóa Khoa, Hóa Kỵ cho biết chỗ nào thuận, chỗ nào phải dốc sức, chỗ nào được ghi nhận và chỗ nào dễ vướng mắc.</p></li>
+</ul>
 <p id="methods">Tam hợp xét các cung tam phương tứ chính. Trung Châu xem cách các sao kết hợp. Phi tinh theo dõi Tứ Hóa từ cung này sang cung khác.</p>
-<p id="compare">Sao chép câu lệnh rồi dán vào ứng dụng AI bạn thích. Thử đổi trường phái và so sánh căn cứ của từng lời luận giải.</p>
 </div>
 <figure><img id="ziwei-screen" src="../assets/screens/ziwei-vi.webp" loading="lazy" alt="Lá số Tử Vi với 12 cung và các sao" width="804" height="1748"></figure>
+</section>
+<section class="reading walkthrough wrap" aria-labelledby="readTitle">
+<div>
+<h2 id="readTitle">Đọc lá số Tử Vi như thế nào?</h2>
+<p id="readIntro">Đây là lá số của hồ sơ mẫu, với câu hỏi về công việc. Mỗi ô là một cung, ứng với một mặt của cuộc sống, bên dưới tên cung là chính tinh. Hãy bắt đầu từ cung Quan Lộc rồi đối chiếu ba cung liên quan. Cách xem này gọi là “tam phương tứ chính”.</p>
+</div>
+<div class="palaces" role="img" aria-label="Lá số Tử Vi với 12 cung và các sao" lang="zh-Hans">
+<div class="palace" style="grid-area: 1 / 1"><span>迁移</span><b>太阳</b></div>
+<div class="palace" style="grid-area: 1 / 2"><span>疾厄</span><b>破军</b></div>
+<div class="palace linked" style="grid-area: 1 / 3"><i>3</i><span>财帛</span><b>天机</b></div>
+<div class="palace" style="grid-area: 1 / 4"><span>子女</span><b>紫微<br>天府</b></div>
+<div class="palace" style="grid-area: 2 / 1"><span>仆役</span><b>武曲</b></div>
+<div class="palace linked" style="grid-area: 2 / 4"><i>4</i><span>夫妻</span><b>太阴</b></div>
+<div class="palace focus" style="grid-area: 3 / 1"><i>1</i><span>官禄</span><b>天同</b></div>
+<div class="palace" style="grid-area: 3 / 4"><span>兄弟</span><b>贪狼</b></div>
+<div class="palace" style="grid-area: 4 / 1"><span>田宅</span><b>七杀</b></div>
+<div class="palace" style="grid-area: 4 / 2"><span>福德</span><b>天梁</b></div>
+<div class="palace" style="grid-area: 4 / 3"><span>父母</span><b>廉贞<br>天相</b></div>
+<div class="palace linked" style="grid-area: 4 / 4"><i>2</i><span>命宫</span><b>巨门</b></div>
+<div class="palace-center"><span>命宫</span><b>巨门</b><span>土五局</span></div>
+</div>
+<div>
+<ol class="read-points" id="readPoints">
+<li><strong>Cung Quan Lộc (官禄) · Thiên Đồng (天同)</strong><p>Xem công việc, sự nghiệp. Thiên Đồng ôn hòa, ưa ổn định, theo truyền thống hợp với môi trường cộng tác và nhịp độ đều đặn.</p></li>
+<li><strong>Cung Mệnh (命宫) · Cự Môn (巨门)</strong><p>Xem tính cách gốc. Cự Môn gắn với tài ăn nói và thói quen tìm hiểu đến cùng, nên hay giải quyết việc bằng cách nói, hỏi và phân tích.</p></li>
+<li><strong>Cung Tài Bạch (财帛) · Thiên Cơ (天机)</strong><p>Xem cách kiếm tiền. Thiên Cơ chủ về suy nghĩ và thay đổi: tiền đến từ ý tưởng, kế hoạch, và nguồn thu có thể hay đổi.</p></li>
+<li><strong>Cung Phu Thê (夫妻) · Thái Âm (太阴)</strong><p>Nằm đối diện Quan Lộc, cho thấy bạn đời và gia đình ảnh hưởng đến công việc ra sao. Thái Âm tinh tế, nên khi đổi việc sẽ để ý đến cảm nhận của người nhà.</p></li>
+</ol>
+<p id="readNote">Đây mới chỉ là bước đầu. Muốn luận giải đầy đủ còn phải xem phụ tinh, Tứ Hóa và đại hạn. Fate Drop đưa tất cả dữ liệu này vào câu lệnh.</p>
+<p id="compare">Sao chép câu lệnh rồi dán vào ứng dụng AI bạn thích. Thử đổi trường phái và so sánh căn cứ của từng lời luận giải.</p>
+</div>
 </section>
 <section class="wrap">
 <h2 id="guide">Khám phá lá số cùng AI</h2>
@@ -151,20 +223,8 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <p id="checksNote">Đúng cả ba việc vẫn có thể là trùng hợp, không chứng minh được AI đoán được tương lai. Cứ xem như một phép thử cho vui nhé.</p>
 <p id="limits" class="muted">Bát Tự và Tử Vi là các môn mệnh lý truyền thống của Trung Hoa, không phải tôn giáo và không đòi hỏi tín ngưỡng nào. Độ chính xác có hạn, chỉ dùng để tham khảo và giải trí.</p>
 </div></section>
-<section class="celebrity wrap" aria-labelledby="celebrity-name">
-<div class="celebrity-chart" id="celebrity-chart">
-<div class="celebrity-pillar"><span>Năm</span><img src="../assets/charts/stem-ji.webp" alt="己" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-hai.webp" alt="亥" lang="zh" width="173" height="221" loading="lazy"></div>
-<div class="celebrity-pillar"><span>Tháng</span><img src="../assets/charts/stem-xin.webp" alt="辛" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-wei.webp" alt="未" lang="zh" width="173" height="221" loading="lazy"></div>
-<div class="celebrity-pillar"><span>Ngày</span><img src="../assets/charts/stem-geng.webp" alt="庚" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-yin.webp" alt="寅" lang="zh" width="173" height="221" loading="lazy"></div>
-<div class="celebrity-pillar"><span>Giờ</span><img src="../assets/charts/stem-geng.webp" alt="庚" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-chen.webp" alt="辰" lang="zh" width="173" height="221" loading="lazy"></div>
-</div>
-<div>
-<h2 id="celebrity-name">Ernest Hemingway</h2>
-<p id="celebrity-bio">Tác giả Ông già và biển cả. Câu văn ngắn, sóng biển lớn.</p>
-</div>
-</section>
 <section class="history" aria-labelledby="history-title"><div class="wrap">
-<h2 id="history-title">Bát Tự Tử Bình là gì?</h2>
+<h2 id="history-title">Bát Tự bắt nguồn từ đâu?</h2>
 <p id="origins">Khoảng 1.000 năm trước, vào thời Tống ở Trung Quốc, một phương pháp thường gắn với tên tuổi Từ Tử Bình dùng bốn mốc thời gian sinh là năm, tháng, ngày và giờ. Mỗi mốc được viết bằng hai chữ Hán, ghép lại thành tám chữ, gọi là Bát Tự.</p>
 <p id="legacy">Người xưa dùng Bát Tự để tìm hiểu cuộc đời và vận may. Nghìn năm sau, chúng ta vẫn hỏi chuyện tình duyên, chỉ khác là giờ có nhóm chat để kể cho nhau nghe.</p>
 <p><a id="source" href="https://ctext.org/wiki.pl?chapter=714361&amp;if=en&amp;remap=gb">Xem mục thư tịch cổ</a></p>

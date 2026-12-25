@@ -36,13 +36,6 @@ header { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid #6b7f8c; border-radius: .45rem; padding: .3rem .5rem; }
 .brand { display: inline-flex; align-items: center; gap: .9rem; font-weight: 700; font-size: 1.375rem; }
 .brand img { border-radius: .65rem; box-shadow: 0 5px 12px #16293a29; }
-.celebrity { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(.85rem, 5vw, 3rem); align-items: center; padding-block: clamp(1.5rem, 4vw, 3rem); }
-.celebrity[hidden] { display: none; }
-.celebrity h2 { font-size: clamp(1.3rem, 3.5vw, 3rem); }
-.celebrity p { margin: .55rem 0; }
-.celebrity-chart { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.16rem, 1vw, .65rem); text-align: center; }
-.celebrity-pillar { min-width: 0; display: grid; align-content: start; gap: .25rem; font-size: clamp(.64rem, 1.6vw, .85rem); }
-.celebrity-pillar img { display: block; width: 100%; aspect-ratio: .78; object-fit: contain; border-radius: .28rem; }
 .hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(2rem,7vw,6rem); padding-block: 2rem; }
 h1,h2 { font-family: Georgia,serif; line-height: 1.06; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: anywhere; margin: 0; }
 h1 { font-size: clamp(2.25rem,4.6vw,4rem); }
@@ -72,7 +65,6 @@ footer img { width: 10rem; height: auto; max-width: 100%; }
 @media (max-width: 47.999rem) { .hero,.steps { grid-template-columns: 1fr; } }
 :lang(th):is(h1,h2), :lang(vi):is(h1,h2) { line-height: 1.3; letter-spacing: normal; overflow-wrap: anywhere; }
 @media (max-width: 32rem) {
-  .celebrity:lang(vi), .celebrity:lang(th) { grid-template-columns: 1fr; }
 }
 .zi-history { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #bcced7; }
 .history p { max-width: 76ch; }
@@ -93,6 +85,34 @@ summary { cursor: pointer; color: #244e67; }
 .check-steps li { margin-block: .9rem; padding-inline-start: .3rem; }
 .check-steps p { margin: .15rem 0 0; }
 blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-radius: .55rem; }
+.reading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; padding-block: clamp(2rem, 5vw, 4rem); }
+.palaces { display: grid; grid-template: repeat(4, 1fr) / repeat(4, minmax(0, 1fr)); aspect-ratio: 1; border: 1px solid #a57c52; outline: 1px solid #c9ab86; outline-offset: 3px; background: #fcf5ed; font-family: "Songti SC", "Songti TC", "Noto Serif CJK SC", serif; }
+.palace { position: relative; display: grid; place-content: center; gap: .3rem; text-align: center; border: 1px solid #c9ab86; font-size: clamp(.78rem, 3.4vw, 1rem); line-height: 1.25; }
+.palace b { display: block; font-size: 1.12em; }
+.palace.linked { background: #f7e6d8; }
+.palace.focus { background: #f1d5cb; box-shadow: inset 0 0 0 2px #a93e2a; }
+.palace i, .read-points li::before { display: grid; width: 1.5rem; height: 1.5rem; place-items: center; border-radius: 50%; background: #8c4026; color: white; font: 700 .8rem/1 system-ui, sans-serif; }
+.palace i { position: absolute; top: .25rem; left: .25rem; width: 1.15rem; height: 1.15rem; font-size: .68rem; }
+.palace-center { grid-area: 2 / 2 / 4 / 4; display: grid; place-content: center; gap: .35rem; text-align: center; font-size: clamp(.85rem, 3.6vw, 1.1rem); }
+.palace-center b { font-size: 1.5em; }
+.read-points { list-style: none; padding: 0; counter-reset: point; }
+.read-points li { position: relative; margin-block: .9rem; padding-inline-start: 2.2rem; counter-increment: point; }
+.read-points li::before { content: counter(point); position: absolute; inset: .1rem auto auto 0; }
+.read-points p { margin: .15rem 0 0; }
+@media (max-width: 760px) { .reading { grid-template-columns: 1fr; } }
+@media (min-width: 761px) {
+  .walkthrough { row-gap: 0; }
+  .walkthrough > * { grid-column: 2; }
+  .walkthrough .palaces { grid-column: 1; grid-row: 1 / span 2; }
+}
+.traits { list-style: none; padding: 0; }
+.traits li { margin-block: .8rem; }
+.traits p { margin: .1rem 0 0; }
+.pillars-figure { margin: 0; padding: clamp(1rem, 4vw, 2rem); background: #f3ebe0; border-radius: 1rem; text-align: center; }
+.pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.4rem, 2vw, .9rem); }
+.pillar { display: grid; gap: .5rem; padding: 1rem .2rem 1.2rem; background: #fcf5ed; border-block: 4px solid #a57c52; font-size: .85rem; }
+.pillar b { font: 700 clamp(2.1rem, 9vw, 3.4rem)/1.2 "Songti SC", "Songti TC", "Noto Serif CJK SC", serif; }
+.pillar.self b:first-of-type { color: #a93e2a; }
 </style>
 </head>
 <body>
@@ -118,19 +138,71 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <li><strong>プロンプトを書くのが難しい。</strong><p>流派、大運、流年まで伝える必要があります。質問があいまいだと、答えもぼんやりします。</p></li>
 </ul>
 <p id="purpose" class="lede">そこで Fate Drop を作りました。iPhone で四柱推命の命式や紫微斗数の命盤を作成し、相談内容と流派に合わせたプロンプトを用意します。あとはコピーして、いつもの AI に貼り付けるだけです。</p>
-<p id="schools">四柱推命 · 子平、盲派、格局</p>
 <p id="disclaimer" class="muted">占いは気楽にお楽しみください。命式だけを見て、勢いで退職するのはお待ちください。</p>
 </div>
 <figure><img id="bazi-screen" src="../assets/screens/bazi-ja.webp" fetchpriority="high" alt="四柱推命の命式と五行の分布" width="804" height="1748"><figcaption id="caption">iPhone 版 Fate Drop · サンプルプロフィール</figcaption></figure>
 </section>
-<section class="hero ziwei wrap" aria-labelledby="ziwei">
+<section class="reading wrap" aria-labelledby="baziTitle">
 <div>
-<h2 id="ziwei">紫微斗数</h2>
-<p id="question">「今年は転職に向いている？」十二宮の中から官禄をタップしてみましょう。仕事を表す宮です。同じ問いでも、流派によって着眼点が変わります。</p>
+<h2 id="baziTitle">四柱推命（八字）とは？</h2>
+<p id="baziIntro">生まれた年・月・日・時刻を、それぞれ漢字二文字の「柱」で表します。四つの柱で、合わせて八文字。文字どうしの関係から、全体的な性格や、年ごとの運の波を読むのに向いています。</p>
+<ul class="traits" id="baziPoints">
+<li><strong>四柱</strong><p>年・月・日・時の四本の柱です。上が天干、下が地支です。</p></li>
+<li><strong>日主</strong><p>日柱の上の文字があなた自身を表します。残りの七文字は、これを中心に読みます。</p></li>
+<li><strong>五行</strong><p>どの文字にも木・火・土・金・水があります。その多さや、助け合い、抑え合う関係を見ます。</p></li>
+</ul>
+<p id="schools">四柱推命 · 子平、盲派、格局</p>
+</div>
+<figure class="pillars-figure"><div class="pillars" role="img" aria-label="四柱推命の命式と五行の分布">
+<div class="pillar"><span>年柱</span><b lang="zh">庚</b><b lang="zh">午</b></div>
+<div class="pillar"><span>月柱</span><b lang="zh">壬</b><b lang="zh">午</b></div>
+<div class="pillar self"><span>日柱</span><b lang="zh">辛</b><b lang="zh">亥</b></div>
+<div class="pillar"><span>時柱</span><b lang="zh">乙</b><b lang="zh">未</b></div>
+</div><figcaption id="baziExample">サンプルの日主は「辛」、五行では金にあたります。</figcaption></figure>
+</section>
+<section class="hero ziwei wrap" aria-labelledby="ziTitle">
+<div>
+<h2 id="ziTitle">紫微斗数とは？</h2>
+<p id="ziIntro">同じく生まれた日時を使いますが、こちらは十二のマスに分かれた命盤を作ります。人生を十二の分野に分けて見るので、仕事、恋愛、お金など、具体的な質問に向いています。</p>
+<ul class="traits" id="ziPoints">
+<li><strong>十二宮</strong><p>命宮、夫妻宮、財帛宮、官禄宮など、それぞれが人生の一分野を表します。</p></li>
+<li><strong>星</strong><p>紫微、天機、太陽など十四の主星が各宮に入ります。星ごとに個性があります。</p></li>
+<li><strong>四化</strong><p>化禄・化権・化科・化忌。順調なところ、力が入るところ、評価されるところ、つまずきやすいところを示します。</p></li>
+</ul>
 <p id="methods">三合派は三方四正、中州派は星の組み合わせ、飛星派は四化がどの宮からどの宮へ飛ぶかに注目します。</p>
-<p id="compare">プロンプトをコピーして、いつもの AI に貼り付けます。流派を変えてもう一度聞くと、解釈の根拠を比べられます。</p>
 </div>
 <figure><img id="ziwei-screen" src="../assets/screens/ziwei-ja.webp" loading="lazy" alt="十二宮と星を示す紫微斗数の命盤" width="804" height="1748"></figure>
+</section>
+<section class="reading walkthrough wrap" aria-labelledby="readTitle">
+<div>
+<h2 id="readTitle">紫微斗数の命盤はどう読む？</h2>
+<p id="readIntro">サンプルの命盤で、仕事について見てみましょう。一つひとつのマスが「宮」で、人生の一分野を表します。宮の名前の下にあるのが主星です。まず官禄宮を見て、関わりの深い三つの宮と照らし合わせます。これが「三方四正」です。</p>
+</div>
+<div class="palaces" role="img" aria-label="十二宮と星を示す紫微斗数の命盤" lang="zh-Hans">
+<div class="palace" style="grid-area: 1 / 1"><span>迁移</span><b>太阳</b></div>
+<div class="palace" style="grid-area: 1 / 2"><span>疾厄</span><b>破军</b></div>
+<div class="palace linked" style="grid-area: 1 / 3"><i>3</i><span>财帛</span><b>天机</b></div>
+<div class="palace" style="grid-area: 1 / 4"><span>子女</span><b>紫微<br>天府</b></div>
+<div class="palace" style="grid-area: 2 / 1"><span>仆役</span><b>武曲</b></div>
+<div class="palace linked" style="grid-area: 2 / 4"><i>4</i><span>夫妻</span><b>太阴</b></div>
+<div class="palace focus" style="grid-area: 3 / 1"><i>1</i><span>官禄</span><b>天同</b></div>
+<div class="palace" style="grid-area: 3 / 4"><span>兄弟</span><b>贪狼</b></div>
+<div class="palace" style="grid-area: 4 / 1"><span>田宅</span><b>七杀</b></div>
+<div class="palace" style="grid-area: 4 / 2"><span>福德</span><b>天梁</b></div>
+<div class="palace" style="grid-area: 4 / 3"><span>父母</span><b>廉贞<br>天相</b></div>
+<div class="palace linked" style="grid-area: 4 / 4"><i>2</i><span>命宫</span><b>巨门</b></div>
+<div class="palace-center"><span>命宫</span><b>巨门</b><span>土五局</span></div>
+</div>
+<div>
+<ol class="read-points" id="readPoints">
+<li><strong>官禄宮（官禄）· 天同</strong><p>仕事を表す宮です。天同は穏やかさを好む星で、協力しながら安定したペースで働く環境が合うとされます。</p></li>
+<li><strong>命宮（命宫）· 巨門</strong><p>性格の土台を表します。巨門は話すことや探究心と関わる星で、話し、尋ね、分析しながら物事を進めます。</p></li>
+<li><strong>財帛宮（财帛）· 天機</strong><p>お金の得方を表します。天機は思考と変化の星で、アイデアや企画が収入につながりやすく、その形も変わりやすいとされます。</p></li>
+<li><strong>夫妻宮（夫妻）· 太陰</strong><p>官禄宮の向かいにあり、パートナーや家庭が仕事に与える影響を見ます。太陰は細やかな星で、転職のときも家族の気持ちを大切にします。</p></li>
+</ol>
+<p id="readNote">これは読み方の第一歩です。本格的な鑑定では、補助的な星、四化、大限も見ます。Fate Drop はこれらのデータもすべてプロンプトに書き込みます。</p>
+<p id="compare">プロンプトをコピーして、いつもの AI に貼り付けます。流派を変えてもう一度聞くと、解釈の根拠を比べられます。</p>
+</div>
 </section>
 <section class="wrap">
 <h2 id="guide">AI とちょっと不思議な話をしよう</h2>
@@ -151,20 +223,8 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <p id="checksNote">三つとも当たっても、偶然かもしれません。未来を予測できる証明にはならないので、遊び感覚でお楽しみください。</p>
 <p id="limits" class="muted">四柱推命と紫微斗数は、生まれた日時をもとに読み解く中国の伝統的な占術です。宗教ではなく、信仰も必要ありません。精度には限界があります。参考や娯楽の範囲でお楽しみください。</p>
 </div></section>
-<section class="celebrity wrap" aria-labelledby="celebrity-name">
-<div class="celebrity-chart" id="celebrity-chart">
-<div class="celebrity-pillar"><span>年柱</span><img src="../assets/charts/stem-gui.webp" alt="癸" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-you.webp" alt="酉" lang="zh" width="173" height="221" loading="lazy"></div>
-<div class="celebrity-pillar"><span>月柱</span><img src="../assets/charts/stem-jia.webp" alt="甲" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-yin.webp" alt="寅" lang="zh" width="173" height="221" loading="lazy"></div>
-<div class="celebrity-pillar"><span>日柱</span><img src="../assets/charts/stem-yi.webp" alt="乙" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-mao.webp" alt="卯" lang="zh" width="173" height="221" loading="lazy"></div>
-<div class="celebrity-pillar"><span>時柱</span><img src="../assets/charts/stem-bing.webp" alt="丙" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-xu.webp" alt="戌" lang="zh" width="173" height="221" loading="lazy"></div>
-</div>
-<div>
-<h2 id="celebrity-name">オノ・ヨーコ</h2>
-<p id="celebrity-bio">音楽も現代アートも、遊び心いっぱいのアーティスト。</p>
-</div>
-</section>
 <section class="history" aria-labelledby="history-title"><div class="wrap">
-<h2 id="history-title">子平八字とは？</h2>
+<h2 id="history-title">四柱推命はどこから来たの？</h2>
 <p id="origins">今から約千年前、中国の宋のころ。徐子平にゆかりがあるとされる占いでは、生まれた年・月・日・時刻を使いました。それぞれ漢字二文字で表すので、合わせて八文字。それが「八字」です。</p>
 <p id="legacy">昔の人は、これで人生や運の流れを読み取ろうとしました。千年たっても恋愛のことが気になるのは同じ。変わったのは、グループチャットで話すようになったことくらいかもしれません。</p>
 <p><a id="source" href="https://ctext.org/wiki.pl?chapter=714361&amp;if=en&amp;remap=gb">歴史資料の目録を読む</a></p>

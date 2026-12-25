@@ -36,13 +36,6 @@ header { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid #6b7f8c; border-radius: .45rem; padding: .3rem .5rem; }
 .brand { display: inline-flex; align-items: center; gap: .9rem; font-weight: 700; font-size: 1.375rem; }
 .brand img { border-radius: .65rem; box-shadow: 0 5px 12px #16293a29; }
-.celebrity { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(.85rem, 5vw, 3rem); align-items: center; padding-block: clamp(1.5rem, 4vw, 3rem); }
-.celebrity[hidden] { display: none; }
-.celebrity h2 { font-size: clamp(1.3rem, 3.5vw, 3rem); }
-.celebrity p { margin: .55rem 0; }
-.celebrity-chart { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.16rem, 1vw, .65rem); text-align: center; }
-.celebrity-pillar { min-width: 0; display: grid; align-content: start; gap: .25rem; font-size: clamp(.64rem, 1.6vw, .85rem); }
-.celebrity-pillar img { display: block; width: 100%; aspect-ratio: .78; object-fit: contain; border-radius: .28rem; }
 .hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(2rem,7vw,6rem); padding-block: 2rem; }
 h1,h2 { font-family: Georgia,serif; line-height: 1.06; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: anywhere; margin: 0; }
 h1 { font-size: clamp(2.25rem,4.6vw,4rem); }
@@ -72,7 +65,6 @@ footer img { width: 10rem; height: auto; max-width: 100%; }
 @media (max-width: 47.999rem) { .hero,.steps { grid-template-columns: 1fr; } }
 :lang(th):is(h1,h2), :lang(vi):is(h1,h2) { line-height: 1.3; letter-spacing: normal; overflow-wrap: anywhere; }
 @media (max-width: 32rem) {
-  .celebrity:lang(vi), .celebrity:lang(th) { grid-template-columns: 1fr; }
 }
 .zi-history { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #bcced7; }
 .history p { max-width: 76ch; }
@@ -93,6 +85,34 @@ summary { cursor: pointer; color: #244e67; }
 .check-steps li { margin-block: .9rem; padding-inline-start: .3rem; }
 .check-steps p { margin: .15rem 0 0; }
 blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-radius: .55rem; }
+.reading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; padding-block: clamp(2rem, 5vw, 4rem); }
+.palaces { display: grid; grid-template: repeat(4, 1fr) / repeat(4, minmax(0, 1fr)); aspect-ratio: 1; border: 1px solid #a57c52; outline: 1px solid #c9ab86; outline-offset: 3px; background: #fcf5ed; font-family: "Songti SC", "Songti TC", "Noto Serif CJK SC", serif; }
+.palace { position: relative; display: grid; place-content: center; gap: .3rem; text-align: center; border: 1px solid #c9ab86; font-size: clamp(.78rem, 3.4vw, 1rem); line-height: 1.25; }
+.palace b { display: block; font-size: 1.12em; }
+.palace.linked { background: #f7e6d8; }
+.palace.focus { background: #f1d5cb; box-shadow: inset 0 0 0 2px #a93e2a; }
+.palace i, .read-points li::before { display: grid; width: 1.5rem; height: 1.5rem; place-items: center; border-radius: 50%; background: #8c4026; color: white; font: 700 .8rem/1 system-ui, sans-serif; }
+.palace i { position: absolute; top: .25rem; left: .25rem; width: 1.15rem; height: 1.15rem; font-size: .68rem; }
+.palace-center { grid-area: 2 / 2 / 4 / 4; display: grid; place-content: center; gap: .35rem; text-align: center; font-size: clamp(.85rem, 3.6vw, 1.1rem); }
+.palace-center b { font-size: 1.5em; }
+.read-points { list-style: none; padding: 0; counter-reset: point; }
+.read-points li { position: relative; margin-block: .9rem; padding-inline-start: 2.2rem; counter-increment: point; }
+.read-points li::before { content: counter(point); position: absolute; inset: .1rem auto auto 0; }
+.read-points p { margin: .15rem 0 0; }
+@media (max-width: 760px) { .reading { grid-template-columns: 1fr; } }
+@media (min-width: 761px) {
+  .walkthrough { row-gap: 0; }
+  .walkthrough > * { grid-column: 2; }
+  .walkthrough .palaces { grid-column: 1; grid-row: 1 / span 2; }
+}
+.traits { list-style: none; padding: 0; }
+.traits li { margin-block: .8rem; }
+.traits p { margin: .1rem 0 0; }
+.pillars-figure { margin: 0; padding: clamp(1rem, 4vw, 2rem); background: #f3ebe0; border-radius: 1rem; text-align: center; }
+.pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.4rem, 2vw, .9rem); }
+.pillar { display: grid; gap: .5rem; padding: 1rem .2rem 1.2rem; background: #fcf5ed; border-block: 4px solid #a57c52; font-size: .85rem; }
+.pillar b { font: 700 clamp(2.1rem, 9vw, 3.4rem)/1.2 "Songti SC", "Songti TC", "Noto Serif CJK SC", serif; }
+.pillar.self b:first-of-type { color: #a93e2a; }
 </style>
 </head>
 <body>
@@ -118,19 +138,71 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <li><strong>พรอมต์ที่ดีเขียนยาก</strong><p>ต้องบอกทั้งสำนัก รอบดวงใหญ่ และดวงรายปี ถามกว้าง ๆ ก็ได้คำตอบกว้าง ๆ</p></li>
 </ul>
 <p id="purpose" class="lede">นี่คือเหตุผลที่ผมสร้าง Fate Drop แอปจะผูกดวงปาจื้อหรือจื่อเวยโต่วซู่บน iPhone แล้วเขียนพรอมต์ตามคำถามและสำนักที่คุณเลือก แค่คัดลอกไปวางใน AI ที่คุณชอบ</p>
-<p id="schools">ปาจื้อ · จื่อผิง หมางไพ่ เก๋อจวี๋</p>
 <p id="disclaimer" class="muted">อ่านไว้เป็นแนวทางนะ อย่าเพิ่งลาออกเพราะคำทำนายล่ะ!</p>
 </div>
 <figure><img id="bazi-screen" src="../assets/screens/bazi-th.webp" fetchpriority="high" alt="ผังดวงปาจื้อแสดงสี่เสาและสัดส่วนธาตุทั้งห้า" width="804" height="1748"><figcaption id="caption">Fate Drop บน iPhone · โปรไฟล์ตัวอย่าง</figcaption></figure>
 </section>
-<section class="hero ziwei wrap" aria-labelledby="ziwei">
+<section class="reading wrap" aria-labelledby="baziTitle">
 <div>
-<h2 id="ziwei">จื่อเวยโต่วซู่</h2>
-<p id="question">“ปีนี้ควรเปลี่ยนงานไหม” ลองแตะวังการงาน (官禄) ในผังดวง 12 วัง แล้วดูว่าแต่ละสำนักพิจารณาเรื่องนี้อย่างไร</p>
+<h2 id="baziTitle">ปาจื้อคืออะไร</h2>
+<p id="baziIntro">ปาจื้อเขียนปี เดือน วัน และยามเกิดเป็นสี่เสา เสาละสองอักษรจีน รวมแปดตัว แล้วอ่านความสัมพันธ์ระหว่างอักษรเหล่านี้ เหมาะกับการดูนิสัยโดยรวมและช่วงขึ้นลงของแต่ละปี</p>
+<ul class="traits" id="baziPoints">
+<li><strong>สี่เสา</strong><p>ปี เดือน วัน และยาม อย่างละหนึ่งเสา ตัวบนคือก้านฟ้า ตัวล่างคือกิ่งดิน</p></li>
+<li><strong>ดิถี</strong><p>อักษรตัวบนของเสาวันแทนตัวคุณเอง อีกเจ็ดตัวจะอ่านโดยยึดตัวนี้เป็นหลัก</p></li>
+<li><strong>ห้าธาตุ</strong><p>อักษรทุกตัวมีธาตุไม้ ไฟ ดิน ทอง หรือน้ำ ดูว่าธาตุใดมากน้อย และส่งเสริมหรือข่มกันอย่างไร</p></li>
+</ul>
+<p id="schools">ปาจื้อ · จื่อผิง หมางไพ่ เก๋อจวี๋</p>
+</div>
+<figure class="pillars-figure"><div class="pillars" role="img" aria-label="ผังดวงปาจื้อแสดงสี่เสาและสัดส่วนธาตุทั้งห้า">
+<div class="pillar"><span>ปี</span><b lang="zh">庚</b><b lang="zh">午</b></div>
+<div class="pillar"><span>เดือน</span><b lang="zh">壬</b><b lang="zh">午</b></div>
+<div class="pillar self"><span>วัน</span><b lang="zh">辛</b><b lang="zh">亥</b></div>
+<div class="pillar"><span>ยาม</span><b lang="zh">乙</b><b lang="zh">未</b></div>
+</div><figcaption id="baziExample">ในโปรไฟล์ตัวอย่าง ดิถีคือ 辛 ซึ่งเป็นธาตุทอง</figcaption></figure>
+</section>
+<section class="hero ziwei wrap" aria-labelledby="ziTitle">
+<div>
+<h2 id="ziTitle">จื่อเวยโต่วซู่คืออะไร</h2>
+<p id="ziIntro">จื่อเวยโต่วซู่ใช้เวลาเกิดเช่นกัน แต่ได้ผังดวงสิบสองช่อง แบ่งชีวิตออกเป็นสิบสองด้าน จึงเหมาะกับคำถามเฉพาะเรื่อง เช่น งาน ความรัก หรือการเงิน</p>
+<ul class="traits" id="ziPoints">
+<li><strong>สิบสองวัง</strong><p>วังชะตา คู่ครอง ทรัพย์ การงาน และอื่น ๆ แต่ละวังแทนชีวิตหนึ่งด้าน</p></li>
+<li><strong>ดวงดาว</strong><p>ดาวหลักสิบสี่ดวง เช่น จื่อเวย เทียนจี และไท่หยาง กระจายอยู่ตามวังต่าง ๆ แต่ละดวงมีนิสัยเฉพาะตัว</p></li>
+<li><strong>การแปรสภาพทั้งสี่</strong><p>ลู่ เฉวียน เคอ และจี้ บอกว่าเรื่องใดราบรื่น เรื่องใดต้องออกแรง เรื่องใดได้รับการยอมรับ และเรื่องใดอาจติดขัด</p></li>
+</ul>
 <p id="methods">ซานเหอพิจารณาวังที่สัมพันธ์กัน จงโจวดูการรวมกลุ่มของดาว ส่วนเฟยซิงติดตามการแปรสภาพทั้งสี่จากวังหนึ่งไปอีกวังหนึ่ง</p>
-<p id="compare">คัดลอกพรอมต์ไปวางในแอป AI ที่คุณชอบ ลองเปลี่ยนสำนักแล้วถามอีกครั้งเพื่อเปรียบเทียบเหตุผลของแต่ละคำทำนาย</p>
 </div>
 <figure><img id="ziwei-screen" src="../assets/screens/ziwei-th.webp" loading="lazy" alt="ผังดวงจื่อเวยโต่วซู่แสดง 12 วังและดวงดาว" width="804" height="1748"></figure>
+</section>
+<section class="reading walkthrough wrap" aria-labelledby="readTitle">
+<div>
+<h2 id="readTitle">ผังดวงจื่อเวยอ่านอย่างไร</h2>
+<p id="readIntro">นี่คือผังดวงของโปรไฟล์ตัวอย่าง โดยถามเรื่องงาน แต่ละช่องคือหนึ่งวัง แทนชีวิตหนึ่งด้าน ใต้ชื่อวังคือดาวหลัก เริ่มจากวังการงาน แล้วเทียบกับอีกสามวังที่เชื่อมโยงกัน</p>
+</div>
+<div class="palaces" role="img" aria-label="ผังดวงจื่อเวยโต่วซู่แสดง 12 วังและดวงดาว" lang="zh-Hans">
+<div class="palace" style="grid-area: 1 / 1"><span>迁移</span><b>太阳</b></div>
+<div class="palace" style="grid-area: 1 / 2"><span>疾厄</span><b>破军</b></div>
+<div class="palace linked" style="grid-area: 1 / 3"><i>3</i><span>财帛</span><b>天机</b></div>
+<div class="palace" style="grid-area: 1 / 4"><span>子女</span><b>紫微<br>天府</b></div>
+<div class="palace" style="grid-area: 2 / 1"><span>仆役</span><b>武曲</b></div>
+<div class="palace linked" style="grid-area: 2 / 4"><i>4</i><span>夫妻</span><b>太阴</b></div>
+<div class="palace focus" style="grid-area: 3 / 1"><i>1</i><span>官禄</span><b>天同</b></div>
+<div class="palace" style="grid-area: 3 / 4"><span>兄弟</span><b>贪狼</b></div>
+<div class="palace" style="grid-area: 4 / 1"><span>田宅</span><b>七杀</b></div>
+<div class="palace" style="grid-area: 4 / 2"><span>福德</span><b>天梁</b></div>
+<div class="palace" style="grid-area: 4 / 3"><span>父母</span><b>廉贞<br>天相</b></div>
+<div class="palace linked" style="grid-area: 4 / 4"><i>2</i><span>命宫</span><b>巨门</b></div>
+<div class="palace-center"><span>命宫</span><b>巨门</b><span>土五局</span></div>
+</div>
+<div>
+<ol class="read-points" id="readPoints">
+<li><strong>วังการงาน (官禄) · เทียนถง (天同)</strong><p>ดูเรื่องงานและอาชีพ เทียนถงเป็นดาวที่รักความกลมเกลียวและความมั่นคง ตามตำราจึงเหมาะกับงานที่ร่วมมือกันและมีจังหวะสม่ำเสมอ</p></li>
+<li><strong>วังชะตา (命宫) · จวี้เหมิน (巨门)</strong><p>ดูพื้นนิสัย จวี้เหมินเกี่ยวกับการพูดและการสืบค้นให้ถึงที่สุด จึงมักทำงานด้วยการพูดคุย ซักถาม และวิเคราะห์</p></li>
+<li><strong>วังทรัพย์ (财帛) · เทียนจี (天机)</strong><p>ดูวิธีหาเงิน เทียนจีหมายถึงความคิดและการเปลี่ยนแปลง รายได้มักมาจากไอเดียและการวางแผน และอาจเปลี่ยนที่มาอยู่บ่อย ๆ</p></li>
+<li><strong>วังคู่ครอง (夫妻) · ไท่อิน (太阴)</strong><p>อยู่ตรงข้ามวังการงาน ดูว่าคู่ครองและครอบครัวมีผลต่องานอย่างไร ไท่อินเป็นดาวที่ละเอียดอ่อน เวลาเปลี่ยนงานจึงคำนึงถึงความรู้สึกของคนในบ้าน</p></li>
+</ol>
+<p id="readNote">นี่เป็นเพียงก้าวแรก การอ่านดวงฉบับเต็มต้องดูดาวรอง การแปรสภาพทั้งสี่ และรอบสิบปีด้วย Fate Drop ใส่ข้อมูลทั้งหมดนี้ไว้ในพรอมต์แล้ว</p>
+<p id="compare">คัดลอกพรอมต์ไปวางในแอป AI ที่คุณชอบ ลองเปลี่ยนสำนักแล้วถามอีกครั้งเพื่อเปรียบเทียบเหตุผลของแต่ละคำทำนาย</p>
+</div>
 </section>
 <section class="wrap">
 <h2 id="guide">อ่านดวงกับ AI ได้ในสามขั้นตอน</h2>
@@ -151,20 +223,8 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <p id="checksNote">ถึงจะถูกทั้งสามเรื่องก็อาจเป็นเรื่องบังเอิญ ไม่ได้พิสูจน์ว่า AI ทำนายอนาคตได้ ลองเล่นเป็นการทดสอบสนุก ๆ ก็พอ</p>
 <p id="limits" class="muted">ปาจื้อและจื่อเวยโต่วซู่เป็นศาสตร์ดูดวงดั้งเดิมของจีน ไม่ใช่ศาสนา และไม่จำเป็นต้องมีความเชื่อใด ๆ ความแม่นยำมีจำกัด ใช้เพื่อประกอบการพิจารณาและความบันเทิงเท่านั้น</p>
 </div></section>
-<section class="celebrity wrap" aria-labelledby="celebrity-name">
-<div class="celebrity-chart" id="celebrity-chart">
-<div class="celebrity-pillar"><span>ปี</span><img src="../assets/charts/stem-ji.webp" alt="己" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-hai.webp" alt="亥" lang="zh" width="173" height="221" loading="lazy"></div>
-<div class="celebrity-pillar"><span>เดือน</span><img src="../assets/charts/stem-xin.webp" alt="辛" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-wei.webp" alt="未" lang="zh" width="173" height="221" loading="lazy"></div>
-<div class="celebrity-pillar"><span>วัน</span><img src="../assets/charts/stem-geng.webp" alt="庚" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-yin.webp" alt="寅" lang="zh" width="173" height="221" loading="lazy"></div>
-<div class="celebrity-pillar"><span>ยาม</span><img src="../assets/charts/stem-geng.webp" alt="庚" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-chen.webp" alt="辰" lang="zh" width="173" height="221" loading="lazy"></div>
-</div>
-<div>
-<h2 id="celebrity-name">Ernest Hemingway</h2>
-<p id="celebrity-bio">ผู้เขียนเฒ่าผจญทะเล ประโยคสั้น ๆ กับคลื่นลูกใหญ่</p>
-</div>
-</section>
 <section class="history" aria-labelledby="history-title"><div class="wrap">
-<h2 id="history-title">ปาจื้อแบบจื่อผิงคืออะไร</h2>
+<h2 id="history-title">ปาจื้อมาจากไหน</h2>
 <p id="origins">ราว 1,000 ปีก่อน ในสมัยราชวงศ์ซ่งของจีน มีวิธีพยากรณ์ที่เชื่อกันว่าสืบมาจากสวีจื่อผิง โดยใช้ปี เดือน วัน และยามเกิด แต่ละส่วนแทนด้วยอักษรจีนสองตัว รวมเป็นแปดตัว จึงเรียกว่า ปาจื้อ</p>
 <p id="legacy">คนสมัยก่อนใช้ปาจื้อดูแนวโน้มชีวิตและโชคชะตา พันปีผ่านไปเราก็ยังถามเรื่องความรักกันอยู่ แค่ย้ายมาคุยในแชตกลุ่มเท่านั้นเอง</p>
 <p><a id="source" href="https://ctext.org/wiki.pl?chapter=714361&amp;if=en&amp;remap=gb">ดูรายการเอกสารโบราณ</a></p>

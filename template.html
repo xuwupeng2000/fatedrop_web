@@ -36,13 +36,6 @@ header { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid #6b7f8c; border-radius: .45rem; padding: .3rem .5rem; }
 .brand { display: inline-flex; align-items: center; gap: .9rem; font-weight: 700; font-size: 1.375rem; }
 .brand img { border-radius: .65rem; box-shadow: 0 5px 12px #16293a29; }
-.celebrity { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(.85rem, 5vw, 3rem); align-items: center; padding-block: clamp(1.5rem, 4vw, 3rem); }
-.celebrity[hidden] { display: none; }
-.celebrity h2 { font-size: clamp(1.3rem, 3.5vw, 3rem); }
-.celebrity p { margin: .55rem 0; }
-.celebrity-chart { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.16rem, 1vw, .65rem); text-align: center; }
-.celebrity-pillar { min-width: 0; display: grid; align-content: start; gap: .25rem; font-size: clamp(.64rem, 1.6vw, .85rem); }
-.celebrity-pillar img { display: block; width: 100%; aspect-ratio: .78; object-fit: contain; border-radius: .28rem; }
 .hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(2rem,7vw,6rem); padding-block: 2rem; }
 h1,h2 { font-family: Georgia,serif; line-height: 1.06; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: anywhere; margin: 0; }
 h1 { font-size: clamp(2.25rem,4.6vw,4rem); }
@@ -72,7 +65,6 @@ footer img { width: 10rem; height: auto; max-width: 100%; }
 @media (max-width: 47.999rem) { .hero,.steps { grid-template-columns: 1fr; } }
 :lang(th):is(h1,h2), :lang(vi):is(h1,h2) { line-height: 1.3; letter-spacing: normal; overflow-wrap: anywhere; }
 @media (max-width: 32rem) {
-  .celebrity:lang(vi), .celebrity:lang(th) { grid-template-columns: 1fr; }
 }
 .zi-history { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #bcced7; }
 .history p { max-width: 76ch; }
@@ -93,6 +85,34 @@ summary { cursor: pointer; color: #244e67; }
 .check-steps li { margin-block: .9rem; padding-inline-start: .3rem; }
 .check-steps p { margin: .15rem 0 0; }
 blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-radius: .55rem; }
+.reading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; padding-block: clamp(2rem, 5vw, 4rem); }
+.palaces { display: grid; grid-template: repeat(4, 1fr) / repeat(4, minmax(0, 1fr)); aspect-ratio: 1; border: 1px solid #a57c52; outline: 1px solid #c9ab86; outline-offset: 3px; background: #fcf5ed; font-family: "Songti SC", "Songti TC", "Noto Serif CJK SC", serif; }
+.palace { position: relative; display: grid; place-content: center; gap: .3rem; text-align: center; border: 1px solid #c9ab86; font-size: clamp(.78rem, 3.4vw, 1rem); line-height: 1.25; }
+.palace b { display: block; font-size: 1.12em; }
+.palace.linked { background: #f7e6d8; }
+.palace.focus { background: #f1d5cb; box-shadow: inset 0 0 0 2px #a93e2a; }
+.palace i, .read-points li::before { display: grid; width: 1.5rem; height: 1.5rem; place-items: center; border-radius: 50%; background: #8c4026; color: white; font: 700 .8rem/1 system-ui, sans-serif; }
+.palace i { position: absolute; top: .25rem; left: .25rem; width: 1.15rem; height: 1.15rem; font-size: .68rem; }
+.palace-center { grid-area: 2 / 2 / 4 / 4; display: grid; place-content: center; gap: .35rem; text-align: center; font-size: clamp(.85rem, 3.6vw, 1.1rem); }
+.palace-center b { font-size: 1.5em; }
+.read-points { list-style: none; padding: 0; counter-reset: point; }
+.read-points li { position: relative; margin-block: .9rem; padding-inline-start: 2.2rem; counter-increment: point; }
+.read-points li::before { content: counter(point); position: absolute; inset: .1rem auto auto 0; }
+.read-points p { margin: .15rem 0 0; }
+@media (max-width: 760px) { .reading { grid-template-columns: 1fr; } }
+@media (min-width: 761px) {
+  .walkthrough { row-gap: 0; }
+  .walkthrough > * { grid-column: 2; }
+  .walkthrough .palaces { grid-column: 1; grid-row: 1 / span 2; }
+}
+.traits { list-style: none; padding: 0; }
+.traits li { margin-block: .8rem; }
+.traits p { margin: .1rem 0 0; }
+.pillars-figure { margin: 0; padding: clamp(1rem, 4vw, 2rem); background: #f3ebe0; border-radius: 1rem; text-align: center; }
+.pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.4rem, 2vw, .9rem); }
+.pillar { display: grid; gap: .5rem; padding: 1rem .2rem 1.2rem; background: #fcf5ed; border-block: 4px solid #a57c52; font-size: .85rem; }
+.pillar b { font: 700 clamp(2.1rem, 9vw, 3.4rem)/1.2 "Songti SC", "Songti TC", "Noto Serif CJK SC", serif; }
+.pillar.self b:first-of-type { color: #a93e2a; }
 </style>
 </head>
 <body>
@@ -108,19 +128,49 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 {{reasons}}
 </ul>
 <p id="purpose" class="lede">{{purpose}}</p>
-{{cta}}<p id="schools">{{schools}}</p>
-<p id="disclaimer" class="muted">{{disclaimer}}</p>
+{{cta}}<p id="disclaimer" class="muted">{{disclaimer}}</p>
 </div>
 <figure><img id="bazi-screen" src="{{base}}assets/screens/bazi-{{lang}}.webp" fetchpriority="high" alt="{{image}}" width="804" height="1748"><figcaption id="caption">{{caption}}</figcaption></figure>
 </section>
-<section class="hero ziwei wrap" aria-labelledby="ziwei">
+<section class="reading wrap" aria-labelledby="baziTitle">
 <div>
-<h2 id="ziwei">{{ziwei}}</h2>
-<p id="question">{{question}}</p>
+<h2 id="baziTitle">{{baziTitle}}</h2>
+<p id="baziIntro">{{baziIntro}}</p>
+<ul class="traits" id="baziPoints">
+{{baziPoints}}
+</ul>
+<p id="schools">{{schools}}</p>
+</div>
+<figure class="pillars-figure"><div class="pillars" role="img" aria-label="{{image}}">
+{{pillars}}
+</div><figcaption id="baziExample">{{baziExample}}</figcaption></figure>
+</section>
+<section class="hero ziwei wrap" aria-labelledby="ziTitle">
+<div>
+<h2 id="ziTitle">{{ziTitle}}</h2>
+<p id="ziIntro">{{ziIntro}}</p>
+<ul class="traits" id="ziPoints">
+{{ziPoints}}
+</ul>
 <p id="methods">{{methods}}</p>
-<p id="compare">{{compare}}</p>
 </div>
 <figure><img id="ziwei-screen" src="{{base}}assets/screens/ziwei-{{lang}}.webp" loading="lazy" alt="{{ziImage}}" width="804" height="1748"></figure>
+</section>
+<section class="reading walkthrough wrap" aria-labelledby="readTitle">
+<div>
+<h2 id="readTitle">{{readTitle}}</h2>
+<p id="readIntro">{{readIntro}}</p>
+</div>
+<div class="palaces" role="img" aria-label="{{ziImage}}" lang="{{chartLang}}">
+{{palaces}}
+</div>
+<div>
+<ol class="read-points" id="readPoints">
+{{readPoints}}
+</ol>
+<p id="readNote">{{readNote}}</p>
+<p id="compare">{{compare}}</p>
+</div>
 </section>
 <section class="wrap">
 <h2 id="guide">{{guide}}</h2>
@@ -137,15 +187,6 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <p id="checksNote">{{checksNote}}</p>
 <p id="limits" class="muted">{{limits}}</p>
 </div></section>
-<section class="celebrity wrap" aria-labelledby="celebrity-name">
-<div class="celebrity-chart" id="celebrity-chart">
-{{chart}}
-</div>
-<div>
-<h2 id="celebrity-name">{{personName}}</h2>
-<p id="celebrity-bio">{{personBio}}</p>
-</div>
-</section>
 <section class="history" aria-labelledby="history-title"><div class="wrap">
 <h2 id="history-title">{{history}}</h2>
 <p id="origins">{{origins}}</p>

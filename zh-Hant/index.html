@@ -36,13 +36,6 @@ header { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid #6b7f8c; border-radius: .45rem; padding: .3rem .5rem; }
 .brand { display: inline-flex; align-items: center; gap: .9rem; font-weight: 700; font-size: 1.375rem; }
 .brand img { border-radius: .65rem; box-shadow: 0 5px 12px #16293a29; }
-.celebrity { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(.85rem, 5vw, 3rem); align-items: center; padding-block: clamp(1.5rem, 4vw, 3rem); }
-.celebrity[hidden] { display: none; }
-.celebrity h2 { font-size: clamp(1.3rem, 3.5vw, 3rem); }
-.celebrity p { margin: .55rem 0; }
-.celebrity-chart { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.16rem, 1vw, .65rem); text-align: center; }
-.celebrity-pillar { min-width: 0; display: grid; align-content: start; gap: .25rem; font-size: clamp(.64rem, 1.6vw, .85rem); }
-.celebrity-pillar img { display: block; width: 100%; aspect-ratio: .78; object-fit: contain; border-radius: .28rem; }
 .hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(2rem,7vw,6rem); padding-block: 2rem; }
 h1,h2 { font-family: Georgia,serif; line-height: 1.06; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: anywhere; margin: 0; }
 h1 { font-size: clamp(2.25rem,4.6vw,4rem); }
@@ -72,7 +65,6 @@ footer img { width: 10rem; height: auto; max-width: 100%; }
 @media (max-width: 47.999rem) { .hero,.steps { grid-template-columns: 1fr; } }
 :lang(th):is(h1,h2), :lang(vi):is(h1,h2) { line-height: 1.3; letter-spacing: normal; overflow-wrap: anywhere; }
 @media (max-width: 32rem) {
-  .celebrity:lang(vi), .celebrity:lang(th) { grid-template-columns: 1fr; }
 }
 .zi-history { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #bcced7; }
 .history p { max-width: 76ch; }
@@ -93,6 +85,34 @@ summary { cursor: pointer; color: #244e67; }
 .check-steps li { margin-block: .9rem; padding-inline-start: .3rem; }
 .check-steps p { margin: .15rem 0 0; }
 blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-radius: .55rem; }
+.reading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; padding-block: clamp(2rem, 5vw, 4rem); }
+.palaces { display: grid; grid-template: repeat(4, 1fr) / repeat(4, minmax(0, 1fr)); aspect-ratio: 1; border: 1px solid #a57c52; outline: 1px solid #c9ab86; outline-offset: 3px; background: #fcf5ed; font-family: "Songti SC", "Songti TC", "Noto Serif CJK SC", serif; }
+.palace { position: relative; display: grid; place-content: center; gap: .3rem; text-align: center; border: 1px solid #c9ab86; font-size: clamp(.78rem, 3.4vw, 1rem); line-height: 1.25; }
+.palace b { display: block; font-size: 1.12em; }
+.palace.linked { background: #f7e6d8; }
+.palace.focus { background: #f1d5cb; box-shadow: inset 0 0 0 2px #a93e2a; }
+.palace i, .read-points li::before { display: grid; width: 1.5rem; height: 1.5rem; place-items: center; border-radius: 50%; background: #8c4026; color: white; font: 700 .8rem/1 system-ui, sans-serif; }
+.palace i { position: absolute; top: .25rem; left: .25rem; width: 1.15rem; height: 1.15rem; font-size: .68rem; }
+.palace-center { grid-area: 2 / 2 / 4 / 4; display: grid; place-content: center; gap: .35rem; text-align: center; font-size: clamp(.85rem, 3.6vw, 1.1rem); }
+.palace-center b { font-size: 1.5em; }
+.read-points { list-style: none; padding: 0; counter-reset: point; }
+.read-points li { position: relative; margin-block: .9rem; padding-inline-start: 2.2rem; counter-increment: point; }
+.read-points li::before { content: counter(point); position: absolute; inset: .1rem auto auto 0; }
+.read-points p { margin: .15rem 0 0; }
+@media (max-width: 760px) { .reading { grid-template-columns: 1fr; } }
+@media (min-width: 761px) {
+  .walkthrough { row-gap: 0; }
+  .walkthrough > * { grid-column: 2; }
+  .walkthrough .palaces { grid-column: 1; grid-row: 1 / span 2; }
+}
+.traits { list-style: none; padding: 0; }
+.traits li { margin-block: .8rem; }
+.traits p { margin: .1rem 0 0; }
+.pillars-figure { margin: 0; padding: clamp(1rem, 4vw, 2rem); background: #f3ebe0; border-radius: 1rem; text-align: center; }
+.pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.4rem, 2vw, .9rem); }
+.pillar { display: grid; gap: .5rem; padding: 1rem .2rem 1.2rem; background: #fcf5ed; border-block: 4px solid #a57c52; font-size: .85rem; }
+.pillar b { font: 700 clamp(2.1rem, 9vw, 3.4rem)/1.2 "Songti SC", "Songti TC", "Noto Serif CJK SC", serif; }
+.pillar.self b:first-of-type { color: #a93e2a; }
 </style>
 </head>
 <body>
@@ -118,19 +138,71 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <li><strong>提示詞難寫。</strong><p>流派、大運、流年都要交代清楚。問得含糊，答案就泛泛而談。</p></li>
 </ul>
 <p id="purpose" class="lede">所以我做了 Fate Drop。它在你的 iPhone 上先排好八字或紫微斗數命盤，再依你的問題和流派寫好提示詞。複製後，貼進你慣用的 AI 就行。</p>
-<p id="schools">八字 · 子平、盲派、格局</p>
 <p id="disclaimer" class="muted">當個有趣的參考就好。先別因為一張命盤就辭職。</p>
 </div>
 <figure><img id="bazi-screen" src="../assets/screens/bazi-zh-Hant.webp" fetchpriority="high" alt="八字命盤中的四柱和五行分布" width="804" height="1748"><figcaption id="caption">iPhone 上的 Fate Drop · 範例檔案</figcaption></figure>
 </section>
-<section class="hero ziwei wrap" aria-labelledby="ziwei">
+<section class="reading wrap" aria-labelledby="baziTitle">
 <div>
-<h2 id="ziwei">紫微斗數</h2>
-<p id="question">「今年適合換工作嗎？」在十二宮裡點開官祿宮，看看同一個問題，不同流派會從哪裡著手。</p>
+<h2 id="baziTitle">什麼是八字？</h2>
+<p id="baziIntro">八字把你出生的年、月、日、時，各用兩個字寫成一柱，四柱共八個字。它看的是這八個字之間的關係，適合了解整體性格，以及不同年份的起伏。</p>
+<ul class="traits" id="baziPoints">
+<li><strong>四柱</strong><p>年、月、日、時各一柱，上面是天干，下面是地支。</p></li>
+<li><strong>日主</strong><p>日柱上面的字代表你自己，其餘七個字都圍繞它來看。</p></li>
+<li><strong>五行</strong><p>每個字都帶有木、火、土、金、水，看的是它們的多少，以及相生相剋。</p></li>
+</ul>
+<p id="schools">八字 · 子平、盲派、格局</p>
+</div>
+<figure class="pillars-figure"><div class="pillars" role="img" aria-label="八字命盤中的四柱和五行分布">
+<div class="pillar"><span>年柱</span><b lang="zh">庚</b><b lang="zh">午</b></div>
+<div class="pillar"><span>月柱</span><b lang="zh">壬</b><b lang="zh">午</b></div>
+<div class="pillar self"><span>日柱</span><b lang="zh">辛</b><b lang="zh">亥</b></div>
+<div class="pillar"><span>時柱</span><b lang="zh">乙</b><b lang="zh">未</b></div>
+</div><figcaption id="baziExample">示例檔案的日主是「辛」，五行屬金。</figcaption></figure>
+</section>
+<section class="hero ziwei wrap" aria-labelledby="ziTitle">
+<div>
+<h2 id="ziTitle">什麼是紫微斗數？</h2>
+<p id="ziIntro">紫微斗數也用出生時間，但排出來的是一張十二格的命盤。它把人生分成十二個面向，適合帶著具體問題去看，例如事業、感情或財運。</p>
+<ul class="traits" id="ziPoints">
+<li><strong>十二宮</strong><p>命宮、夫妻、財帛、官祿等，每一宮管生活的一個面向。</p></li>
+<li><strong>星曜</strong><p>紫微、天機、太陽等十四顆主星分布在各宮，各有各的性格。</p></li>
+<li><strong>四化</strong><p>化祿、化權、化科、化忌，標出哪裡順、哪裡使力、哪裡得人認可、哪裡容易卡住。</p></li>
+</ul>
 <p id="methods">三合派看三方四正，中州派看星曜組合，飛星派追蹤四化從哪一宮飛入哪一宮。</p>
-<p id="compare">複製提示詞，貼到你慣用的 AI 裡。換個流派再問一次，就能比較兩次解讀各自的依據。</p>
 </div>
 <figure><img id="ziwei-screen" src="../assets/screens/ziwei-zh-Hant.webp" loading="lazy" alt="紫微斗數命盤中的十二宮和星曜" width="804" height="1748"></figure>
+</section>
+<section class="reading walkthrough wrap" aria-labelledby="readTitle">
+<div>
+<h2 id="readTitle">一張紫微命盤怎麼看？</h2>
+<p id="readIntro">以示例檔案為例，問的是事業。每一格是一個宮位，代表生活的一個面向，宮名下面是主星。先找到官祿，再對照另外三宮，這就是「三方四正」。</p>
+</div>
+<div class="palaces" role="img" aria-label="紫微斗數命盤中的十二宮和星曜" lang="zh-Hant">
+<div class="palace" style="grid-area: 1 / 1"><span>遷移</span><b>太陽</b></div>
+<div class="palace" style="grid-area: 1 / 2"><span>疾厄</span><b>破軍</b></div>
+<div class="palace linked" style="grid-area: 1 / 3"><i>3</i><span>財帛</span><b>天機</b></div>
+<div class="palace" style="grid-area: 1 / 4"><span>子女</span><b>紫微<br>天府</b></div>
+<div class="palace" style="grid-area: 2 / 1"><span>僕役</span><b>武曲</b></div>
+<div class="palace linked" style="grid-area: 2 / 4"><i>4</i><span>夫妻</span><b>太陰</b></div>
+<div class="palace focus" style="grid-area: 3 / 1"><i>1</i><span>官祿</span><b>天同</b></div>
+<div class="palace" style="grid-area: 3 / 4"><span>兄弟</span><b>貪狼</b></div>
+<div class="palace" style="grid-area: 4 / 1"><span>田宅</span><b>七殺</b></div>
+<div class="palace" style="grid-area: 4 / 2"><span>福德</span><b>天梁</b></div>
+<div class="palace" style="grid-area: 4 / 3"><span>父母</span><b>廉貞<br>天相</b></div>
+<div class="palace linked" style="grid-area: 4 / 4"><i>2</i><span>命宮</span><b>巨門</b></div>
+<div class="palace-center"><span>命宮</span><b>巨門</b><span>土五局</span></div>
+</div>
+<div>
+<ol class="read-points" id="readPoints">
+<li><strong>官祿 · 天同</strong><p>看工作和事業。天同重和氣、求安穩，傳統上認為適合與人協作、步調平穩的環境。</p></li>
+<li><strong>命宮 · 巨門</strong><p>看性格底色。巨門與口才和追根究底有關，做事常靠說、靠問、靠分析。</p></li>
+<li><strong>財帛 · 天機</strong><p>看怎麼賺錢。天機主思考和變化，多半靠點子和規劃，收入方式也可能常變。</p></li>
+<li><strong>夫妻 · 太陰</strong><p>與官祿相對，看伴侶和家庭怎樣影響工作。太陰細膩，換工作時會顧及家裡的感受。</p></li>
+</ol>
+<p id="readNote">這只是讀盤的第一步。完整解讀還要看輔星、四化和大限，這些資料 Fate Drop 都會寫進提示詞。</p>
+<p id="compare">複製提示詞，貼到你慣用的 AI 裡。換個流派再問一次，就能比較兩次解讀各自的依據。</p>
+</div>
 </section>
 <section class="wrap">
 <h2 id="guide">和 AI 聊聊玄學</h2>
@@ -151,20 +223,8 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <p id="checksNote">三關都過了，也可能是碰巧，不代表它能預測未來。當個好玩的測試就好。</p>
 <p id="limits" class="muted">八字和紫微斗數是中國傳統命理，不是宗教，也不需要任何信仰。解讀的準確度有限，僅供參考和娛樂。</p>
 </div></section>
-<section class="celebrity wrap" aria-labelledby="celebrity-name">
-<div class="celebrity-chart" id="celebrity-chart">
-<div class="celebrity-pillar"><span>年柱</span><img src="../assets/charts/stem-geng.webp" alt="庚" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-chen.webp" alt="辰" lang="zh" width="173" height="221" loading="lazy"></div>
-<div class="celebrity-pillar"><span>月柱</span><img src="../assets/charts/stem-ding.webp" alt="丁" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-hai.webp" alt="亥" lang="zh" width="173" height="221" loading="lazy"></div>
-<div class="celebrity-pillar"><span>日柱</span><img src="../assets/charts/stem-jia.webp" alt="甲" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-xu.webp" alt="戌" lang="zh" width="173" height="221" loading="lazy"></div>
-<div class="celebrity-pillar"><span>時柱</span><img src="../assets/charts/stem-wu.webp" alt="戊" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-chen.webp" alt="辰" lang="zh" width="173" height="221" loading="lazy"></div>
-</div>
-<div>
-<h2 id="celebrity-name">李小龍</h2>
-<p id="celebrity-bio">把功夫打進全世界大銀幕的人。</p>
-</div>
-</section>
 <section class="history" aria-labelledby="history-title"><div class="wrap">
-<h2 id="history-title">子平八字，到底是什麼？</h2>
+<h2 id="history-title">八字從哪裡來？</h2>
 <p id="origins">大約一千年前，中國宋代前後，傳統上與徐子平相關的命理方法會看出生的年、月、日、時。每一項用兩個漢字表示，加起來八個字，所以叫「八字」。</p>
 <p id="legacy">古人拿它看人生和運勢的變化。一千年後，大家還是愛問感情。只是問完還能丟到群組裡。</p>
 <p><a id="source" href="https://ctext.org/wiki.pl?chapter=714361&amp;if=en&amp;remap=gb">查看歷史文獻目錄</a></p>

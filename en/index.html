@@ -36,13 +36,6 @@ header { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid #6b7f8c; border-radius: .45rem; padding: .3rem .5rem; }
 .brand { display: inline-flex; align-items: center; gap: .9rem; font-weight: 700; font-size: 1.375rem; }
 .brand img { border-radius: .65rem; box-shadow: 0 5px 12px #16293a29; }
-.celebrity { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(.85rem, 5vw, 3rem); align-items: center; padding-block: clamp(1.5rem, 4vw, 3rem); }
-.celebrity[hidden] { display: none; }
-.celebrity h2 { font-size: clamp(1.3rem, 3.5vw, 3rem); }
-.celebrity p { margin: .55rem 0; }
-.celebrity-chart { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.16rem, 1vw, .65rem); text-align: center; }
-.celebrity-pillar { min-width: 0; display: grid; align-content: start; gap: .25rem; font-size: clamp(.64rem, 1.6vw, .85rem); }
-.celebrity-pillar img { display: block; width: 100%; aspect-ratio: .78; object-fit: contain; border-radius: .28rem; }
 .hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(2rem,7vw,6rem); padding-block: 2rem; }
 h1,h2 { font-family: Georgia,serif; line-height: 1.06; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: anywhere; margin: 0; }
 h1 { font-size: clamp(2.25rem,4.6vw,4rem); }
@@ -72,7 +65,6 @@ footer img { width: 10rem; height: auto; max-width: 100%; }
 @media (max-width: 47.999rem) { .hero,.steps { grid-template-columns: 1fr; } }
 :lang(th):is(h1,h2), :lang(vi):is(h1,h2) { line-height: 1.3; letter-spacing: normal; overflow-wrap: anywhere; }
 @media (max-width: 32rem) {
-  .celebrity:lang(vi), .celebrity:lang(th) { grid-template-columns: 1fr; }
 }
 .zi-history { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #bcced7; }
 .history p { max-width: 76ch; }
@@ -93,6 +85,34 @@ summary { cursor: pointer; color: #244e67; }
 .check-steps li { margin-block: .9rem; padding-inline-start: .3rem; }
 .check-steps p { margin: .15rem 0 0; }
 blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-radius: .55rem; }
+.reading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; padding-block: clamp(2rem, 5vw, 4rem); }
+.palaces { display: grid; grid-template: repeat(4, 1fr) / repeat(4, minmax(0, 1fr)); aspect-ratio: 1; border: 1px solid #a57c52; outline: 1px solid #c9ab86; outline-offset: 3px; background: #fcf5ed; font-family: "Songti SC", "Songti TC", "Noto Serif CJK SC", serif; }
+.palace { position: relative; display: grid; place-content: center; gap: .3rem; text-align: center; border: 1px solid #c9ab86; font-size: clamp(.78rem, 3.4vw, 1rem); line-height: 1.25; }
+.palace b { display: block; font-size: 1.12em; }
+.palace.linked { background: #f7e6d8; }
+.palace.focus { background: #f1d5cb; box-shadow: inset 0 0 0 2px #a93e2a; }
+.palace i, .read-points li::before { display: grid; width: 1.5rem; height: 1.5rem; place-items: center; border-radius: 50%; background: #8c4026; color: white; font: 700 .8rem/1 system-ui, sans-serif; }
+.palace i { position: absolute; top: .25rem; left: .25rem; width: 1.15rem; height: 1.15rem; font-size: .68rem; }
+.palace-center { grid-area: 2 / 2 / 4 / 4; display: grid; place-content: center; gap: .35rem; text-align: center; font-size: clamp(.85rem, 3.6vw, 1.1rem); }
+.palace-center b { font-size: 1.5em; }
+.read-points { list-style: none; padding: 0; counter-reset: point; }
+.read-points li { position: relative; margin-block: .9rem; padding-inline-start: 2.2rem; counter-increment: point; }
+.read-points li::before { content: counter(point); position: absolute; inset: .1rem auto auto 0; }
+.read-points p { margin: .15rem 0 0; }
+@media (max-width: 760px) { .reading { grid-template-columns: 1fr; } }
+@media (min-width: 761px) {
+  .walkthrough { row-gap: 0; }
+  .walkthrough > * { grid-column: 2; }
+  .walkthrough .palaces { grid-column: 1; grid-row: 1 / span 2; }
+}
+.traits { list-style: none; padding: 0; }
+.traits li { margin-block: .8rem; }
+.traits p { margin: .1rem 0 0; }
+.pillars-figure { margin: 0; padding: clamp(1rem, 4vw, 2rem); background: #f3ebe0; border-radius: 1rem; text-align: center; }
+.pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.4rem, 2vw, .9rem); }
+.pillar { display: grid; gap: .5rem; padding: 1rem .2rem 1.2rem; background: #fcf5ed; border-block: 4px solid #a57c52; font-size: .85rem; }
+.pillar b { font: 700 clamp(2.1rem, 9vw, 3.4rem)/1.2 "Songti SC", "Songti TC", "Noto Serif CJK SC", serif; }
+.pillar.self b:first-of-type { color: #a93e2a; }
 </style>
 </head>
 <body>
@@ -118,19 +138,71 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <li><strong>Good prompts are hard to write.</strong><p>The school, the luck cycles and the current year all matter. Ask vaguely and you get a vague answer.</p></li>
 </ul>
 <p id="purpose" class="lede">That’s why I built Fate Drop. It calculates your BaZi or Zi Wei Dou Shu chart on your iPhone, then writes a prompt for your question and chosen school. Copy it into your favorite AI.</p>
-<p id="schools">BaZi · Zi Ping, Mang Pai, Ge Ju</p>
 <p id="disclaimer" class="muted">Take the reading with a grain of salt. Please don’t quit your job over a chart.</p>
 </div>
 <figure><img id="bazi-screen" src="../assets/screens/bazi-en.webp" fetchpriority="high" alt="BaZi chart with the Four Pillars and Five Elements" width="804" height="1748"><figcaption id="caption">Fate Drop on iPhone · Demo profile</figcaption></figure>
 </section>
-<section class="hero ziwei wrap" aria-labelledby="ziwei">
+<section class="reading wrap" aria-labelledby="baziTitle">
 <div>
-<h2 id="ziwei">Zi Wei Dou Shu</h2>
-<p id="question">“Should I change jobs this year?” On the twelve-palace chart, tap 官禄, the Career Palace. Each school looks for different clues.</p>
+<h2 id="baziTitle">What is BaZi?</h2>
+<p id="baziIntro">BaZi turns your birth year, month, day and hour into four pillars of two Chinese characters each: eight characters in all. It reads how those characters relate, which suits questions about overall character and how the years rise and fall.</p>
+<ul class="traits" id="baziPoints">
+<li><strong>Four Pillars</strong><p>One each for year, month, day and hour. A Heavenly Stem sits on top, an Earthly Branch below.</p></li>
+<li><strong>Day Master</strong><p>The top character of the day pillar stands for you. The other seven are read in relation to it.</p></li>
+<li><strong>Five Elements</strong><p>Every character carries wood, fire, earth, metal or water. What matters is the balance, and how they feed or check each other.</p></li>
+</ul>
+<p id="schools">BaZi · Zi Ping, Mang Pai, Ge Ju</p>
+</div>
+<figure class="pillars-figure"><div class="pillars" role="img" aria-label="BaZi chart with the Four Pillars and Five Elements">
+<div class="pillar"><span>Year</span><b lang="zh">庚</b><b lang="zh">午</b></div>
+<div class="pillar"><span>Month</span><b lang="zh">壬</b><b lang="zh">午</b></div>
+<div class="pillar self"><span>Day</span><b lang="zh">辛</b><b lang="zh">亥</b></div>
+<div class="pillar"><span>Hour</span><b lang="zh">乙</b><b lang="zh">未</b></div>
+</div><figcaption id="baziExample">In our demo profile, the Day Master is 辛, a metal character.</figcaption></figure>
+</section>
+<section class="hero ziwei wrap" aria-labelledby="ziTitle">
+<div>
+<h2 id="ziTitle">What is Zi Wei Dou Shu?</h2>
+<p id="ziIntro">Zi Wei Dou Shu also starts from your birth time, but it gives you a chart of twelve boxes. Each covers one area of life, so it suits specific questions about work, love or money.</p>
+<ul class="traits" id="ziPoints">
+<li><strong>Twelve Palaces</strong><p>Life, Spouse, Wealth, Career and more. Each palace covers one side of life.</p></li>
+<li><strong>Stars</strong><p>Fourteen main stars, such as Zi Wei, Tian Ji and Tai Yang, are spread across the palaces. Each has its own character.</p></li>
+<li><strong>Four Transformations</strong><p>Lu, Quan, Ke and Ji mark where things flow, where you push, where you’re recognized and where you may get stuck.</p></li>
+</ul>
 <p id="methods">San He compares related palaces. Zhong Zhou looks at how stars work together. Fei Xing traces the Four Transformations from palace to palace.</p>
-<p id="compare">Copy the prompt and paste it into your AI of choice. Try another school and compare the reasoning behind each reading.</p>
 </div>
 <figure><img id="ziwei-screen" src="../assets/screens/ziwei-en.webp" loading="lazy" alt="Zi Wei chart showing the twelve palaces and their stars" width="804" height="1748"></figure>
+</section>
+<section class="reading walkthrough wrap" aria-labelledby="readTitle">
+<div>
+<h2 id="readTitle">How do you read a Zi Wei chart?</h2>
+<p id="readIntro">This is our demo profile, and the question is about work. Each box is a palace, or area of life, with its main star below. Start with the Career Palace, then compare the three palaces linked to it.</p>
+</div>
+<div class="palaces" role="img" aria-label="Zi Wei chart showing the twelve palaces and their stars" lang="zh-Hans">
+<div class="palace" style="grid-area: 1 / 1"><span>迁移</span><b>太阳</b></div>
+<div class="palace" style="grid-area: 1 / 2"><span>疾厄</span><b>破军</b></div>
+<div class="palace linked" style="grid-area: 1 / 3"><i>3</i><span>财帛</span><b>天机</b></div>
+<div class="palace" style="grid-area: 1 / 4"><span>子女</span><b>紫微<br>天府</b></div>
+<div class="palace" style="grid-area: 2 / 1"><span>仆役</span><b>武曲</b></div>
+<div class="palace linked" style="grid-area: 2 / 4"><i>4</i><span>夫妻</span><b>太阴</b></div>
+<div class="palace focus" style="grid-area: 3 / 1"><i>1</i><span>官禄</span><b>天同</b></div>
+<div class="palace" style="grid-area: 3 / 4"><span>兄弟</span><b>贪狼</b></div>
+<div class="palace" style="grid-area: 4 / 1"><span>田宅</span><b>七杀</b></div>
+<div class="palace" style="grid-area: 4 / 2"><span>福德</span><b>天梁</b></div>
+<div class="palace" style="grid-area: 4 / 3"><span>父母</span><b>廉贞<br>天相</b></div>
+<div class="palace linked" style="grid-area: 4 / 4"><i>2</i><span>命宫</span><b>巨门</b></div>
+<div class="palace-center"><span>命宫</span><b>巨门</b><span>土五局</span></div>
+</div>
+<div>
+<ol class="read-points" id="readPoints">
+<li><strong>Career Palace (官禄) · Tian Tong (天同)</strong><p>Work and career. Tian Tong is an easygoing star, traditionally linked to teamwork and a steady pace.</p></li>
+<li><strong>Life Palace (命宫) · Ju Men (巨门)</strong><p>Core character. Ju Men is tied to speech and digging for answers, so this person works by talking, asking and analyzing.</p></li>
+<li><strong>Wealth Palace (财帛) · Tian Ji (天机)</strong><p>How money comes in. Tian Ji stands for thinking and change: income from ideas and planning, and perhaps from shifting sources.</p></li>
+<li><strong>Spouse Palace (夫妻) · Tai Yin (太阴)</strong><p>It sits opposite Career and shows how a partner and home life affect work. Tai Yin is attentive, so family feelings weigh on a job change.</p></li>
+</ol>
+<p id="readNote">This is only the first step. A full reading also looks at the supporting stars, the Four Transformations and the ten-year cycles. Fate Drop puts all of that in the prompt.</p>
+<p id="compare">Copy the prompt and paste it into your AI of choice. Try another school and compare the reasoning behind each reading.</p>
+</div>
 </section>
 <section class="wrap">
 <h2 id="guide">Three steps to your reading</h2>
@@ -151,20 +223,8 @@ blockquote { margin: .6rem 0 0; padding: .8rem 1rem; background: white; border-r
 <p id="checksNote">Three out of three could still be luck. It doesn’t prove the AI can predict your future, so treat it as a fun test.</p>
 <p id="limits" class="muted">BaZi and Zi Wei Dou Shu are traditional Chinese ways of reading a birth chart. They aren’t a religion, and you don’t need to hold any beliefs to try them. Accuracy is limited. Enjoy the reading for reflection and entertainment only.</p>
 </div></section>
-<section class="celebrity wrap" aria-labelledby="celebrity-name">
-<div class="celebrity-chart" id="celebrity-chart">
-<div class="celebrity-pillar"><span>Year</span><img src="../assets/charts/stem-ji.webp" alt="己" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-hai.webp" alt="亥" lang="zh" width="173" height="221" loading="lazy"></div>
-<div class="celebrity-pillar"><span>Month</span><img src="../assets/charts/stem-xin.webp" alt="辛" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-wei.webp" alt="未" lang="zh" width="173" height="221" loading="lazy"></div>
-<div class="celebrity-pillar"><span>Day</span><img src="../assets/charts/stem-geng.webp" alt="庚" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-yin.webp" alt="寅" lang="zh" width="173" height="221" loading="lazy"></div>
-<div class="celebrity-pillar"><span>Hour</span><img src="../assets/charts/stem-geng.webp" alt="庚" lang="zh" width="173" height="221" loading="lazy"><img src="../assets/charts/branch-chen.webp" alt="辰" lang="zh" width="173" height="221" loading="lazy"></div>
-</div>
-<div>
-<h2 id="celebrity-name">Ernest Hemingway</h2>
-<p id="celebrity-bio">He wrote The Old Man and the Sea. Short sentences, big waves.</p>
-</div>
-</section>
 <section class="history" aria-labelledby="history-title"><div class="wrap">
-<h2 id="history-title">So, what’s Ziping BaZi?</h2>
+<h2 id="history-title">Where does BaZi come from?</h2>
 <p id="origins">About 1,000 years ago, around China’s Song dynasty, a method traditionally linked to Xu Ziping started using four pieces of your birth time: year, month, day, and hour. Each gets two Chinese characters. That’s your BaZi, literally “eight characters.”</p>
 <p id="legacy">People used it to look for patterns in life and luck. A thousand years later, we’re still asking about love. The group chat just looks different now.</p>
 <p><a id="source" href="https://ctext.org/wiki.pl?chapter=714361&amp;if=en&amp;remap=gb">Read the historical catalogue entry</a></p>
